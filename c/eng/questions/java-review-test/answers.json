@@ -3,5 +3,6 @@
   "public double average(int x,int y) {\n  return (x+y)/2.0;\n}\n\n\n\n\n\n",
   "public int randomNumber(int n) {\n  return (int) (n*Math.random());\n}\n\n\n\n\n\n",
   "public int randomNumber(int x,int y) {\n  return (int) (Math.random()*(y-x)+x);\n}\n\n\n\n\n\n",
-  "public boolean canSleepIn(boolean x,boolean y) {\n  return (!x)||y;\n}\n\n\n\n\n\n"
+  "public boolean canSleepIn(boolean x,boolean y) {\n  return (!x)||y;\n}\n\n\n\n\n\n",
+  "public boolean getsSpeedingTicket(double s, boolean grouchy) {\n  return s>70||(s>65&&grouchy);\n}\n\n\n\n\n\n"
 ]
