@@ -7,5 +7,6 @@
   "public boolean getsSpeedingTicket(double s, boolean grouchy) {\n  return s>70||(s>65&&grouchy);\n}\n\n\n\n\n\n",
   "public String slug(String x, String y, String z) {\n  return (x+\"-\"+y+\"-\"+z).toLowerCase();\n}\n\n\n\n\n\n",
   "public String middle(String s) {\n  int n = s.length();\n  int start = (n-n%4)/4\n  int end = start+(n+n%2)/2;\n  return s.substring(start,end);\n}\n\n\n\n\n",
-  "public int sum(int[] arr) {\n  int n = arr.length;\n  int s = 0;\n  for (int i=0; i<n; i++) {\n    s+=arr[i];\n  }\n  return s;\n}\n\n\n\n\n\n"
+  "public int sum(int[] arr) {\n  int n = arr.length;\n  int s = 0;\n  for (int i=0; i<n; i++) {\n    s+=arr[i];\n  }\n  return s;\n}\n\n\n\n\n\n",
+  "public double\n\n\n\n\n\n"
 ]
