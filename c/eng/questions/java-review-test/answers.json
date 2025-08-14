@@ -1,5 +1,5 @@
 [
   "public int sum(int x,int y) {\n  return x+y;\n}\n\n\n\n\n\n",
   "public double average(int x,int y) {\n  return (x+y)/2.0;\n}\n\n\n\n\n\n",
-  "public int randomNumber(int n) {\n  return Math.floor()\n}\n\n\n\n\n\n"
+  "public int randomNumber(int n) {\n  return Math.floor(n*Math.random());\n}\n\n\n\n\n\n"
 ]
