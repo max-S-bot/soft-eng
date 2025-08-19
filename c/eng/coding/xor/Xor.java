@@ -54,10 +54,9 @@ public class Xor {
       key-=(byte) key;
       key/=256;
     }
-    String s = "";
     for (int i=0; i<21; i++) {
       byte b = (byte) Integer.parseInt(text.substring(2*i,2*i+2),16);
-      bytes[i] = b^intBytes[i%4];
+      bytes[i] = (byte) b^intBytes[i%4];
 
     }
     return new String(bytes, StandardCharsets.UTF_8);
