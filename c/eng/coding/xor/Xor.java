@@ -38,7 +38,7 @@ public class Xor {
   // above for decoding. (This is a symmetric cipher meaning encryption
   // and decryption are the same process.)
 
-  private String key;
+  private int key;
 
   public Xor(int k) {
     this.key = k;
