@@ -1,5 +1,7 @@
 import java.nio.charset.StandardCharsets;
 
+
+
 public class Xor {
 
   // This is the cipher text, encoded as a hex string. If you translate
@@ -44,12 +46,21 @@ public class Xor {
     this.key = k;
   }
 
-  public int decode(String text) {
+  public String decode(String text) {
     byte[] bytes = new byte[21];
-    for (int i=0; i<21; i++) {
-      bytes[i] = (byte) Integer.parseInt(text.substring(2*i,2*i+1),16);
+    byte intBytes = new byte[4];
+    for (int i=0; i<4; i++) {
+      intBytes[i] = (byte) key;
+      key-=(byte) key;
+      key/=256;
     }
-    return 0;
+    String s = "";
+    for (int i=0; i<21; i++) {
+      byte b = (byte) Integer.parseInt(text.substring(2*i,2*i+2),16);
+      bytes[i] = b^intBytes[i%4];
+
+    }
+    return new String(bytes, StandardCharsets.UTF_8);
   }
 
   public static void main(String[] argv) throws Exception {
