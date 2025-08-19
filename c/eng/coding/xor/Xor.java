@@ -38,6 +38,16 @@ public class Xor {
   // above for decoding. (This is a symmetric cipher meaning encryption
   // and decryption are the same process.)
 
+  private String key;
+
+  public Xor (k) {
+    this.key = k;
+  }
+
+  public type decode(text) {
+    return parseInt(text,16)^this.key;
+  }
+
   public static void main(String[] argv) throws Exception {
     System.out.println(new Xor(567231495).decode(CIPHERTEXT));
   }
