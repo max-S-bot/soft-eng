@@ -49,6 +49,7 @@ public class Xor {
   public String decode(String text) {
     byte[] bytes = new byte[21];
     byte[] intBytes = new byte[4];
+    int key  = this.key;
     for (int i=0; i<4; i++) {
       intBytes[i] = (byte) key;
       key-=(byte) key;
