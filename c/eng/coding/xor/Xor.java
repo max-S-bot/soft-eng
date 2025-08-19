@@ -51,7 +51,7 @@ public class Xor {
     byte[] intBytes = new byte[4];
     int key  = this.key;
     for (int i=0; i<4; i++) {
-      intBytes[i] = (byte) (key/Math.pow(256,i));
+      intBytes[i] = (byte) (this.key/Math.pow(256,i));
     }
     for (int i=0; i<21; i++) {
       byte b = (byte) Integer.parseInt(text.substring(2*i,2*i+2),16);
