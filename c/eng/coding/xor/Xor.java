@@ -58,6 +58,7 @@ public class Xor {
     for (int i=0; i<21; i++) {
       byte b = (byte) Integer.parseInt(text.substring(2*i,2*i+2),16);
       System.out.println(b^intBytes[i%4]);
+      System.out.println((byte) (b^intBytes[i%4]));
       bytes[i] = (byte) (b^intBytes[i%4]);
     }
     return new String(bytes, StandardCharsets.UTF_8);
