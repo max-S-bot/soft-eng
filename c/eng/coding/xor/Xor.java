@@ -49,7 +49,7 @@ public class Xor {
     for (int i=0; i<21; i++) {
       bytes[i] = (byte) Integer.parseInt(text.substring(2*i,2*i+1),16);
     }
-    return 0.0;
+    return 0;
   }
 
   public static void main(String[] argv) throws Exception {
