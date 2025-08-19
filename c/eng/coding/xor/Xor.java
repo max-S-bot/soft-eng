@@ -47,12 +47,27 @@ public class Xor {
   }
 
   public String decode(String text) {
-    byte[] bytes = new byte[21];
+    final int n = text.length()/2;
+    byte[] bytes = new byte[n];
     byte[] intBytes = new byte[4];
     for (int i=0; i<4; i++) {
       intBytes[i] = (byte) (this.key/Math.pow(256,i));
     }
-    for (int i=0; i<21; i++) {
+    for (int i=0; i<n; i++) {
+      byte b = (byte) Integer.parseInt(text.substring(2*i,2*i+2),16);
+      bytes[i] = (byte) (b^intBytes[i%4]);
+    }
+    return new String(bytes, StandardCharsets.UTF_8);
+  }
+
+  public String encode(String text) {
+    final int n = text.length()/2;
+    byte[] bytes = text.getBytes(StandardCharsets.UTF_8);
+    byte[] intBytes = new byte[4];
+    for (int i=0; i<4; i++) {
+      intBytes[i] = (byte) (this.key/Math.pow(256,i));
+    }
+    for (int i=0; i<n; i++) {
       byte b = (byte) Integer.parseInt(text.substring(2*i,2*i+2),16);
       bytes[i] = (byte) (b^intBytes[i%4]);
     }
