@@ -40,11 +40,11 @@ public class Xor {
 
   private String key;
 
-  public Xor(k) {
+  public Xor(int k) {
     this.key = k;
   }
 
-  public int decode(text) {
+  public int decode(String text) {
     return parseInt(text,16)^this.key;
   }
 
