@@ -45,7 +45,7 @@ public class Xor {
   }
 
   public int decode(String text) {
-    byte[] bytes = new byte[](21);
+    byte[] bytes = new byte[21];
     for (int i=0; i<21; i++) {
       bytes[i] = (byte) Integer.parseInt(text.substring(2*i,2*i+1),16);
     }
