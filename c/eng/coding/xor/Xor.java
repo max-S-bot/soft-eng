@@ -51,7 +51,7 @@ public class Xor {
 
   public String decode(String text) {
     final int n = text.length()/2;
-    byte[] bytes = new byte[n];    
+    final byte[] bytes = new byte[n];    
     for (int i=0; i<n; i++) {
       byte b = (byte) Integer.parseInt(text.substring(2*i,2*i+2),16);
       bytes[i] = (byte) (b^intBytes[i%4]);
@@ -76,6 +76,7 @@ public class Xor {
     String decoded = x.decode(CIPHERTEXT);
     System.out.println(decoded);
     System.out.println(CIPHERTEXT);
-;
+    //System.out.println(x.encode(decoded));
+
   }
 }
