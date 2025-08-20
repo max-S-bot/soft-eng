@@ -68,7 +68,7 @@ public class Xor {
 
     String s = "";
     for (int i=0; i<n; i++) {
-      s = s+Integer.toHexString((byte) (bytes[i]^intBytes[i%4]));
+      s += Integer.toHexString((byte) (bytes[i]^intBytes[i%4]));
     }
     return s;
   }
@@ -76,8 +76,8 @@ public class Xor {
   public static void main(String[] argv) throws Exception {
     //System.out.println(new Xor(567231495).decode(CIPHERTEXT));
 
-    Xor x = new Xor(567231495);
-    String decoded = x.decode(CIPHERTEXT);
+    final Xor x = new Xor(567231495);
+    final String decoded = x.decode(CIPHERTEXT);
     System.out.println(decoded);
     System.out.println(CIPHERTEXT);
     System.out.println(x.encode(decoded));
