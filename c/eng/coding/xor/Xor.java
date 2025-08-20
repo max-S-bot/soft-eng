@@ -75,7 +75,7 @@ public class Xor {
   public static void main(String[] argv)  {
     //System.out.println(new Xor(567231495).decode(CIPHERTEXT));
 
-    final Xor x = new Xor(567231495);
+    final Xor x = new Xor(567231495)
     final String decoded = x.decode(CIPHERTEXT);
     System.out.println(decoded);
     System.out.println(CIPHERTEXT);
