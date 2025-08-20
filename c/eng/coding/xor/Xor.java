@@ -66,15 +66,15 @@ public class Xor {
     final int n = bytes.length;
     String s = "";
     for (int i=0; i<n; i++) {
-      s+= String.format("%02x",(bytes[i]^intBytes[i%4])&255);
+      s+= String.format("%02x",(bytes[i]^intBytes[i%4]));
     }
     return s;
   }
 
   public String encodeUTF8(byte[] bytes) {
-    
+    final int n = bytes.length;
     int i = 0;
-    while (true) {
+    while (i<n) {
       break;
     }
     return "";
@@ -94,6 +94,8 @@ public class Xor {
     System.out.println(x.encode(decoded));
 
     System.out.println(x.decode(x.encode("Hello World")));
+
+    System.out.println();
 
   }
 }
