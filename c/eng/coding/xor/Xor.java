@@ -77,9 +77,13 @@ public class Xor {
     String s = "";
     while (i<n) {
       if (bytes[i]/128==0) {
-
+        char[] chars = Character.toChars(bytes[i]%128);
+        for (ch : chars) {
+          s+=ch;
+        }
+        i++;
       } else if (bytes[i]/32==6) {
-
+        b1
       } else if (bytes[i]/16==4) {
 
       } else {
