@@ -78,7 +78,7 @@ public class Xor {
     while (i<n) {
       if (bytes[i]/128==0) {
         char[] chars = Character.toChars(bytes[i]%128);
-        for (ch : chars) {
+        for (char ch : chars) {
           s+=ch;
         }
         i++;
