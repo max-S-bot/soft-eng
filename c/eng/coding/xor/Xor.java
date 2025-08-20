@@ -41,6 +41,7 @@ public class Xor {
   // and decryption are the same process.)
 
 
+
   private final byte[] intBytes = new byte[4];
 
   public Xor(int k) {
@@ -59,15 +60,27 @@ public class Xor {
     return new String(bytes, StandardCharsets.UTF_8);
   }
 
-  //should this return a hexadecimal number as a string?
+
   public String encode(String text) {
     final byte[] bytes = text.getBytes(StandardCharsets.UTF_8);
     final int n = bytes.length;
     String s = "";
     for (int i=0; i<n; i++) {
-      s+= String.format("%02x",(bytes[i]^intBytes[i%4])&255);
+      s+= String.format("%02x",(bytes[i]^intBytes[i%4]));
     }
     return s;
+  }
+
+  public String encodeUTF8(byte[] bytes) {
+    
+    int i = 0;
+    while () {
+
+    }
+  }
+
+  public String decodeUTF8(String s) {
+
   }
 
   public static void main(String[] argv) throws Exception {
