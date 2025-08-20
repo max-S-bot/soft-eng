@@ -72,7 +72,7 @@ public class Xor {
     return s;
   }
 
-  public static void main(String[] argv) throws Exception {
+  public static void main(String[] argv)  {
     //System.out.println(new Xor(567231495).decode(CIPHERTEXT));
 
     final Xor x = new Xor(567231495);
