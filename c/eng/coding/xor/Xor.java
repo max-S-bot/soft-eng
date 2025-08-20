@@ -66,7 +66,7 @@ public class Xor {
     final int n = bytes.length;
     String s = "";
     for (int i=0; i<n; i++) {
-      s+= String.format("%02x",(bytes[i]^intBytes[i%4]));
+      s+= String.format("%02x",(bytes[i]^intBytes[i%4])&255);
     }
     return s;
   }
@@ -74,14 +74,14 @@ public class Xor {
   public String encodeUTF8(byte[] bytes) {
     
     int i = 0;
-    while (true) {
-      break;
+    while () {
+      
     }
     return "";
   }
 
   public String decodeUTF8(String s) {
-return "";
+    return "";
   }
 
   public static void main(String[] argv) throws Exception {
