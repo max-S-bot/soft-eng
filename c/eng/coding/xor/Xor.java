@@ -83,7 +83,7 @@ public class Xor {
         }
         i++;
       } else if (bytes[i]/32==6) {
-        b1
+        
       } else if (bytes[i]/16==4) {
 
       } else {
