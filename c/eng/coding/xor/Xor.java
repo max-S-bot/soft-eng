@@ -65,11 +65,11 @@ public class Xor {
   public String encode(String text) {
     final int n = text.length()/2;
     final byte[] bytes = text.getBytes(StandardCharsets.UTF_8);
+    String s = "";
     for (int i=0; i<n; i++) {
-      bytes[i] = (byte) (bytes[i]^intBytes[i%4]);
+      s += Integer.hexString((byte) (bytes[i]^intBytes[i%4]));
     }
-    System.out.println(bytes[0]);
-    return "";
+    return s;
   }
 
   public static void main(String[] argv) throws Exception {
