@@ -1,5 +1,7 @@
 import java.nio.charset.StandardCharsets;
 
+import java.util.Arrays;
+
 
 
 public class Xor {
@@ -59,14 +61,15 @@ public class Xor {
     return new String(bytes, StandardCharsets.UTF_8);
   }
 
+  //should this return a hexadecimal number as a string?
   public String encode(String text) {
     final int n = text.length()/2;
-    byte[] bytes = text.getBytes(StandardCharsets.UTF_8);
+    final byte[] bytes = text.getBytes(StandardCharsets.UTF_8);
     for (int i=0; i<n; i++) {
-      byte b = (byte) Integer.parseInt(text.substring(2*i,2*i+2),16);
-      bytes[i] = (byte) (b^intBytes[i%4]);
+      bytes[i] = (byte) (bytes[i]^intBytes[i%4]);
     }
-    return new String(bytes, StandardCharsets.UTF_8);
+    System.out.println(Arrays.toString(bytes));
+    return """;
   }
 
   public static void main(String[] argv) throws Exception {
