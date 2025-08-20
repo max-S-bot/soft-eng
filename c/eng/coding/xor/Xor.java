@@ -75,7 +75,7 @@ public class Xor {
     
     int i = 0;
     while (true) {
-
+      break;
     }
     return "";
   }
