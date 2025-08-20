@@ -74,6 +74,7 @@ public class Xor {
   public String encodeUTF8(byte[] bytes) {
     final int n = bytes.length;
     int i = 0;
+    String s = "";
     while (i<n) {
       if (bytes[i]/128==0) {
 
@@ -85,7 +86,7 @@ public class Xor {
 
       }
     }
-    return "";
+    return s;
   }
 
   public String decodeUTF8(String s) {
@@ -103,7 +104,7 @@ public class Xor {
 
     System.out.println(x.decode(x.encode("Hello World")));
 
-    System.out.println(0b10011010/32);
+    System.out.println(0b10011010%4);
 
   }
 }
