@@ -53,7 +53,7 @@ public class Xor {
     final int n = text.length()/2;
     final byte[] bytes = new byte[n];    
     for (int i=0; i<n; i++) {
-      byte b = (byte) Integer.parseInt(text.substring(2*i,2*i+2),16);
+      final byte b = (byte) Integer.parseInt(text.substring(2*i,2*i+2),16);
       bytes[i] = (byte) (b^intBytes[i%4]);
     }
     return new String(bytes, StandardCharsets.UTF_8);
