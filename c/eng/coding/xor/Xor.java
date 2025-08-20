@@ -64,8 +64,8 @@ public class Xor {
 
   //should this return a hexadecimal number as a string?
   public String encode(String text) {
-    final int n = text.length()/2;
     final byte[] bytes = text.getBytes(StandardCharsets.UTF_8);
+    final int n = bytes.length;
     String s = "";
     for (int i=0; i<n; i++) {
       s += Integer.toHexString((byte) (bytes[i]^intBytes[i%4]));
