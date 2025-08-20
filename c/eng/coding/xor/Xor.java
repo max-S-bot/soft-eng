@@ -104,7 +104,7 @@ public class Xor {
 
     System.out.println(x.decode(x.encode("Hello World")));
 
-    System.out.println(0b10011010%4);
+    System.out.println(0b10011010%16);
 
   }
 }
