@@ -65,7 +65,7 @@ public class Xor {
     final int n = bytes.length;
     String s = "";
     for (int i=0; i<n; i++) {
-      s+= String.format("%02x",(bytes[i]^intBytes[i%4]));
+      s+= String.format("%02x",(bytes[i]^intBytes[i%4])&255);
     }
     return s;
   }
