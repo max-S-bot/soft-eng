@@ -49,7 +49,6 @@ public class Xor {
     for (int i=0; i<4; i++) {
       intBytes[i] = (byte) (k/Math.pow(256,i));
     }
-    System.out.println(Arrays.toString(intBytes));
   }
 
   public String decode(String text) {
@@ -66,9 +65,10 @@ public class Xor {
   public String encode(String text) {
     final byte[] bytes = text.getBytes(StandardCharsets.UTF_8);
     final int n = bytes.length;
+
     String s = "";
     for (int i=0; i<n; i++) {
-      s += Integer.toHexString((byte) (bytes[i]^intBytes[i%4]));
+      s = s+Integer.toHexString((byte) (bytes[i]^intBytes[i%4]));
     }
     return s;
   }
