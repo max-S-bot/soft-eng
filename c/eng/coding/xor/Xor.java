@@ -95,7 +95,7 @@ public class Xor {
 
     System.out.println(x.decode(x.encode("Hello World")));
 
-    System.out.println(Character.toChars(300));
+    System.out.println(Character.toChars(30000));
 
   }
 }
