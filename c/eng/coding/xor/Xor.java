@@ -74,8 +74,8 @@ public class Xor {
   public String encodeUTF8(byte[] bytes) {
     
     int i = 0;
-    while () {
-      
+    while (true) {
+      break;
     }
     return "";
   }
