@@ -67,7 +67,6 @@ public class Xor {
     final int n = bytes.length;
     String s = "";
     for (int i=0; i<n; i++) {
-      System.out.println(Integer.toHexString((bytes[i]^intBytes[i%4])&255));
       s+= Integer.toHexString((bytes[i]^intBytes[i%4])&255);
     }
     return s;
