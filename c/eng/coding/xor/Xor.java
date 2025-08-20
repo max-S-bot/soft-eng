@@ -75,7 +75,7 @@ public class Xor {
     final int n = bytes.length;
     int i = 0;
     while (i<n) {
-      break;
+
     }
     return "";
   }
@@ -95,7 +95,7 @@ public class Xor {
 
     System.out.println(x.decode(x.encode("Hello World")));
 
-    System.out.println();
+    System.out.println(Character.toChars(0));
 
   }
 }
