@@ -68,7 +68,7 @@ public class Xor {
     for (int i=0; i<n; i++) {
       bytes[i] = (byte) (bytes[i]^intBytes[i%4]);
     }
-    System.out.println(Arrays.toString(bytes));
+    System.out.println(bytes.length);
     return "";
   }
 
