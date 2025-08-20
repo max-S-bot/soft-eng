@@ -69,7 +69,7 @@ public class Xor {
       bytes[i] = (byte) (bytes[i]^intBytes[i%4]);
     }
     System.out.println(Arrays.toString(bytes));
-    return """;
+    return "";
   }
 
   public static void main(String[] argv) throws Exception {
