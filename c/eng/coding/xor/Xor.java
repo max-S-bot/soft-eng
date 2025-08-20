@@ -40,11 +40,10 @@ public class Xor {
   // above for decoding. (This is a symmetric cipher meaning encryption
   // and decryption are the same process.)
 
-  private final int key;
+
   private final byte[] intBytes = new byte[4];
 
   public Xor(int k) {
-    this.key = k;
     for (int i=0; i<4; i++) {
       intBytes[i] = (byte) (this.key/Math.pow(256,i));
     }
@@ -63,10 +62,6 @@ public class Xor {
   public String encode(String text) {
     final int n = text.length()/2;
     byte[] bytes = text.getBytes(StandardCharsets.UTF_8);
-    byte[] intBytes = new byte[4];
-    for (int i=0; i<4; i++) {
-      intBytes[i] = (byte) (this.key/Math.pow(256,i));
-    }
     for (int i=0; i<n; i++) {
       byte b = (byte) Integer.parseInt(text.substring(2*i,2*i+2),16);
       bytes[i] = (byte) (b^intBytes[i%4]);
@@ -75,6 +70,12 @@ public class Xor {
   }
 
   public static void main(String[] argv) throws Exception {
-    System.out.println(new Xor(567231495).decode(CIPHERTEXT));
+    //System.out.println(new Xor(567231495).decode(CIPHERTEXT));
+
+    Xor x = new Xor(567231495);
+    String decoded = x.decode(CIPHERTEXT);
+    System.out.println(decoded);
+    System.out.println(CIPHERTEXT);
+;
   }
 }
