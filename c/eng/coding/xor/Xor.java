@@ -45,7 +45,7 @@ public class Xor {
 
   public Xor(int k) {
     for (int i=0; i<4; i++) {
-      intBytes[i] = (byte) (this.key/Math.pow(256,i));
+      intBytes[i] = (byte) (k/Math.pow(256,i));
     }
   }
 
