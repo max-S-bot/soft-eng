@@ -81,7 +81,7 @@ public class Xor {
   }
 
   public String decodeUTF8(String s) {
-
+return "";
   }
 
   public static void main(String[] argv) throws Exception {
