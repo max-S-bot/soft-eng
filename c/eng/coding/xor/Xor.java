@@ -79,5 +79,7 @@ public class Xor {
     System.out.println(CIPHERTEXT);
     System.out.println(x.encode(decoded));
 
+    System.out.println(x.decode(x.encode("Hello World")));
+
   }
 }
