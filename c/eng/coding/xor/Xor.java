@@ -40,19 +40,19 @@ public class Xor {
   // above for decoding. (This is a symmetric cipher meaning encryption
   // and decryption are the same process.)
 
-  private int key;
+  private final int key;
+  private final byte[] intBytes = new byte[4];
 
   public Xor(int k) {
     this.key = k;
+    for (int i=0; i<4; i++) {
+      intBytes[i] = (byte) (this.key/Math.pow(256,i));
+    }
   }
 
   public String decode(String text) {
     final int n = text.length()/2;
-    byte[] bytes = new byte[n];
-    byte[] intBytes = new byte[4];
-    for (int i=0; i<4; i++) {
-      intBytes[i] = (byte) (this.key/Math.pow(256,i));
-    }
+    byte[] bytes = new byte[n];    
     for (int i=0; i<n; i++) {
       byte b = (byte) Integer.parseInt(text.substring(2*i,2*i+2),16);
       bytes[i] = (byte) (b^intBytes[i%4]);
