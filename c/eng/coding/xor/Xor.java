@@ -65,7 +65,6 @@ public class Xor {
   public String encode(String text) {
     final byte[] bytes = text.getBytes(StandardCharsets.UTF_8);
     final int n = bytes.length;
-    System.out.println(n);
     String s = "";
     for (int i=0; i<n; i++) {
       System.out.println(Integer.toHexString((byte) (bytes[i]^intBytes[i%4])));
