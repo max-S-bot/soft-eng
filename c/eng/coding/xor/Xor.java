@@ -110,7 +110,7 @@ public class Xor {
     return s;
   }
 
-  private static String decodeUTF8(String s) {
+  private static byte[] decodeUTF8(String s) {
     final int n = s.length();
     int[] ints = new int[n];
     int i = 0;
@@ -118,8 +118,9 @@ public class Xor {
       ints[i] = s.codePointAt(i);
       i++;
     }
-    System.out.println(Arrays.toString(ints));
-
+    byte[] bytes;
+    //System.out.println(Arrays.toString(ints));
+    for int
 
     return "";
   }
