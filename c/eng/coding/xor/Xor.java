@@ -134,7 +134,7 @@ public class Xor {
   //how many bytes should be used
   private static byte[] intToBytes(int inty) {
     byte[] bytes = new byte[5];
-    if (inty<=0x7f) {
+    /*if (inty<=0x7f) {
       bytes[0] = ((byte) inty)%128;
       bytes[4] = 1;
     } else if (inty<=0x7ff) {
@@ -152,7 +152,7 @@ public class Xor {
       bytes[2] = 
       bytes[3] = 
       bytes[4] = 4;
-    }
+    }*/
     return bytes;
   }
 
