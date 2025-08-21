@@ -60,7 +60,9 @@ public class Xor {
     return encodeUTF8(bytes);
   }
 
-
+  //is it ok to use String.format() here?
+  //there wasn't a method specified to 
+  //convert to a string of hexadecimals
   public String encode(String text) {
     final byte[] bytes = text.getBytes(StandardCharsets.UTF_8);
     final int n = bytes.length;
@@ -108,7 +110,12 @@ public class Xor {
   }
 
   public String decodeUTF8(String s) {
-
+    int i = 0;
+    while (i<s.length()) {
+      char[] chars = Character.toChars(s.codePointAt(i));
+      System.out.println(new String(chars));
+      i += chars.length;
+    }
 
     return "";
   }
@@ -124,7 +131,7 @@ public class Xor {
 
     System.out.println(x.decode(x.encode("Hello World")));
 
-    System.out.println(0b10011010%16);
+    System.out.println(decodeUTF8(CIPHERTEXT));
 
   }
 }
