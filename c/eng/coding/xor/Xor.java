@@ -80,25 +80,19 @@ public class Xor {
     while (i<n) {
       if (bytes[i]/128==0) {
         chars = Character.toChars(bytes[i]%128);
-        for (char ch : chars) {
-          s += ch;
-        }
+        s += new String(chars);
         i++;
       } else if (bytes[i]/32==6) {
         inty = (bytes[i]%32)*64+bytes[i+1]%64;
         chars = Character.toChars(inty);
-        for (char ch : chars) {
-          s += ch;
-        }
+        s += new String(chars);
         i+=2;
       } else if (bytes[i]/16==4) {
         inty = (bytes[i]%16)*4096;
         inty += (bytes[i+1]%64)*64;
         inty += bytes[i+2]%64;
         chars = Character.toChars(inty);
-        for (char ch : chars) {
-          s += ch;
-        }
+        s += new String(chars);
         i+=3;
       } else {
         inty = (bytes[i]%8)*((int)Math.pow(2,18));
