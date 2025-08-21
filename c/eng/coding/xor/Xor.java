@@ -74,7 +74,7 @@ public class Xor {
     return s;
   }
 
-  public String encodeUTF8(byte[] bytes) {
+  private static String encodeUTF8(byte[] bytes) {
     final int n = bytes.length;
     int i = 0;
     String s = "";
@@ -110,7 +110,7 @@ public class Xor {
     return s;
   }
 
-  public String decodeUTF8(String s) {
+  private static String decodeUTF8(String s) {
     final int n = s.length();
     int[] ints = new int[n];
     int i = 0;
@@ -119,7 +119,15 @@ public class Xor {
       i++;
     }
     System.out.println(Arrays.toString(ints));
+
+
     return "";
+  }
+
+  private static byte[] intToBytes(int num) {
+    byte[] bytes = new byte[4];
+
+    return bytes;
   }
 
   public static void main(String[] argv) throws Exception {
