@@ -106,9 +106,7 @@ public class Xor {
         inty += (bytes[i+2]%64)*64;
         inty += bytes[i+3]%64;
         chars = Character.toChars(inty);
-        for (char ch : chars) {
-          s += ch;
-        }
+        s+=String.join("",chars);
         i += 4;
       }
     }
@@ -116,6 +114,8 @@ public class Xor {
   }
 
   public String decodeUTF8(String s) {
+
+
     return "";
   }
 
