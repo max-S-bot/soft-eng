@@ -134,7 +134,7 @@ public class Xor {
   //how many bytes should be used
   private static byte[] intToBytes(int inty) {
     byte[] bytes = new byte[5];
-    for (int i=0; inty!=0; i++,inty/=256) {
+    for (byte i=0; inty!=0; i++,inty/=256) {
       bytes[i] = (byte) inty;
       bytes[4] = i+1;
     }
