@@ -131,7 +131,7 @@ public class Xor {
 
     System.out.println(x.decode(x.encode("Hello World")));
 
-    System.out.println(decodeUTF8(CIPHERTEXT));
+    System.out.println(x.decodeUTF8(CIPHERTEXT));
 
   }
 }
