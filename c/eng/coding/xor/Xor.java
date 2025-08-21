@@ -172,7 +172,7 @@ public class Xor {
     
     System.out.println(CIPHERTEXT);
 
-    System.out.println(x.encode(decoded)==CIPHERTEXT);
+    System.out.println(x.encode(decoded).equals(CIPHERTEXT));
 
 
     System.out.println(x.decode(x.encode("Hello World")));
