@@ -150,7 +150,7 @@ public class Xor {
       bytes[2] = 0b10000000+inty%64;
       bytes[4] = 3;
     } else {;
-      bytes[0] = 0b11110000+inty%8
+      bytes[0] = 0b11110000+inty%8;
       inty/=8;
       bytes[1] = 0b10000000+inty%64;
       inty/=64;
