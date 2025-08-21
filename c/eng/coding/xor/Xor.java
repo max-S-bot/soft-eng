@@ -138,9 +138,9 @@ public class Xor {
       bytes[0] =(byte)(inty%128);
       bytes[4] = 1;
     } else if (inty<=0x7ff) {
-      bytes[0] = 0b11000000+inty%32;
+      bytes[0] = 0b11000000+(byte)(inty%32);
       inty/=32;
-      bytes[1] = 0b10000000+inty%64;
+      bytes[1] = 0b10000000+(byte)(inty%64);
       bytes[4] = 2;
     } else if (inty<=0xffff) {
       bytes[0] = 0b11100000+inty%16;
