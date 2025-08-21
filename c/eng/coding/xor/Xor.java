@@ -169,7 +169,7 @@ public class Xor {
     System.out.println(x.decode(x.encode("Hello World")));
 
     System.out.println(x.decodeUTF8(CIPHERTEXT));
-    System.out.println((byte) 0b11000000);
+    System.out.println((int) 0b11000000);
 
   }
 }
