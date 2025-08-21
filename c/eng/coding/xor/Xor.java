@@ -115,7 +115,7 @@ public class Xor {
     int i = 0;
     while (i<n) {
       ints[i] = s.codePointAt(i);
-      i++
+      i++;
     }
 
     return "";
