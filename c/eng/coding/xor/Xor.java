@@ -63,7 +63,8 @@ public class Xor {
 
   //is it ok to use String.format() here?
   //there wasn't a method specified to 
-  //convert to a string of hexadecimals
+  //convert to a hexadecimal representation
+  //from decimals/bytes 
   public String encode(String text) {
     final byte[] bytes = decodeUTF8(text);
     final int n = bytes.length;
@@ -171,9 +172,7 @@ public class Xor {
     System.out.println(decoded);
     
     System.out.print("x.encode(decoded).equals(CIPHERTEXT): ");
-
     System.out.println(x.encode(decoded).equals(CIPHERTEXT));
-
 
     System.out.println(x.decode(x.encode("Hello World")));
   }
