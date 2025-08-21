@@ -136,7 +136,7 @@ public class Xor {
     byte[] bytes = new byte[5];
     for (int i=0; inty!=0; i++,inty/=256) {
       bytes[i] = (byte) inty;
-      bytes[4] = (byte) i+1;
+      bytes[4] = (byte) (i+1);
     }
     return bytes;
   }
