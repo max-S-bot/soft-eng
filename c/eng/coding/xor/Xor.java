@@ -57,7 +57,7 @@ public class Xor {
       final byte b = (byte) Integer.parseInt(text.substring(2*i,2*i+2),16);
       bytes[i] = (byte) (b^intBytes[i%4]);
     }
-    return new String(bytes, StandardCharsets.UTF_8);
+    return encodeUTF8(bytes);
   }
 
 
@@ -75,19 +75,41 @@ public class Xor {
     final int n = bytes.length;
     int i = 0;
     String s = "";
+    char[] chars;
+    int inty;
     while (i<n) {
       if (bytes[i]/128==0) {
-        char[] chars = Character.toChars(bytes[i]%128);
+        chars = Character.toChars(bytes[i]%128);
         for (char ch : chars) {
-          s+=ch;
+          s += ch;
         }
         i++;
       } else if (bytes[i]/32==6) {
-        
+        inty = (bytes[i]%32)*64+bytes[i+1]%64;
+        chars = Character.toChars(inty);
+        for (char ch : chars) {
+          s += ch;
+        }
+        i+=2;
       } else if (bytes[i]/16==4) {
-
+        inty = (bytes[i]%16)*4096;
+        inty += (bytes[i+1]%64)*64;
+        inty += bytes[i+2]%64;
+        chars = Character.toChars(inty);
+        for (char ch : chars) {
+          s += ch;
+        }
+        i+=3;
       } else {
-
+        inty = (bytes[i]%8)*Math.pow(2,18);
+        inty += (bytes[i+1]%64)*4096;
+        inty += (bytes[i+2]%64)*64;
+        inty += bytes[i+3]%64
+        chars = Character.toChars(inty);
+        for (char ch : chars) {
+          s += ch;
+        }
+        i += 4;
       }
     }
     return s;
