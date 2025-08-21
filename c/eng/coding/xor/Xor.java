@@ -120,8 +120,9 @@ public class Xor {
     }
     byte[] bytes;
     //System.out.println(Arrays.toString(ints));
-    for int
-
+    for (i=0; i<n; i++) {
+      
+    }
     return "";
   }
 
