@@ -135,7 +135,7 @@ public class Xor {
   private static byte[] intToBytes(int inty) {
     byte[] bytes = new byte[5];
     if (inty<=0x7f) {
-      bytes[0] =(byte)inty%128;
+      bytes[0] =(byte)(inty%128);
       bytes[4] = 1;
     } else if (inty<=0x7ff) {
       bytes[0] = 0b11000000+inty%32;
