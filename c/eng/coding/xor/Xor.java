@@ -113,7 +113,7 @@ public class Xor {
 
   private static byte[] decodeUTF8(String s) {
     final int n = s.length();
-    byte[] bytes = new byte[4*n];
+    byte[] bytes = new byte[4*n+1];
     int cur = 0;
     for (int i=0; i<n; i++) {
       int inty = s.codePointAt(i);
@@ -136,7 +136,7 @@ public class Xor {
   private static byte[] intToBytes(int inty) {
     byte[] bytes = new byte[5];
     if (inty<=0x7f) {
-      bytes[0] =(byte)(inty%128);
+      bytes[0] = (byte)(inty%128);
       bytes[4] = 1;
     } else if (inty<=0x7ff) {
       bytes[0] = (byte)(0b11000000+inty%32);
