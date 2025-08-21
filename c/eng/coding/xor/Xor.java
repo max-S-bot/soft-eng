@@ -106,7 +106,7 @@ public class Xor {
         inty += (bytes[i+2]%64)*64;
         inty += bytes[i+3]%64;
         chars = Character.toChars(inty);
-        s+=String.join("",chars);
+        s += new String(chars);
         i += 4;
       }
     }
