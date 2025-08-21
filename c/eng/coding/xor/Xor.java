@@ -123,37 +123,42 @@ public class Xor {
       }
     }
 
-    //byte[] finalBytes = new byte[cur-1];
+    byte[] finalBytes = new byte[cur-1];
     for(int i=0; i<cur-1; i++) {
       //finalBytes[i] = bytes[i];
     }
-    //return finalBytes;
-    return bytes;
+    return finalBytes;
   }
 
   //the fifth byte communicates
   //how many bytes should be used
   private static byte[] intToBytes(int inty) {
     byte[] bytes = new byte[5];
-    /*if (inty<=0x7f) {
-      bytes[0] = ((byte) inty)%128;
+    if (inty<=0x7f) {
+      bytes[0] = inty%128;
       bytes[4] = 1;
     } else if (inty<=0x7ff) {
-      bytes[0] = 0b11000000
-      bytes[1] = 
+      bytes[0] = 0b11000000+inty%32;
+      inty/=32;
+      bytes[1] = 0b10000000+inty%64;
       bytes[4] = 2;
     } else if (inty<=0xffff) {
-      bytes[0] = 
-      bytes[1] = 
-      bytes[2] = 
+      bytes[0] = 0b11100000+inty%16;
+      inty/=16;
+      bytes[1] = 0b10000000+inty%64;
+      inty/=64;
+      bytes[2] = 0b10000000+inty%64;
       bytes[4] = 3;
-    } else {
-      bytes[0] = 
-      bytes[1] = 
-      bytes[2] = 
-      bytes[3] = 
+    } else {;
+      bytes[0] = 0b11110000+inty%8
+      inty/=8;
+      bytes[1] = 0b10000000+inty%64;
+      inty/=64;
+      bytes[2] = 0b10000000+inty%64;
+      inty/=64;
+      bytes[3] = 0b10000000+inty%64;
       bytes[4] = 4;
-    }*/
+    }
     return bytes;
   }
 
@@ -169,7 +174,7 @@ public class Xor {
     System.out.println(x.decode(x.encode("Hello World")));
 
     System.out.println(x.decodeUTF8(CIPHERTEXT));
-    System.out.println((int) 0b11000000);
+    System.out.println((byte) 0b11000000);
 
   }
 }
