@@ -168,11 +168,11 @@ public class Xor {
     final Xor x = new Xor(567231495);
     final String decoded = x.decode(CIPHERTEXT);
 
-    System.out.println(decoded==CIPHERTEXT);
-
+    System.out.println(decoded);
+    
     System.out.println(CIPHERTEXT);
 
-    System.out.println(x.encode(decoded));
+    System.out.println(x.encode(decoded)==CIPHERTEXT);
 
 
     System.out.println(x.decode(x.encode("Hello World")));
