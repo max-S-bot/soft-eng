@@ -117,7 +117,7 @@ public class Xor {
       ints[i] = s.codePointAt(i);
       i++;
     }
-
+    System.out.println(String.join(", ",ints))
     return "";
   }
 
