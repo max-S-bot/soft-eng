@@ -123,7 +123,7 @@ public class Xor {
     for (i=0; i<n; i++) {
 
     }
-    return {};
+    return new byte[0];
   }
 
   private static byte[] intToBytes(int num) {
