@@ -123,9 +123,9 @@ public class Xor {
       }
     }
 
-    byte[] finalBytes = new byte[cur-1];
+    //byte[] finalBytes = new byte[cur-1];
     for(int i=0; i<cur-1; i++) {
-      finalBytes[i] = bytes[i];
+      //finalBytes[i] = bytes[i];
     }
     //return finalBytes;
     return bytes;
