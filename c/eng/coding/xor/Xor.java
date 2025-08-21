@@ -121,9 +121,9 @@ public class Xor {
     byte[] bytes;
     //System.out.println(Arrays.toString(ints));
     for (i=0; i<n; i++) {
-      
+
     }
-    return "";
+    return {};
   }
 
   private static byte[] intToBytes(int num) {
