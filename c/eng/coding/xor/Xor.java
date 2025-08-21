@@ -65,7 +65,8 @@ public class Xor {
   //there wasn't a method specified to 
   //convert to a string of hexadecimals
   public String encode(String text) {
-    final byte[] bytes = text.getBytes(StandardCharsets.UTF_8);
+    //final byte[] bytes = text.getBytes(StandardCharsets.UTF_8);
+    final byte[] bytes = decodeUTF8(text);
     final int n = bytes.length;
     String s = "";
     for (int i=0; i<n; i++) {
