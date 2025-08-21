@@ -123,7 +123,7 @@ public class Xor {
       }
     }
 
-    byte[] finalBytes = new byte[cur-1];
+    byte[] finalBytes = new byte[(cur-1)%4*n];
     for(int i=0; i<cur-1; i++) {
       finalBytes[i] = bytes[i];
     }
