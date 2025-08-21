@@ -110,11 +110,12 @@ public class Xor {
   }
 
   public String decodeUTF8(String s) {
+    final int n = s.length();
+    int[] ints = new int[n];
     int i = 0;
-    while (i<s.length()) {
-      char[] chars = Character.toChars(s.codePointAt(i));
-      System.out.println(new String(chars));
-      i += chars.length;
+    while (i<n) {
+      ints[i] = s.codePointAt(i);
+      i++
     }
 
     return "";
