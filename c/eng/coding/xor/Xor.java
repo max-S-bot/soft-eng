@@ -87,18 +87,18 @@ public class Xor {
         i++;
       } else if (bytes[i]/32==6) {
         inty = (bytes[i]%32)*64+bytes[i+1]%64;
-        i += 2;
+        i+=2;
       } else if (bytes[i]/16==4) {
         inty = (bytes[i]%16)*4096;
         inty += (bytes[i+1]%64)*64;
         inty += bytes[i+2]%64;
-        i += 3;
+        i+=3;
       } else {
         inty = (bytes[i]%8)*((int)Math.pow(2,18));
         inty += (bytes[i+1]%64)*4096;
         inty += (bytes[i+2]%64)*64;
         inty += bytes[i+3]%64;
-        i += 4;
+        i+=4;
       }
       chars = Character.toChars(inty);
       s += new String(chars);
@@ -108,7 +108,7 @@ public class Xor {
 
   private static byte[] decodeUTF8(String s) {
     final int n = s.length();
-    byte[] bytes = new byte[4*n];
+    final byte[] bytes = new byte[4*n];
     int cur = 0;
     for (int i=0; i<n; i++) {
       int inty = s.codePointAt(i);
@@ -119,7 +119,7 @@ public class Xor {
       }
     }
 
-    byte[] finalBytes = new byte[cur];
+    final byte[] finalBytes = new byte[cur];
     for(int i=0; i<cur; i++) {
       finalBytes[i] = bytes[i];
     }
