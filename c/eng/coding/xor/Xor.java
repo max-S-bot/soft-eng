@@ -112,23 +112,32 @@ public class Xor {
 
   private static byte[] decodeUTF8(String s) {
     final int n = s.length();
-    int[] ints = new int[n];
-    int i = 0;
-    while (i<n) {
-      ints[i] = s.codePointAt(i);
-      i++;
+    byte[] bytes = new byte[4*n];
+    int cur = 0;
+    for (int i=0; i<n; i++) {
+      int inty = s.codePointAt(i);
+      byte[] tempB = intToBytes(inty);
+      for (int j=0; j<tempB[4]; i++) {
+        bytes[cur] = tempB[j];
+        cur++;
+      }
     }
-    byte[] bytes;
-    //System.out.println(Arrays.toString(ints));
-    for (i=0; i<n; i++) {
 
+    byte[] finalBytes = new byte[cur];
+    for(int i=0; i<cur; i++) {
+      finalBytes[i] = bytes[i];
     }
-    return new byte[0];
+    return finalBytes;
   }
 
-  private static byte[] intToBytes(int num) {
-    byte[] bytes = new byte[4];
-
+  //the fifth byte communicates
+  //how many bytes should be used
+  private static byte[] intToBytes(int inty) {
+    byte[] bytes = new byte[5];
+    for (int i=0; inty!=0; i++,inty/=256) {
+      bytes[i] = (byte) inty;
+      bytes[4] = i+1;
+    }
     return bytes;
   }
 
