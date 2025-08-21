@@ -1,6 +1,7 @@
 import java.nio.charset.StandardCharsets;
 
 
+import java.util.Arrays;
 
 public class Xor {
 
@@ -117,7 +118,7 @@ public class Xor {
       ints[i] = s.codePointAt(i);
       i++;
     }
-    System.out.println(String.join(", ",ints));
+    System.out.println(Arrays.toString(ints));
     return "";
   }
 
