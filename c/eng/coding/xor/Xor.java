@@ -58,6 +58,7 @@ public class Xor {
       final byte b = (byte) Integer.parseInt(text.substring(2*i,2*i+2),16);
       bytes[i] = (byte) (b^intBytes[i%4]);
     }
+    System.out.println(Arrays.toString(bytes));
     return encodeUTF8(bytes);
     //return new String(bytes, StandardCharsets.UTF_8);
   }
@@ -164,8 +165,8 @@ public class Xor {
   }
 
   public static void main(String[] argv) throws Exception {
-    //System.out.println(new Xor(567231495).decode(CIPHERTEXT));
-
+    
+    /*
     final Xor x = new Xor(567231495);
     final String decoded = x.decode(CIPHERTEXT);
 
@@ -175,6 +176,7 @@ public class Xor {
     System.out.println(x.encode(decoded).equals(CIPHERTEXT));
 
     System.out.println(x.decode(x.encode("Hello World")));
+    */
 
     //System.out.println(Arrays.toString(intToBytes(0xfffd)));
     //final String str = x.encode("你好世界");
