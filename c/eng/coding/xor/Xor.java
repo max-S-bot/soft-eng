@@ -105,7 +105,6 @@ public class Xor {
       try {chars = Character.toChars(inty);}
       catch(Exception e) {
         i = i-intToBytes(inty)[4]+3;
-        //System.out.println(inty);
         chars = Character.toChars(0xfffd);
       }
       s += new String(chars);
