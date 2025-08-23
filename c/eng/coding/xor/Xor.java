@@ -173,6 +173,7 @@ public class Xor {
 
     final String str = x.encode("你好世界 😀🔥🤓");
     System.out.println(str);
+    System.out.println(str.length());
     System.out.println(x.decode(str));
   }
 }
