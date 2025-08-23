@@ -180,7 +180,7 @@ public class Xor {
     //final String str = x.encode("你好世界");
     System.out.println(x.encode("你"));
     System.out.println(x.decode(x.encode("你")));
-    System.out.println(String.format("%02b",(byte)0b10000000));
+    System.out.println(String.format("%02b",0b10000000));
     
   }
 }
