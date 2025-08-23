@@ -58,13 +58,11 @@ public class Xor {
       final byte b = (byte) Integer.parseInt(text.substring(2*i,2*i+2),16);
       bytes[i] = (byte) (b^intBytes[i%4]);
     }
-    return encodeUTF8(bytes);
+    //return encodeUTF8(bytes);
+    return new String(bytes, StandardCharsets.UTF_8);
   }
 
-  //is it ok to use String.format() here?
-  //there wasn't a method specified to 
-  //convert to a hexadecimal representation
-  //from decimals/bytes 
+
   public String encode(String text) {
     final byte[] bytes = decodeUTF8(text);
     final int n = bytes.length;
