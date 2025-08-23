@@ -87,7 +87,7 @@ public class Xor {
     char[] chars;
     int inty;
     while (i<n) {
-      if (bytes[i]/128==0) {
+      if (bytes[i]>>7==0) {
         inty = bytes[i]%128;
         i++;
       } else if (bytes[i]>>5==-2) {
