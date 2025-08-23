@@ -105,7 +105,7 @@ public class Xor {
         inty += bytes[i+3]%64;
         i+=4;
       }
-      System.out.println(inty)
+      System.out.println(inty);
       if(inty>0x10ffff){inty = 0xfffd;}
       try {chars = Character.toChars(inty);}
       catch(Exception e) {
