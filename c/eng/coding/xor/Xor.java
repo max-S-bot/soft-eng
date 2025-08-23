@@ -100,7 +100,8 @@ public class Xor {
         i+=4;
       }
       if(inty>0x10ffff){inty = 0xfffd;}
-      chars = Character.toChars(inty);
+      try {chars = Character.toChars(inty);}
+      catch(Exception e) {System.out.println(inty);}
       s += new String(chars);
     }
     return s;
