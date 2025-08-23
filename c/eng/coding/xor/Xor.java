@@ -59,7 +59,7 @@ public class Xor {
       bytes[i] = (byte) (b^intBytes[i%4]);
     }
     for (byte b:bytes){
-      System.out.print(String.format("%8b",b)+" ");
+      System.out.print(String.format("%8s",b)+" ");
     }
     System.out.println(Arrays.toString(bytes));
     return encodeUTF8(bytes);
