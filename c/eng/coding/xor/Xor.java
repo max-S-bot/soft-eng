@@ -61,7 +61,7 @@ public class Xor {
 
 
     for (byte b:bytes){
-      System.out.print(Integer.toBinaryString(b).substring(24)+" ");
+      //System.out.print(Integer.toBinaryString(b).substring(24)+" ");
     }
     System.out.println(Arrays.toString(bytes));
     return encodeUTF8(bytes);
