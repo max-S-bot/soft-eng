@@ -58,14 +58,8 @@ public class Xor {
       final byte b = (byte) Integer.parseInt(text.substring(2*i,2*i+2),16);
       bytes[i] = (byte) (b^intBytes[i%4]);
     }
-
-
-    for (byte b:bytes){
-      //System.out.print(Integer.toBinaryString(b).substring(24)+" ");
-    }
-    System.out.println(Arrays.toString(bytes));
+    
     return encodeUTF8(bytes);
-    //return new String(bytes, StandardCharsets.UTF_8);
   }
 
 
