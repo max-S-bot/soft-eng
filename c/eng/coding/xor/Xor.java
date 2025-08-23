@@ -179,6 +179,6 @@ public class Xor {
     //System.out.println(x.encode("你"));
     //System.out.println(x.decode(x.encode("你")));    
     
-    System.out.println((int) (0b10000001));
+    System.out.println(((0b11111111));
   }
 }
