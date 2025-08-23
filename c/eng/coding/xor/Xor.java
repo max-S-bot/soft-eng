@@ -58,7 +58,7 @@ public class Xor {
       final byte b = (byte) Integer.parseInt(text.substring(2*i,2*i+2),16);
       bytes[i] = (byte) (b^intBytes[i%4]);
     }
-    
+
     return encodeUTF8(bytes);
   }
 
@@ -111,6 +111,7 @@ public class Xor {
       }
       s += new String(chars);
     }
+    System.out.println(s);
     return s;
   }
 
