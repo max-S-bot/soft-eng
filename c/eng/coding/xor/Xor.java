@@ -166,8 +166,10 @@ public class Xor {
 
   public static void main(String[] argv) throws Exception {
     
-    /*
+    
     final Xor x = new Xor(567231495);
+
+    /*
     final String decoded = x.decode(CIPHERTEXT);
 
     System.out.println(decoded);
