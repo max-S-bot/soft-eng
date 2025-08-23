@@ -109,7 +109,7 @@ public class Xor {
       }
       s += new String(chars);
     }
-    System.out.println(s);
+    //System.out.println(s);
     return s;
   }
 
