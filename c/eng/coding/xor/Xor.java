@@ -59,7 +59,7 @@ public class Xor {
       bytes[i] = (byte) (b^intBytes[i%4]);
     }
     //return encodeUTF8(bytes);
-    System.out.println(encodeUTF8(bytes))
+    System.out.println(encodeUTF8(bytes));
     return new String(bytes, StandardCharsets.UTF_8);
   }
 
