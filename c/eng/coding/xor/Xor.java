@@ -49,7 +49,6 @@ public class Xor {
     for (int i=0; i<4; i++) {
       intBytes[i] = (byte) (k/Math.pow(256,i));
     }
-    System.out.println(Arrays.toString(intBytes));
   }
 
   public String decode(String text) {
