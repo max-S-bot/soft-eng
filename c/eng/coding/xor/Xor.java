@@ -58,6 +58,9 @@ public class Xor {
       final byte b = (byte) Integer.parseInt(text.substring(2*i,2*i+2),16);
       bytes[i] = (byte) (b^intBytes[i%4]);
     }
+    for (byte b:bytes){
+      System.out.print(String.format("%8b",b)+" ");
+    }
     System.out.println(Arrays.toString(bytes));
     return encodeUTF8(bytes);
     //return new String(bytes, StandardCharsets.UTF_8);
