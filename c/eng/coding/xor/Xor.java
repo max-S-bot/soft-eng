@@ -190,7 +190,7 @@ public class Xor {
 
     //System.out.println(Arrays.toString(intToBytes(0xfffd)));
     //final String str = x.encode("你好世界");
-    final String s = x.encode("你");
+    final String s = x.encode("a");
     System.out.println(x.decode(s));
     
   }
