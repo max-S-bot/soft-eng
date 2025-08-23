@@ -71,6 +71,7 @@ public class Xor {
 
   public String encode(String text) {
     //final byte[] bytes = decodeUTF8(text);
+    System.out.println(Arrays.toString(decodeUTF8(text)));
     final byte[] bytes = text.getBytes(StandardCharsets.UTF_8);
     final int n = bytes.length;
     String s = "";
@@ -86,6 +87,7 @@ public class Xor {
     String s = "";
     char[] chars;
     int inty;
+
     while (i<n) {
       if (bytes[i]>>7==0) {
         inty = bytes[i]%128;
