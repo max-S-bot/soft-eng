@@ -101,7 +101,10 @@ public class Xor {
       }
       if(inty>0x10ffff){inty = 0xfffd;}
       try {chars = Character.toChars(inty);}
-      catch(Exception e) {System.out.println(inty);}
+      catch(Exception e) {
+        System.out.println(inty);
+        chars = Character.toChars(0xfffd);
+      }
       s += new String(chars);
     }
     return s;
