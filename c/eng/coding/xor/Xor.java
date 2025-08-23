@@ -177,7 +177,7 @@ public class Xor {
     System.out.println(x.decode(x.encode("Hello World")));
 
     System.out.println(Arrays.toString(intToBytes(0xfffd)));
-    final String str = x.encode("你好世界 😀🔥🤓");
+    final String str = x.encode("a你b好世界 😀🔥🤓");
     System.out.println(str);
     System.out.println(x.decode(str));
   }
