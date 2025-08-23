@@ -49,6 +49,7 @@ public class Xor {
     for (int i=0; i<4; i++) {
       intBytes[i] = (byte) (k/Math.pow(256,i));
     }
+    System.out.println(Arrays.toString(intBytes));
   }
 
   public String decode(String text) {
@@ -180,8 +181,6 @@ public class Xor {
     //final String str = x.encode("你好世界");
     System.out.println(x.encode("你"));
     System.out.println(x.decode(x.encode("你")));
-    System.out.println((byte)0b10000000);
-    System.out.println(0b10000000);
     
   }
 }
