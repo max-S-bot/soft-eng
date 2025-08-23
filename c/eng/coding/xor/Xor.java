@@ -58,6 +58,8 @@ public class Xor {
       final byte b = (byte) Integer.parseInt(text.substring(2*i,2*i+2),16);
       bytes[i] = (byte) (b^intBytes[i%4]);
     }
+
+
     for (byte b:bytes){
       System.out.print(Integer.toBinaryString(b).substring(24)+" ");
     }
@@ -88,10 +90,10 @@ public class Xor {
       if (bytes[i]/128==0) {
         inty = bytes[i]%128;
         i++;
-      } else if (bytes[i]/32==6) {
+      } else if (bytes[i]/32==-2) {
         inty = (bytes[i]%32)*64+bytes[i+1]%64;
         i+=2;
-      } else if (bytes[i]/16==4) {
+      } else if (bytes[i]/16==-2) {
         inty = (bytes[i]%16)*4096;
         inty += (bytes[i+1]%64)*64;
         inty += bytes[i+2]%64;
