@@ -171,8 +171,8 @@ public class Xor {
 
     System.out.println(x.decode(x.encode("Hello World")));
 
-    final String str = "你好世界 😀🔥🤓";
-    System.out.println(x.encode(str));
-    System.out.println(x.decode(x.encode(str)));
+    final String str = x.encode("你好世界 😀🔥🤓");
+    System.out.println(str);
+    System.out.println(x.decode(str));
   }
 }
