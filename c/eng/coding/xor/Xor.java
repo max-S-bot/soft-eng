@@ -90,10 +90,10 @@ public class Xor {
       if (bytes[i]/128==0) {
         inty = bytes[i]%128;
         i++;
-      } else if (bytes[i]/32==-2) {
+      } else if (bytes[i]/32==-1) {
         inty = (bytes[i]%32)*64+bytes[i+1]%64;
         i+=2;
-      } else if (bytes[i]/16==-2) {
+      } else if (bytes[i]/16==-1) {
         inty = (bytes[i]%16)*4096;
         inty += (bytes[i+1]%64)*64;
         inty += bytes[i+2]%64;
