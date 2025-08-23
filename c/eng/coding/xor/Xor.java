@@ -58,10 +58,9 @@ public class Xor {
       final byte b = (byte) Integer.parseInt(text.substring(2*i,2*i+2),16);
       bytes[i] = (byte) (b^intBytes[i%4]);
     }
-    //return encodeUTF8(bytes);
-    return new String(bytes, StandardCharsets.UTF_8);
+    return encodeUTF8(bytes);
+    //return new String(bytes, StandardCharsets.UTF_8);
   }
-
 
   public String encode(String text) {
     final byte[] bytes = decodeUTF8(text);
@@ -81,13 +80,13 @@ public class Xor {
     char[] chars;
     int inty;
     while (i<n) {
-      if (bytes[i]/128==0) {
+      if (bytes[i]>>>7==0) {
         inty = bytes[i]%128;
         i++;
-      } else if (bytes[i]/32==6) {
+      } else if (bytes[i]>>>5==6) {
         inty = (bytes[i]%32)*64+bytes[i+1]%64;
         i+=2;
-      } else if (bytes[i]/16==4) {
+      } else if (bytes[i]>>>4==4) {
         inty = (bytes[i]%16)*4096;
         inty += (bytes[i+1]%64)*64;
         inty += bytes[i+2]%64;
@@ -99,7 +98,6 @@ public class Xor {
         inty += bytes[i+3]%64;
         i+=4;
       }
-      if(inty>0x10ffff){inty = 0xfffd;}
       try {chars = Character.toChars(inty);}
       catch(Exception e) {
         i = i-intToBytes(inty)[4]+3;
@@ -179,9 +177,6 @@ public class Xor {
     //System.out.println(Arrays.toString(intToBytes(0xfffd)));
     //final String str = x.encode("你好世界");
     System.out.println(x.encode("你"));
-    System.out.println(x.decode(x.encode("你")));
-    System.out.println((byte)0b10000000);
-    System.out.println(0b10000000);
-    
+    System.out.println(x.decode(x.encode("你")));    
   }
 }
