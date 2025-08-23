@@ -102,7 +102,7 @@ public class Xor {
       if(inty>0x10ffff){inty = 0xfffd;}
       try {chars = Character.toChars(inty);}
       catch(Exception e) {
-        i = i-intToBytes(inty)[4]+3
+        i = i-intToBytes(inty)[4]+3;
         //System.out.println(inty);
         chars = Character.toChars(0xfffd);
       }
