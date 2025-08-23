@@ -80,13 +80,13 @@ public class Xor {
     char[] chars;
     int inty;
     while (i<n) {
-      if (bytes[i]>>>7==0) {
+      if ((byte)(bytes[i]>>>7)==0) {
         inty = bytes[i]%128;
         i++;
-      } else if (bytes[i]>>>5==6) {
+      } else if ((byte)(bytes[i]>>>5)==6) {
         inty = (bytes[i]%32)*64+bytes[i+1]%64;
         i+=2;
-      } else if (bytes[i]>>>4==4) {
+      } else if ((byte)(bytes[i]>>>4)==4) {
         inty = (bytes[i]%16)*4096;
         inty += (bytes[i+1]%64)*64;
         inty += bytes[i+2]%64;
