@@ -58,16 +58,14 @@ public class Xor {
       final byte b = (byte) Integer.parseInt(text.substring(2*i,2*i+2),16);
       bytes[i] = (byte) (b^intBytes[i%4]);
     }
-    return encodeUTF8(bytes);
-    //System.out.println(encodeUTF8(bytes));
-
-    //return new String(bytes, StandardCharsets.UTF_8);
+    //return encodeUTF8(bytes);
+    return new String(bytes, StandardCharsets.UTF_8);
   }
 
 
   public String encode(String text) {
-    final byte[] bytes = decodeUTF8(text);
-    //final byte[] bytes = text.getBytes(StandardCharsets.UTF_8);
+    //final byte[] bytes = decodeUTF8(text);
+    final byte[] bytes = text.getBytes(StandardCharsets.UTF_8);
     final int n = bytes.length;
     String s = "";
     for (int i=0; i<n; i++) {
