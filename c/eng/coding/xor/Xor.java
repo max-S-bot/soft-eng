@@ -74,6 +74,9 @@ public class Xor {
     return s;
   }
 
+  //according to the java documentation,
+  //Character.toChars returns the UTF16
+  //representation of a code point.
   private static String encodeUTF8(byte[] bytes) {
     final int n = bytes.length;
     int i = 0;
@@ -179,8 +182,6 @@ public class Xor {
     System.out.println(x.decode(x.encode("Hello World")));
     */
 
-    //System.out.println(Arrays.toString(intToBytes(0xfffd)));
-    //final String str = x.encode("你好世界");
     final String s = x.encode("你");
     System.out.println(x.decode(s));
     
