@@ -7,13 +7,14 @@
  * so that multiple sets of registers 
  * can exist in parallel and the VM
  * can support multiple command line
- * interfaces simultaneously
+ * interfaces being run simultaneously
  */
 
 public class VM {
 
     private final int[] registers = new int[16];
     private int count;
+    private byte[] bytes;
 
     public VM() {}
 
@@ -25,13 +26,13 @@ public class VM {
         code  = preParse(code);
         this.count = 0;
         final int n = code.length()/8;
-        final byte[] bytes = new byte[n];
+        bytes = new byte[n];
         for (int i=0; i<n; i++) {
             bytes[i] = (byte) Integer.parseInt(code.substring(i*8,i*8+8),2);
         }
 
         while(count<n) {
-            switchStat(bytes);
+            switchStat();
         }
     }
 
@@ -53,52 +54,76 @@ public class VM {
         return new String(sb);
     }
 
-    private void add(byte[] bytes) {
-        registers[bytes[count+2]] = bytes[count+0]+bytes[count+1];
+    private void add() {
+        registers[bytes[count]] = registers[bytes[count+1]]+registers[bytes[count+2]];
         count+=3;
     }
 
-    private void mul(byte[] bytes) {
-        registers[bytes[count+2]] = bytes[count+0]*bytes[count+1];
+    private void mul() {
+        registers[bytes[count]] = registers[bytes[count+1]]*registers[bytes[count+2]];
         count+=3;
     }
 
-    private void sub(byte[] bytes) {
-        registers[bytes[count+2]] = bytes[count+0]-bytes[count+1];
+    private void sub() {
+        registers[bytes[count]] = registers[bytes[count+1]]-registers[bytes[count+2]];
         count+=3;
     }
 
-    private void div(byte[] bytes) {
-        registers[bytes[count+2]] = bytes[count+0]/bytes[count+1];
+    private void div() {
+        registers[bytes[count]] = registers[bytes[count+1]]/registers[bytes[count+2]];
         count+=3;
     }
 
-    private void mod(byte[] bytes) {
-        registers[bytes[count+2]] = bytes[count+0]%bytes[count+1];
+    private void mod() {
+        registers[bytes[count]] = registers[bytes[count+1]]%registers[bytes[count+2]];
         count+=3;
     }
 
-    private void reg(byte[] bytes) {
-        String s = ""+bytes[count+0]+bytes[count+1]+bytes[count+2]+bytes[count+3];
-        registers[bytes[count+4]] = Integer.parseInt(s,2);
+    private void reg() {
+        String s = ""+bytes[count+1]+bytes[count+2]+bytes[count+3]+bytes[count+4];
+        registers[bytes[count]] = Integer.parseInt(s,2);
         count+=5;
     }
 
-    private void notValid(byte b) {
-        System.out.println("Command '"+b+"' not valid");
+    private void or() {
+        registers[bytes[count]] = registers[bytes[count+1]]|registers[bytes[count+2]];
+        count+=3;
+    }
+
+    private void and() {
+        registers[bytes[count]] = registers[bytes[count+1]]&registers[bytes[count+2]];
+        count+=3;
+    }
+
+    private void xor() {
+        registers[bytes[count]] = registers[bytes[count+1]]^registers[bytes[count+2]];
+        count+=3;
+    }    
+
+    private void not() {
+        registers[bytes[count]] = ~registers[bytes[count+1]];
+        count+=2;
+    }
+
+    private void notValid() {
+        System.out.println("Command '"+bytes[count-1]+"' not valid");
         count = Integer.MAX_VALUE;
     }
 
-    private void switchStat(byte[] bytes) {
+    private void switchStat() {
         count++;
         switch(bytes[count-1]) {
-            case 0x01 -> add(bytes);
-            case 0x02 -> mul(bytes);
-            case 0x03 -> sub(bytes);
-            case 0x04 -> div(bytes);
-            case 0x05 -> mod(bytes);
-            case 0x06 -> reg(bytes);
-            default -> notValid(bytes[count-1]);
+            case 0x01 -> add();
+            case 0x02 -> mul();
+            case 0x03 -> sub();
+            case 0x04 -> div();
+            case 0x05 -> mod();
+            case 0x06 -> reg();
+            case 0x07 -> or();
+            case 0x08 -> and();
+            case 0x09 -> xor();
+            case 0x0a -> not();
+            default -> notValid();
         }
     }
 }
