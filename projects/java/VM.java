@@ -1,34 +1,34 @@
-/*
- * it might make sense to make 
- * all methods and variables static and then 
- * make a private constructor.
- * might make more sense to 
- * support different instances 
- * so that multiple sets of registers 
- * can exist in parallel and the VM
- * can support multiple command line
- * interfaces being run simultaneously
- */
 
-public class VM {
 
-    private final int[] registers = new int[16];
-    private int count;
-    private byte[] bytes;
+public class VM extends OpCode{
 
     public VM() {}
 
-    //remove whitespace?
-    //handle invalid code here?
-    //probably makes sense to make 
-    //a separate method for this.
+    /*
+     * this method should be adjusted 
+     * so that more machine code can dynamically 
+     * added to the memory. for example, it should 
+     * be able to take in code that adds a value to
+     * registers 0 and 1, and then take in more
+     * code (in a separate method call) that adds 
+     * those two values and puts them in register 3.
+     * this should execute in the same way as putting 
+     * that code all as one string. the goal is to 
+     * make the VM a bit like a command line interface.
+     */
+
+     /*
+     *this method might be adjusted to take a
+     *second argument that specifies the base 
+     *that the code is in so that hex can be used.
+     */
     public void execute(String code) {
-        code  = preParse(code);
-        this.count = 0;
+        code = preParse(code);
+        count = 0;
         final int n = code.length()/8;
-        bytes = new byte[n];
+        memory = new byte[n];
         for (int i=0; i<n; i++) {
-            bytes[i] = (byte) Integer.parseInt(code.substring(i*8,i*8+8),2);
+            memory[i] = (byte) Integer.parseInt(code.substring(i*8,i*8+8),2);
         }
 
         while(count<n) {
@@ -36,11 +36,47 @@ public class VM {
         }
     }
 
-    //in progress
+    public void execute(byte[] bytes) {
+        count = 0;
+        final int n = bytes.length;
+        memory = bytes;
+        while(count<n) {
+            switchStat();
+        }
+    }
+
+    public static void main(String[] args) {
+        final VM vm = new VM();
+        vm.execute("00000110 00000000 00000000 00000000 00000000 00001111");
+        vm.printRegs();
+    }
+
+    private void switchStat() {
+        count++;
+        switch(memory[count-1]) {
+            case 0x01 -> add();
+            case 0x02 -> mul();
+            case 0x03 -> sub();
+            case 0x04 -> div();
+            case 0x05 -> mod();
+            case 0x06 -> reg();
+            case 0x07 -> or();
+            case 0x08 -> and();
+            case 0x09 -> xor();
+            case 0x0a -> not();
+            case 0x0b -> goTo();
+            case 0x0c -> fi();
+            case 0x0d -> ifElse();
+            default -> notValid();
+        }
+    }
+
+    //in progress.
     //this method will handle simple 
     //formatting and basic errors
 
     //currently removes all characters
+    //besides '1' and '0' from code
     private String preParse(String code) {
         final int n = code.length();
         final StringBuilder sb = new StringBuilder();
@@ -54,76 +90,9 @@ public class VM {
         return new String(sb);
     }
 
-    private void add() {
-        registers[bytes[count]] = registers[bytes[count+1]]+registers[bytes[count+2]];
-        count+=3;
-    }
-
-    private void mul() {
-        registers[bytes[count]] = registers[bytes[count+1]]*registers[bytes[count+2]];
-        count+=3;
-    }
-
-    private void sub() {
-        registers[bytes[count]] = registers[bytes[count+1]]-registers[bytes[count+2]];
-        count+=3;
-    }
-
-    private void div() {
-        registers[bytes[count]] = registers[bytes[count+1]]/registers[bytes[count+2]];
-        count+=3;
-    }
-
-    private void mod() {
-        registers[bytes[count]] = registers[bytes[count+1]]%registers[bytes[count+2]];
-        count+=3;
-    }
-
-    private void reg() {
-        String s = ""+bytes[count+1]+bytes[count+2]+bytes[count+3]+bytes[count+4];
-        registers[bytes[count]] = Integer.parseInt(s,2);
-        count+=5;
-    }
-
-    private void or() {
-        registers[bytes[count]] = registers[bytes[count+1]]|registers[bytes[count+2]];
-        count+=3;
-    }
-
-    private void and() {
-        registers[bytes[count]] = registers[bytes[count+1]]&registers[bytes[count+2]];
-        count+=3;
-    }
-
-    private void xor() {
-        registers[bytes[count]] = registers[bytes[count+1]]^registers[bytes[count+2]];
-        count+=3;
-    }    
-
-    private void not() {
-        registers[bytes[count]] = ~registers[bytes[count+1]];
-        count+=2;
-    }
-
-    private void notValid() {
-        System.out.println("Command '"+bytes[count-1]+"' not valid");
-        count = Integer.MAX_VALUE;
-    }
-
-    private void switchStat() {
-        count++;
-        switch(bytes[count-1]) {
-            case 0x01 -> add();
-            case 0x02 -> mul();
-            case 0x03 -> sub();
-            case 0x04 -> div();
-            case 0x05 -> mod();
-            case 0x06 -> reg();
-            case 0x07 -> or();
-            case 0x08 -> and();
-            case 0x09 -> xor();
-            case 0x0a -> not();
-            default -> notValid();
-        }
+    public void printRegs() {
+        for(int reg: registers) 
+            System.out.print(reg+" ");
+        System.out.println();
     }
 }
