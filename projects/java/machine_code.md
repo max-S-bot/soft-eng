@@ -1,32 +1,39 @@
 
 
-# the machine code is in 8-bit "words"
+# the machine code is in 8-bit "words"/bytes
 # eg int is 4 words,
 # opcodes and registers are 1 word, etc.
 
 # there are 16 32-bit registers.
+# registers default to 0.
 # registers take a full byte
 # to be encoded even though 
 # every register can be encoded 
-# with 4 bits. in general, when
+# with 4 bits. a "value" constitutes
+# 32-bits (an int/register)
+
+# in general, when
 # something needs a fractional part
 # of a byte, the full byte will be used.
-
-# a "value" constitutes 32-bits (an int)
 
 # each int can also be treated as a boolean.
 # wherever a boolean is expected, an int will 
 # evaluate to false when the int is 0, 
 # and true otherwise. 
 
-# "operation" the following two values
-# would return value1 "operation" value2
-# (important for non-commutative operations)
+# every opcode takes a fixed number of inputs.
+# some opcodes do similar things, but take 
+# different amounts of inputs. these are still
+# separate opcodes. there is no opcode overloading.
 
 # opcodes that return a value put it 
 # in a register that is specified 
 # directly after the opcode. other inputs
-# always come after the destination register
+# always come after the destination register.
+
+# "operation" the following two values
+# would return value1 "operation" value2
+# (important for non-commutative operations)
 
 # branching will be implemented by changing 
 # the count instance variable of the VM. 
@@ -52,7 +59,9 @@
 # to true go to the position specified in the next register
 # otherwise go to the position specified in the register
 # after that 
-# 0x0f => store in the next register the 
+# 0x0f => in the following register, store the value 
+# that is at the following memory address (memory 
+# address is stored in it's own register)
 
 
 
