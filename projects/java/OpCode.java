@@ -3,10 +3,9 @@ public class OpCode {
     private final Counter count;
     private byte[] memory;
 
-    public OpCode(int[] registers, Counter count, byte[] memory) {
+    public OpCode(int[] registers, Counter count) {
         this.registers = registers;
         this.count = count;
-        this.memory = memory;
     }
 
     public void updateMemory(byte[] memory) {
@@ -85,7 +84,7 @@ public class OpCode {
         goTo();
     }
 
-    public void storeMem() {
+    public void memToReg() {
         int memAdd = registers[memory[count.n+1]];
         int n = memory[memAdd]<<24;
         n += memory[memAdd+1]<<16;

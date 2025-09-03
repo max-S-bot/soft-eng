@@ -4,20 +4,8 @@ public class VM {
 
     private final int[] registers = new int[16];
     private final Counter count = new Counter();
-    private byte[] memory;
-    private final OpCode opcode = new OpCode(registers,count,memory);
-    /*
-     * this method should be adjusted 
-     * so that more machine code can dynamically 
-     * added to the memory. for example, it should 
-     * be able to take in code that adds a value to
-     * registers 0 and 1, and then take in more
-     * code (in a separate method call) that adds 
-     * those two values and puts them in register 2.
-     * this should execute in the same way as putting 
-     * that code all as one string. the goal is to 
-     * make the VM a bit like a command line interface.
-     */
+    private byte[] memory = {};
+    private final OpCode opcode = new OpCode(registers,count);
 
      /*
      *this method might be adjusted to take a
@@ -27,30 +15,34 @@ public class VM {
     public void execute(String code) {
         code = preParse(code);
         final int n = code.length()/8;
-        memory = new byte[n];
-        opcode.updateMemory(memory);
+        byte[] mCode = new byte[n];
         for (int i=0; i<n; i++) 
-            memory[i] = (byte) Integer.parseInt(code.substring(i*8,i*8+8),2);
-
-        while(count.n<n) 
-            switchStat();
+            mCode[i] = (byte) Integer.parseInt(code.substring(i*8,i*8+8),2);
+        memory = concatArrs(memory,mCode);
+        opcode.updateMemory(memory);
+        final int memSize = memory.length;
+        while(count.n<memSize) 
+            runNextOp();
     }
 
     public void execute(byte[] bytes) {
-        final int n = bytes.length;
-        memory = bytes;
-
-        while(count.n<n)
-            switchStat();
+        memory = concatArrs(memory,bytes);
+        final int memSize = memory.length;
+        opcode.updateMemory(memory);
+        while(count.n<memSize)
+            runNextOp();
     }
 
     public static void main(String[] args) {
         final VM vm = new VM();
-        vm.execute("00000110 00000000 00000000 00000000 00000010 00001111");
+        byte[] bytes = {0x06,0x00,0x00,0x00,0x00,0x0f,0x01,0x00,0x00,0x00};
+        vm.execute(bytes);
+        String nextBytes = "00000001 00000000 00000000 00000000";
+        vm.execute(nextBytes);
         vm.printRegs();
     }
 
-    private void switchStat() {
+    private void runNextOp() {
         count.n++;
         switch(memory[count.n-1]) {
             case 0x01 -> opcode.add();
@@ -66,17 +58,24 @@ public class VM {
             case 0x0b -> opcode.goTo();
             case 0x0c -> opcode.fi();
             case 0x0d -> opcode.ifElse();
-            case 0x0f -> opcode.storeMem();
+            case 0x0f -> opcode.memToReg();
             default -> opcode.notValid();
         }
     }
 
-    //in progress.
-    //this method will handle simple 
-    //formatting and basic errors
+    private byte[] concatArrs(byte[] memory,byte[] mCode) {
+        final int memLen = memory.length;
+        final int codeLen = mCode.length;
+        final byte[] concated = new byte[memLen+codeLen];
+        System.arraycopy(memory,0,concated,0,memLen);
+        System.arraycopy(mCode,0,concated,memLen,codeLen);
+        return concated;
+    }
 
     //currently removes all characters
-    //besides '1' and '0' from code
+    //besides '1' and '0' from code.
+    //the idea is to just remove all whitespace
+    //but doing it this way is much more convenient
     private String preParse(String code) {
         final int n = code.length();
         final StringBuilder sb = new StringBuilder();
