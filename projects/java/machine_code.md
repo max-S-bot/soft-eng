@@ -62,6 +62,9 @@
 # 0x0f => in the following register, store the value 
 # that is at the following memory address (memory 
 # address is stored in it's own register)
+# 0x10 => in the memory address specified by the 
+# following register, store the value from the 
+# register after that 
 
 
 

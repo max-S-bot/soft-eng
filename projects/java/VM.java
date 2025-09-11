@@ -1,36 +1,58 @@
+import java.util.ArrayList;
 
 
 public class VM {
 
     private final int[] registers = new int[16];
-    private final Counter count = new Counter();
+    private int count = 0;
     private byte[] memory = {};
-    private final OpCode opcode = new OpCode(registers,count);
+    private final OpCode opcode = new OpCode(this);
 
-     /*
-     *this method might be adjusted to take a
-     *second argument that specifies the base 
-     *that the code is in so that hex can be used.
-     */
+    private final ArrayList<Integer> memAdds = new ArrayList<>();
+    //this variable together with memory will move to a 
+    //separate memory object 
+
+
+    public int[] getRegisters() {return registers;}
+
+    public byte[] getMemory() {return memory;}  
+    
+    public int getCount() {return count;}
+
+    public void setCount(int n) {count = n;}
+
+    public void increment(int n) {count += n;}
+
+    public int getMemSize() {return memory.length;}
+
+    public int getMemAdd(int n) {return memAdds.get(n);}
+    
+    public void addToMem(byte[] bytes,int memAdd) {
+        if (memAdd>memAdds.size()) {
+            memAdds.add(memAdd+memory.length);
+            memory = concatArrs(memory,bytes);
+        } else {
+            System.arraycopy(bytes,0,memory,memAdd,4);
+        }
+    }
+
     public void execute(String code) {
         code = preParse(code);
         final int n = code.length()/8;
         byte[] mCode = new byte[n];
-        for (int i=0; i<n; i++) 
+        for (int i=0; i<n; i++) {
             mCode[i] = (byte) Integer.parseInt(code.substring(i*8,i*8+8),2);
-        memory = concatArrs(memory,mCode);
-        opcode.updateMemory(memory);
-        final int memSize = memory.length;
-        while(count.n<memSize) 
-            runNextOp();
+        }
+        execute(mCode);
     }
 
     public void execute(byte[] bytes) {
         memory = concatArrs(memory,bytes);
         final int memSize = memory.length;
         opcode.updateMemory(memory);
-        while(count.n<memSize)
+        while(count<memSize) {
             runNextOp();
+        }
     }
 
     public static void main(String[] args) {
@@ -43,8 +65,8 @@ public class VM {
     }
 
     private void runNextOp() {
-        count.n++;
-        switch(memory[count.n-1]) {
+        count++;
+        switch(memory[count-1]) {
             case 0x01 -> opcode.add();
             case 0x02 -> opcode.mul();
             case 0x03 -> opcode.sub();
@@ -58,7 +80,8 @@ public class VM {
             case 0x0b -> opcode.goTo();
             case 0x0c -> opcode.fi();
             case 0x0d -> opcode.ifElse();
-            case 0x0f -> opcode.memToReg();
+            case 0x0f -> opcode.load();
+            case 0x10 -> opcode.store();
             default -> opcode.notValid();
         }
     }
