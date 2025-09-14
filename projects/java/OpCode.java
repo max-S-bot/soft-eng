@@ -1,126 +1,147 @@
-public class OpCode {
+public abstract class OpCode { 
+    public abstract int execute(Memory memory, int[] register, int count);
+}
 
-    private final VM vm;
-    private final int[] registers;
-    private byte[] memory;
-
-
-    public OpCode(VM vm) {
-        this.vm = vm;
-        this.registers = vm.getRegisters();
-        this.memory = vm.getMemory();
+class Add extends OpCode {
+    @Override
+    public int execute(Memory memory, int[] registers, int count) {
+        registers[memory.at(count)] = registers[memory.at(count+1)]+registers[memory.at(count+2)];
+        return 3;
     }
+}
 
-    public void updateMemory(byte[] memory) {
-        this.memory = memory;
+class Mul extends OpCode {
+    @Override
+    public int execute(Memory memory, int[] registers, int count) {
+        registers[memory.at(count)] = registers[memory.at(count+1)]*registers[memory.at(count+2)];
+        return 3;
     }
+}
 
-    public void add() {
-        final int count = vm.getCount();
-        registers[memory[count]] = registers[memory[count+1]]+registers[memory[count+2]];
-        vm.increment(3);
-
+class Sub extends OpCode {
+    @Override
+    public int execute(Memory memory, int[] registers, int count) {
+        registers[memory.at(count)] = registers[memory.at(count+1)]-registers[memory.at(count+2)];
+        return 3;
     }
+}
 
-    public void mul() {
-        final int count = vm.getCount();
-        registers[memory[count]] = registers[memory[count+1]]*registers[memory[count+2]];
-        vm.increment(3);
+class Div extends OpCode {
+    @Override
+    public int execute(Memory memory, int[] registers, int count) {
+        registers[memory.at(count)] = registers[memory.at(count+1)]/registers[memory.at(count+2)];
+        return 3;
     }
+}
 
-    public void sub() {
-        final int count = vm.getCount();
-        registers[memory[count]] = registers[memory[count+1]]-registers[memory[count+2]];
-        vm.increment(3);
+class Mod extends OpCode {
+    @Override
+    public int execute(Memory memory, int[] registers, int count) {
+        registers[memory.at(count)] = registers[memory.at(count+1)]%registers[memory.at(count+2)];
+        return 3;
     }
+}
 
-    public void div() {
-        final int count = vm.getCount();
-        registers[memory[count]] = registers[memory[count+1]]/registers[memory[count+2]];
-        vm.increment(3);
+class Reg extends OpCode {
+    @Override
+    public int execute(Memory memory, int[] registers, int count) {
+        int n = memory.at(count+1)<<24;
+        n += memory.at(count+2)<<16&(256*256*256-1);
+        n += memory.at(count+3)<<8&(256*256-1);
+        n += memory.at(count+4)&255;
+        registers[memory.at(count)] = n;
+        return 5;
     }
+}
 
-    public void mod() {
-        final int count = vm.getCount();
-        registers[memory[count]] = registers[memory[count+1]]%registers[memory[count+2]];
-        vm.increment(3);
+class Or extends OpCode {
+    @Override
+    public int execute(Memory memory, int[] registers, int count) {
+        registers[memory.at(count)] = registers[memory.at(count+1)]|registers[memory.at(count+2)];
+        return 3;
     }
+}
 
-    public void reg() {
-        final int count = vm.getCount();
-        int n = memory[count+1]<<24;
-        n += memory[count+2]<<16;
-        n += memory[count+3]<<8;
-        n += memory[count+4];
-        registers[memory[count]] = n;
-        vm.increment(3);
+class And extends OpCode {
+    @Override
+    public int execute(Memory memory, int[] registers, int count) {
+        registers[memory.at(count)] = registers[memory.at(count+1)]&registers[memory.at(count+2)];
+        return 3;
     }
+}
 
-    public void or() {
-        final int count = vm.getCount();
-        registers[memory[count]] = registers[memory[count+1]]|registers[memory[count+2]];
-        vm.increment(3);
+class Xor extends OpCode {
+    @Override
+    public int execute(Memory memory, int[] registers, int count) {
+        registers[memory.at(count)] = registers[memory.at(count+1)]^registers[memory.at(count+2)];
+        return 3;
     }
+}
 
-    public void and() {
-        final int count = vm.getCount();
-        registers[memory[count]] = registers[memory[count+1]]&registers[memory[count+2]];
-        vm.increment(3);
+class Not extends OpCode {
+    @Override
+    public int execute(Memory memory, int[] registers, int count) {
+        registers[memory.at(count)] = ~registers[memory.at(count+1)];
+    return 2;
     }
+}
 
-    public void xor() {
-        final int count = vm.getCount();
-        registers[memory[count]] = registers[memory[count+1]]^registers[memory[count+2]];
-        vm.increment(3);
-    }    
-
-    public void not() {
-        final int count = vm.getCount();
-        registers[memory[count]] = ~registers[memory[count+1]];
-        vm.increment(3);
+class GoTo extends OpCode {
+    @Override
+    public int execute(Memory memory, int[] registers, int count) { 
+        return registers[memory.at(count)]-count;
     }
+}
 
-    public void goTo() {
-        vm.setCount(registers[memory[vm.getCount()]]);
+class If extends OpCode {
+    @Override
+    public int execute(Memory memory, int[] registers, int count) {
+        final boolean bool = registers[memory.at(count)]!=0;
+        final int memAdd = registers[memory.at(count+1)]-count;
+        return bool ? memAdd : 2;
     }
+}
 
-    //this is the if opcode
-    //if is a reserved keyword
-    public void fi() {
-        vm.increment(1);
-        if (registers[memory[vm.getCount()-1]]!=0) goTo();
-        else vm.increment(1);
+class IfElse extends OpCode {
+    @Override
+    public int execute(Memory memory, int[] registers, int count) {
+        final int n = registers[memory.at(count)]!=0?1:2;
+        return registers[memory.at(count+n)]-count;
     }
+}
 
-    public void ifElse() {
-        if (registers[memory[vm.getCount()]]!=0) vm.increment(1);
-        else vm.increment(2);
-        goTo();
+class Load extends OpCode {
+    @Override
+    public int execute(Memory memory, int[] registers, int count) {
+        final int memAdd = registers[memory.at(count+1)];
+        final byte[] stored = memory.fromStorage(memAdd);
+        int n = stored[0]<<24;
+        n += stored[1]<<16;
+        n += stored[2]<<8;
+        n += stored[3];
+        registers[memory.at(count)] = n;
+        return 2;
     }
+}
 
-    public void load() {
-        final int count = vm.getCount();
-        int memAdd = vm.getMemAdd(registers[memory[count+1]]);
-        int n = memory[memAdd]<<24;
-        n += memory[memAdd+1]<<16;
-        n += memory[memAdd+2]<<8;
-        n += memory[memAdd+3];
-        registers[memory[count]] = n;
-        vm.increment(2);
-    }
-
-    public void store() {
+class Store extends OpCode {
+    @Override
+    public int execute(Memory memory, int[] registers, int count) {
         final byte[] bytes = new byte[4];
-        final int num = registers[memory[vm.getCount()+1]];
+        final int num = registers[memory.at(count+1)];
         for (int i=0; i<4; i++) {
-            bytes[i] = (byte) (num>>8*(3-i));
+            bytes[i] = (byte) (num>>(8*(3-i)));
         }
-        vm.addToMem(bytes,registers[memory[vm.getCount()]]);
-        vm.increment(2);
+        memory.toStorage(registers[memory.at(count)],bytes);
+        return 2;
     }
+}
 
-    public void notValid() {
-        System.out.println("Command '"+memory[vm.getCount()-1]+"' not valid");
-        vm.setCount(Integer.MAX_VALUE);
+class NotValid extends OpCode {
+    @Override
+    public int execute(Memory memory, int[] registers, int count) {
+        System.out.println("Command '"+memory.at(count-1)+"' not valid");
+        System.out.println("Error at: "+(count-1));
+        return Integer.MAX_VALUE-count;
     }
 }
