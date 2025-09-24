@@ -36,4 +36,9 @@ public class Streams {
   public String disemvowel (String s) {
     return s.codePoints().mapToObj(ch->Character.toString(ch)).filter(ch->!isVowel(ch)).reduce("",(a,c)->a+c);
   }
+
+  public int countStartsWithVowel(String[] sArr) {
+    Arrays.stream(sArr).filter(s->isVowel(s.substring(0,1))).count();
+  }
 }
+
