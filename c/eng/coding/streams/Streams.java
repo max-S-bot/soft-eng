@@ -60,5 +60,12 @@ public class Streams {
   public String[] collectShouting(String[] sArr) {
     return Arrays.stream(sArr).map(s->s.toUpperCase()).toArray(String[]::new);
   }
+
+  public int hailstoneLength(int n) {
+    Runnable collatz = (n)->n%2==0?n/2:3*n+1;
+    int k = 1;
+    if (n==1) return k;
+    else return k+hailstoneLength(collatz(n));
+  }
 }
 
