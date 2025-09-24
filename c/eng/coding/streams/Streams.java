@@ -20,7 +20,7 @@ public class Streams {
   }
 
   public int countPrimes(int[] nums) {
-    return Arrays.stream(nums).filter(n->isPrime(n)).length;
+    return Arrays.stream(nums).filter(n->isPrime(n)).count();
   }
 
 }
