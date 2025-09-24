@@ -48,5 +48,9 @@ public class Streams {
   public int[] xs(String[] sArr) {
     return Arrays.stream(sArr).mapToInt(s->s.indexOf("x")).toArray();
   }
+
+  public int countByLength(String[] sArr, int n) {
+    return Arrays.stream(sArr).filter(s->s.length==n).count()
+  }
 }
 
