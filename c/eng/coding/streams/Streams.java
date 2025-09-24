@@ -23,4 +23,7 @@ public class Streams {
     return (int) Arrays.stream(nums).filter(n->isPrime(n)).count();
   }
 
+  public int countVowels(String s) {
+    Arrays.stream(s.toCharArray()).filter(ch->isVowel(String.valueOf(ch)));
+  }
 }
