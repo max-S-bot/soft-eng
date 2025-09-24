@@ -58,7 +58,7 @@ public class Streams {
   }
 
   public String[] collectShouting(String[] sArr) {
-    return Arrays.stream(sArr).map(s->s.toUppercase()).toArray(String[]::new);
+    return Arrays.stream(sArr).map(s->s.toUpperCase()).toArray(String[]::new);
   }
 }
 
