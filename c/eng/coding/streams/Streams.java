@@ -38,7 +38,7 @@ public class Streams {
   }
 
   public int countStartsWithVowel(String[] sArr) {
-    Arrays.stream(sArr).filter(s->isVowel(s.substring(0,1))).count();
+    return (int) Arrays.stream(sArr).filter(s->isVowel(s.substring(0,1))).count();
   }
 }
 
