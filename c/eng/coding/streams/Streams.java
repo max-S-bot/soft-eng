@@ -32,4 +32,8 @@ public class Streams {
     final List<String> list = s.codePoints().mapToObj(ch->Character.toString(ch)).filter(ch->isVowel(ch)).toList();
     return list.size()!=0?s.indexOf(list.get(0)):-1;
   }
+
+  public String disemvowel (String s) {
+    return s.codePoints().mapToObj(ch->Character.toString(ch)).filter(ch->!isVowel(ch)).reduce("",(a,b)->a+b);
+  }
 }
