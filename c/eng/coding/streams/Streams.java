@@ -63,8 +63,7 @@ public class Streams {
 
   public int hailstoneLength(int n) {
     int collatz = n%2==0?n/2:3*n+1;
-    if (n==1) return 1;
-    else return 1+hailstoneLength(collatz);
+    return 1+n==1?0:hailstoneLength(collatz);
   }
 }
 
