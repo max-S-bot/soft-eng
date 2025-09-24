@@ -61,9 +61,12 @@ public class Streams {
     return Arrays.stream(sArr).map(s->s.toUpperCase()).toArray(String[]::new);
   }
 
+  //couldn't figure out what this has to do with
+  //streams. seems more like a recursion problem.
   public int hailstoneLength(int n) {
-    int collatz = n%2==0?n/2:3*n+1;
-    return 1+(n==1?0:hailstoneLength(collatz));
+    return 1+(n==1?0:hailstoneLength(n%2==0?n/2:3*n+1));
   }
+
+  //public int hailstoneMax)()
 }
 
