@@ -62,10 +62,10 @@ public class Streams {
   }
 
   public int hailstoneLength(int n) {
-    Runnable collatz = ()->n%2==0?n/2:3*n+1;
+    int collatz = n%2==0?n/2:3*n+1;
     int k = 1;
     if (n==1) return k;
-    else return k+hailstoneLength(collatz.run());
+    else return k+hailstoneLength(collatz);
   }
 }
 
