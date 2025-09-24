@@ -44,5 +44,9 @@ public class Streams {
   public int totalLength(String[] sArr) {
     return Arrays.stream(sArr).mapToInt(str->str.length()).reduce(0,(a,c)->(a+c));
   }
+
+  public int[] xs(String[] sArr) {
+    return Arrays.stream(sArr).mapToInt(s->s.indexOf("x")).toArray();
+  }
 }
 
