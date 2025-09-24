@@ -67,6 +67,10 @@ public class Streams {
     return 1+(n==1?0:hailstoneLength(n%2==0?n/2:3*n+1));
   }
 
-  //public int hailstoneMax)()
+  public int hailstoneMax(int n) {
+    if (n==1) return 1;
+    final int next = hailstoneMax(n%2==0?n/2:3*n+1);
+    return n>next?n:next;
+  }
 }
 
