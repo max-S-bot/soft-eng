@@ -24,7 +24,7 @@ public class Streams {
   }
 
   public int countVowels(String s) {
-    return (int) Arrays.stream(s.codePoints()).map(ch->Character.toString(ch)).filter(ch->isVowel(ch)).count();
+    return (int) s.codePoints().map(ch->Character.toString(ch)).filter(ch->isVowel(ch)).count();
   }
 
   public int indexOfVowel(String s) {
