@@ -28,6 +28,6 @@ public class Streams {
   }
 
   public int indexOfVowel(String s) {
-    return 0 //s.indexOf(Arrays.stream(s.split("")).filter(ch->isVowel(ch)).toList().get(0));
+    return 0; //s.indexOf(Arrays.stream(s.split("")).filter(ch->isVowel(ch)).toList().get(0));
   }
 }
