@@ -42,7 +42,7 @@ public class Streams {
   }
 
   public int totalLength(String[] sArr) {
-    return Arrays.stream(sArr).reduce(0,(a,str)->(a+str.length()));
+    return Arrays.stream(sArr).reduce(0,(a,String str)->(a+str.length()));
   }
 }
 
