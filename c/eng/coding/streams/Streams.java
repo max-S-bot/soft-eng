@@ -76,7 +76,7 @@ public class Streams {
 
   //as does this one
   public int[] hailstone(int n) {
-    if (n==1) return {1};
+    if (n==1) return new int[]{1};
     final int[] prev = hailstone(n%2==0?n/2:3*n+1);
     final int[] ints = new int[prev.length+1];
     ints[0] = n;
