@@ -1,3 +1,5 @@
+import java.util.Arrays;
+
 public class Streams {
 
   /*
@@ -15,6 +17,10 @@ public class Streams {
       if (n % d == 0) return false;
     }
     return n > 1;
+  }
+
+  public int countPrimes(int[] nums) {
+    return Arrays.stream(nums).filter(n->isPrime(n)).length;
   }
 
 }
