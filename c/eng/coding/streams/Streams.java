@@ -28,7 +28,7 @@ public class Streams {
   }
 
   public int indexOfVowel(String s) {
-    final List<String> = s.codePoints().mapToObj(ch->Character.toString(ch)).filter(ch->isVowel(ch)).toList()
+    final List<String> list = s.codePoints().mapToObj(ch->Character.toString(ch)).filter(ch->isVowel(ch)).toList()
     return list.size()!=0?s.indexOf(list.get(0)):-1;
   }
 }
