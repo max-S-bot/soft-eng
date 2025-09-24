@@ -40,5 +40,9 @@ public class Streams {
   public int countStartsWithVowel(String[] sArr) {
     return (int) Arrays.stream(sArr).filter(s->isVowel(s.substring(0,1))).count();
   }
+
+  public int totalLength(String[] sArr) {
+    Arrays.stream(sArr).reduce(0,(a,str)->a+str.length());
+  }
 }
 
