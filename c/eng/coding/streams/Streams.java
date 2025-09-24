@@ -67,10 +67,21 @@ public class Streams {
     return 1+(n==1?0:hailstoneLength(n%2==0?n/2:3*n+1));
   }
 
+  //this one feels the same as the last one. 
   public int hailstoneMax(int n) {
     if (n==1) return 1;
     final int next = hailstoneMax(n%2==0?n/2:3*n+1);
     return n>next?n:next;
+  }
+
+  //as does this one
+  public int[] hailstone(int n) {
+    if (n==1) return {1};
+    final int[] prev = hailstone(n%2==0?n/2:3*n+1);
+    final int[] ints = new int[prev.length+1];
+    ints[0] = n;
+    System.arraycopy(prev,0,ints,1,prev.length);
+    return ints;
   }
 }
 
