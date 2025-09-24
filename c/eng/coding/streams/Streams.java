@@ -56,5 +56,9 @@ public class Streams {
   public String[] collectFourLetterWords(String[] sArr) {
     return Arrays.stream(sArr).filter(s->s.length()==4).toArray(String[]::new);
   }
+
+  public String[] collectShouting(String[] sArr) {
+    return Arrays.stream(sArr).map(s->s.toUppercase()).toArray(String[]::new);
+  }
 }
 
