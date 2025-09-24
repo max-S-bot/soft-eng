@@ -34,6 +34,6 @@ public class Streams {
   }
 
   public String disemvowel (String s) {
-    return s.codePoints().mapToObj(ch->Character.toString(ch)).filter(ch->!isVowel(ch)).reduce("",(a,b)->a+b);
+    return s.codePoints().mapToObj(ch->Character.toString(ch)).filter(ch->!isVowel(ch)).reduce("",(a,c)->a+c);
   }
 }
