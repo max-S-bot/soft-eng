@@ -24,10 +24,10 @@ public class Streams {
   }
 
   public int countVowels(String s) {
-    return (int) Arrays.stream(s.split("")).filter(ch->isVowel(ch)).count();
+    return (int) Arrays.stream(s.codePoints()).map(ch->Character.toString(ch)).filter(ch->isVowel(ch)).count();
   }
 
   public int indexOfVowel(String s) {
-    return s.indexOf(Arrays.stream(s.split("")).filter(ch->isVowel(ch)).toList().get(0));
+    return 0 //s.indexOf(Arrays.stream(s.split("")).filter(ch->isVowel(ch)).toList().get(0));
   }
 }
