@@ -52,5 +52,9 @@ public class Streams {
   public int countByLength(String[] sArr, int n) {
     return (int) Arrays.stream(sArr).filter(s->s.length()==n).count();
   }
+
+  public String[] collectFourLetterWords(String[] sArr) {
+    return Arrays.stream(sArr).filter(s->s.length()==4).toArray();
+  }
 }
 
