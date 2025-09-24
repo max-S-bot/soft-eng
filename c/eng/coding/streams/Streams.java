@@ -26,4 +26,8 @@ public class Streams {
   public int countVowels(String s) {
     return (int) Arrays.stream(s.split("")).filter(ch->isVowel(ch)).count();
   }
+
+  public int indexOfVowel(String s) {
+    return s.indexOf(Arrays.stream(s.split("")).filter(ch->isVowel(ch)).toList().get(0));
+  }
 }
