@@ -50,7 +50,7 @@ public class Streams {
   }
 
   public int countByLength(String[] sArr, int n) {
-    return Arrays.stream(sArr).filter(s->s.length==n).count();
+    return (int) Arrays.stream(sArr).filter(s->s.length==n).count();
   }
 }
 
