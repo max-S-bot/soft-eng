@@ -1,6 +1,5 @@
 import java.util.Arrays;
 import java.util.List;
-import java.util.stream;
 
 //https://claude.ai/share/30a422a5-495f-4872-873b-7b130125ec86
 
@@ -96,7 +95,7 @@ public class Streams {
   }
 
   public int[] lengthHistogram(String[] sArr) { 
-    return Arrays.stream(sArr).mapToInt(s->s.length()).collect(()->new int[11],(arr,n)->arr[n<10?n:10]++,(arr,other)->arr);
+    return Arrays.stream(sArr).map(s->s.length()).collect(()->new int[11],(arr,n)->arr[n<10?n:10]++,(arr,other)->arr);
   }
 
 }
