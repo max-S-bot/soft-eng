@@ -95,7 +95,7 @@ public class Streams {
   }
 
   public int[] lengthHistogram(String[] sArr) { 
-    return Arrays.stream(sArr).mapToInt(s->s.length()).collect(()->new int[11],(arr,n)->arr[n<10?n:10]++,(arr,other)->arr);
+    //return Arrays.stream(sArr).mapToInt(s->s.length()).collect(()->new int[11],(arr,n)->arr[n<10?n:10]++,(arr,other)->arr);
 
     return Arrays.stream(sArr).mapToInt(s->s.length()).reduce(new int[11],(ints,n)->{ints[n<10?n:10]++; return ints;});
   }
