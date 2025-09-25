@@ -75,6 +75,7 @@ public class Streams {
   }
 
   //as does this one
+  
   public int[] hailstone(int n) {
     if (n==1) return new int[]{1};
     final int[] prev = hailstone(n%2==0?n/2:3*n+1);
@@ -82,9 +83,10 @@ public class Streams {
     ints[0] = n;
     System.arraycopy(prev,0,ints,1,prev.length);
     return ints;
+
   }
 
   public int[] lengthHistogram(String[] sArr) {
-    return new int[11]; //Arrays.stream(sArr);
+    return Arrays.stream(sArr).mapToInt(s->s.length()).collect(Collectors.groupingBy(n->n<10?n:10)).toArray();
   }
 }
