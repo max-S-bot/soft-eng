@@ -87,7 +87,7 @@ public class Streams {
 
   }
 
-  public Integer[] lengthHistogram(String[] sArr) {
+  public Object[] lengthHistogram(String[] sArr) {
     return Arrays.stream(sArr).map(s->s.length()).collect(Collectors.groupingBy(n->n<10?n:10)).keySet().toArray();
   }
 }
