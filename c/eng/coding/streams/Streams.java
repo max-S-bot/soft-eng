@@ -1,6 +1,6 @@
 import java.util.Arrays;
 import java.util.List;
-import java.util.Collectors;
+import java.util.Stream;
 
 public class Streams {
 
