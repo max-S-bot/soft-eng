@@ -93,7 +93,7 @@ public class Streams {
     return ints;*/
 
     final int[] p = {0};
-    return Stream.iterate(n,k->k%2==0?k/2:3*k+1).takeWhile(k->k!=1).reduce(()->new ArrayList<Integer>(),(l,k)->{l.add(k); return l;},(l,o)->l).toArray();
+    return Stream.iterate(n,k->k%2==0?k/2:3*k+1).takeWhile(k->k!=1).reduce(new ArrayList<Integer>(),(l,k)->{l.add(k); return l;},(l,o)->l).toArray();
 
   }
 
