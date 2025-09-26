@@ -168,7 +168,7 @@ public class Streams {
         () -> new int[11],
         (ints, n) -> ints[n < 10 ? n : 10]++,
         (apples, oranges) -> {
-          for (let i=0; i<apples.length; i++) {
+          for (int i=0; i<apples.length; i++) {
             apples[i]+=oranges[i];
           }
         }
