@@ -70,6 +70,7 @@ public class Streams {
   //in one long line.
   public int hailstoneLength(int n) {
     return 1+(n==1?0:hailstoneLength(n%2==0?n/2:3*n+1));
+    return 1+
   }
 
   //this one feels the same as the last one. 
@@ -77,7 +78,7 @@ public class Streams {
   //line to stay true to the spirit of streams.
   public int hailstoneMax(int n) {
     //if (n==1) return 1; return Math.max(n,hailstoneMax(n%2==0?n/2:3*n+1));
-    return Stream.iterate(n,k->k%2==0?k/2:3*k+1).takeWhile(k->k!=1).mapToInt(k->k).reduce(1,(a,c)->Math.max(a,c));
+    return Stream.iterate(n,k->k%2==0?k/2:3*k+1).takeWhile(k->k!=1).reduce(1,(a,c)->Math.max(a,c));
   }
 
   //as does this one
