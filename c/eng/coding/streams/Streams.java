@@ -161,15 +161,16 @@ public class Streams {
   public int[] lengthHistogram(String[] sArr) {
     //return Arrays.stream(sArr).map(s->s.length()).collect(()->new int[11],(arr,n)->arr[n<10?n:10]++,(arr,other)->arr);
 
-    return Arrays.stream(sArr).parallel()
+    return Arrays.stream(sArr)
+      .parallel()
       .mapToInt(s -> s.length())
       .collect(
         () -> new int[11],
-        (ints, n) -> {
-          ints[n < 10 ? n : 10]++;
-        },
+        (ints, n) -> ints[n < 10 ? n : 10]++,
         (apples, oranges) -> {
-
+          for (let i=0; i<apples.length; i++) {
+            apples[i]+=oranges[i];
+          }
         }
       );
     //this was my attempt at using the 2 argument reduce.
