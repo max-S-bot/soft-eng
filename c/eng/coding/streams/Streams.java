@@ -88,8 +88,8 @@ public class Streams {
     ints[0] = n;
     System.arraycopy(prev,0,ints,1,prev.length);
     //return ints;
-    int p = 0;
-    return Stream.iterate(n,k->k%2==0?k/2:3*k+1).takeWhile(k->{p=k; return p!=1;}).mapToInt(k->k).toArray();
+    final int[] p = {0};
+    return Stream.iterate(n,k->k%2==0?k/2:3*k+1).takeWhile(k->{p[0]=k; return p[0]!=1;}).mapToInt(k->k).toArray();
 
   }
 
