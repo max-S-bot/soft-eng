@@ -70,7 +70,7 @@ public class Streams {
   //in one long line.
   public int hailstoneLength(int n) {
     return 1+(n==1?0:hailstoneLength(n%2==0?n/2:3*n+1));
-    return 1+
+    //return 1+
   }
 
   //this one feels the same as the last one. 
