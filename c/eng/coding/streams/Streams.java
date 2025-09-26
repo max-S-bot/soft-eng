@@ -76,18 +76,19 @@ public class Streams {
   //again, putting both statements on the same
   //line to stay true to the spirit of streams.
   public int hailstoneMax(int n) {
-    if (n==1) return 1; return Math.max(n,hailstoneMax(n%2==0?n/2:3*n+1));
+    //if (n==1) return 1; return Math.max(n,hailstoneMax(n%2==0?n/2:3*n+1));
+    return Stream.iterate(n,k->k%2==0?k/2:3*k+1).takeWhile(k->{int t=p[0]; p[0]=k; return t!=1;}).mapToInt(k->k).reduce(0,(a,c)->Math.max(a,c));
   }
 
   //as does this one
   
   public int[] hailstone(int n) {
-    if (n==1) return new int[]{1};
+    /*if (n==1) return new int[]{1};
     final int[] prev = hailstone(n%2==0?n/2:3*n+1);
     final int[] ints = new int[prev.length+1];
     ints[0] = n;
     System.arraycopy(prev,0,ints,1,prev.length);
-    //return ints;
+    return ints;*/
     final int[] p = {0};
     return Stream.iterate(n,k->k%2==0?k/2:3*k+1).takeWhile(k->{int t=p[0]; p[0]=k; return t!=1;}).mapToInt(k->k).toArray();
 
