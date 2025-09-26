@@ -96,9 +96,15 @@ public class Streams {
 
 
   //I tried to do this with collect, but
-  //it gave me an error. in the interest
+  //it gave me an error. I also tried to use 
+  //reduce with an intstream, but it seems like
+  //the return type of reduce has to be the same 
+  //as the generic type of the stream. 
   public int[] lengthHistogram(String[] sArr) { 
-    return Arrays.stream(sArr).mapToInt(s->s.length()).collect(()->new int[11],(arr,n)->arr[n<10?n:10]++,(arr,other)->arr);
+    //return Arrays.stream(sArr).mapToInt(s->s.length()).collect(()->new int[11],(arr,n)->arr[n<10?n:10]++,(arr,other)->arr);
+
+    return Arrays.stream(sArr).mapToInt(s->s.length()).reduce(new int[11],(ints,n)->{ints[n[0]<10?n[0]:10]++;(ints,o)->{for(i:ints){ints[i]+=o[i];}return ints;}});
+
     //return Arrays.stream(sArr).map(s->new int[]{s.length()}).reduce(new int[11],(ints,n)->{ints[n[0]<10?n[0]:10]++; return ints;});
   }
 
