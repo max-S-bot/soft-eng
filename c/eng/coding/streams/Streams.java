@@ -105,11 +105,16 @@ public class Streams {
   different from the generic type of the stream, 
   reduce has to take 3 parameters instead of 2.
   also, intstream doesn't have a 3 parameter reduce
-  method. it seems
+  method. it looks like the third parameter of the
+  reduce method is meant for parallel processing, 
+  similar to collect (just guessing, I'm not sure). 
+  it's unclear what parallel 
+  processing has to do with the return type of 
+  the method itself, though. 
 
   */
   public int[] lengthHistogram(String[] sArr) { 
-    return Arrays.stream(sArr).map(s->s.length()).collect(()->new int[11],(arr,n)->arr[n<10?n:10]++,(arr,other)->0);
+    return Arrays.stream(sArr).map(s->s.length()).collect(()->new Integer[11],(arr,n)->arr[n<10?n:10]++,(arr,other)->arr);
 
     //return Arrays.stream(sArr).map(s->s.length()).reduce(new int[11],(ints,n)->{ints[n<10?n:10]++; return ints;},(ints,o)->{for(int i:ints){ints[i]+=o[i];}return ints;});
 
