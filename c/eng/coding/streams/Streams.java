@@ -167,7 +167,7 @@ public class Streams {
         () -> new int[11],
         (ints, n) -> {
           ints[n < 10 ? n : 10]++;
-          return ints;
+ 
         },
         (apples, oranges) -> new int[7620]
       );
