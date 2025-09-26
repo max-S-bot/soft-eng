@@ -69,8 +69,8 @@ public class Streams {
   //the biggest similarity is that both can be solved
   //in one long line.
   public int hailstoneLength(int n) {
-    return 1+(n==1?0:hailstoneLength(n%2==0?n/2:3*n+1));
-    //return 1+
+    //return 1+(n==1?0:hailstoneLength(n%2==0?n/2:3*n+1));
+    return 1+Stream.iterate(n,k->k%2==0?k/2:3*k+1).takeWhile(k->k!=1)
   }
 
   //this one feels the same as the last one. 
