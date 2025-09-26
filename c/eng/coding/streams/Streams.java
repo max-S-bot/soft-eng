@@ -125,14 +125,16 @@ public class Streams {
 
   */
   public int[] lengthHistogram(String[] sArr) { 
-    //return Arrays.stream(sArr).map(s->s.length()).collect(()->new int[11],(arr,n)->arr[n<10?n:10]++,(arr,other)->{return arr;});
+    //return Arrays.stream(sArr).map(s->s.length()).collect(()->new int[11],(arr,n)->arr[n<10?n:10]++,(arr,other)->arr);
 
     return Arrays.stream(sArr).map(s->s.length()).reduce(new int[11],(ints,n)->{ints[n<10?n:10]++; return ints;},(apples,oranges)->new int[7620]);
 
     //this was my attempt at using the 2 argument reduce.
     //it works but it's not the best way to do it.
     //more than anything, it seems like two argument reduce
-    //is pretty stunted and has 
+    //is pretty stunted and has an unnecessary amount 
+    //of type safety, though maybe I'm missing the point
+    //of that feature. 
     //return Arrays.stream(sArr).map(s->new int[]{s.length()}).reduce(new int[11],(ints,n)->{ints[n[0]<10?n[0]:10]++; return ints;});
   }
 
