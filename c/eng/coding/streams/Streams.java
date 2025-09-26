@@ -75,7 +75,7 @@ public class Streams {
   public int hailstoneMax(int n) {
     if (n==1) return 1;
     final int next = hailstoneMax(n%2==0?n/2:3*n+1);
-    return 0;//Math.max(n,next);
+    return Math.max(n,next);
   }
 
   //as does this one
