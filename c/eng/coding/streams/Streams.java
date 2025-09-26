@@ -99,7 +99,13 @@ public class Streams {
   //it gave me an error. I also tried to use 
   //reduce with an intstream, but it seems like
   //the return type of reduce has to be the same 
-  //as the generic type of the stream. 
+  //as the generic type of the stream.
+  /*
+  apparently, when the return type of reduce is
+  different from the generic type of the stream, 
+  reduce has to take 3 parameters instead of 2.
+  
+  */
   public int[] lengthHistogram(String[] sArr) { 
     //return Arrays.stream(sArr).mapToInt(s->s.length()).collect(()->new int[11],(arr,n)->arr[n<10?n:10]++,(arr,other)->arr);
 
