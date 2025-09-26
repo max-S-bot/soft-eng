@@ -72,9 +72,10 @@ public class Streams {
   }
 
   //this one feels the same as the last one. 
+  //again, putting both statements on the same
+  //line to stay true to the spirit of streams.
   public int hailstoneMax(int n) {
-    if (n==1) return 1;
-    return Math.max(n,hailstoneMax(n%2==0?n/2:3*n+1));
+    if (n==1) return 1; return Math.max(n,hailstoneMax(n%2==0?n/2:3*n+1));
   }
 
   //as does this one
@@ -124,7 +125,7 @@ public class Streams {
   public int[] lengthHistogram(String[] sArr) { 
     //return Arrays.stream(sArr).map(s->s.length()).collect(()->new int[11],(arr,n)->arr[n<10?n:10]++,(arr,other)->{for(int i; i<11;){}return arr;});
 
-    return Arrays.stream(sArr).map(s->s.length()).reduce(new int[11],(ints,n)->{ints[n<10?n:10]++; return ints;},(ints,o)->ints);
+    return Arrays.stream(sArr).map(s->s.length()).reduce(new int[11],(ints,n)->{ints[n<10?n:10]++; return ints;},(ints,o)->new int[7620]);
 
     //return Arrays.stream(sArr).map(s->new int[]{s.length()}).reduce(new int[11],(ints,n)->{ints[n[0]<10?n[0]:10]++; return ints;});
   }
