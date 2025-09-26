@@ -104,12 +104,12 @@ public class Streams {
   apparently, when the return type of reduce is
   different from the generic type of the stream, 
   reduce has to take 3 parameters instead of 2.
-  
+
   */
   public int[] lengthHistogram(String[] sArr) { 
     //return Arrays.stream(sArr).mapToInt(s->s.length()).collect(()->new int[11],(arr,n)->arr[n<10?n:10]++,(arr,other)->arr);
 
-    return Arrays.stream(sArr).mapToInt(s->s.length()).reduce(new int[11],(ints,n)->{ints[n[0]<10?n[0]:10]++; return ints;},(ints,o)->{for(int i:ints){ints[i]+=o[i];}return ints;});
+    return Arrays.stream(sArr).map(s->s.length()).reduce(new int[11],(ints,n)->{ints[n[0]<10?n[0]:10]++; return ints;},(ints,o)->{for(int i:ints){ints[i]+=o[i];}return ints;});
 
     //return Arrays.stream(sArr).map(s->new int[]{s.length()}).reduce(new int[11],(ints,n)->{ints[n[0]<10?n[0]:10]++; return ints;});
   }
