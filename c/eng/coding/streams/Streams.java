@@ -65,6 +65,8 @@ public class Streams {
 
   //couldn't figure out what this has to do with
   //streams. seems more like a recursion problem.
+  //the biggest similarity is that both can be solved
+  //in one long line.
   public int hailstoneLength(int n) {
     return 1+(n==1?0:hailstoneLength(n%2==0?n/2:3*n+1));
   }
@@ -73,7 +75,7 @@ public class Streams {
   public int hailstoneMax(int n) {
     if (n==1) return 1;
     final int next = hailstoneMax(n%2==0?n/2:3*n+1);
-    return n>next?n:next;
+    return Math.max(n,next);
   }
 
   //as does this one
@@ -88,6 +90,13 @@ public class Streams {
 
   }
 
+  //this seems like a much nicer way to deal with
+  //the problem than the "pure" stream method
+  //that's below this one.
+  //using a 3 parameter reduce (or collect,
+  //though I haven't figured out how to use it
+  //yet) is verbose when the third parameter
+  //doesn't actually do anything.
   public int[] TlengthHistogram(String[] sArr) {
     final int[] ints = new int[11]; 
     Arrays.stream(sArr).mapToInt(s->s.length()).forEach(n->ints[n<10?n:10]++);
@@ -114,7 +123,7 @@ public class Streams {
 
   */
   public int[] lengthHistogram(String[] sArr) { 
-    //return Arrays.stream(sArr).map(s->s.length()).collect(()->new int[11],(arr,n)->arr[n<10?n:10]++,(arr,other)->{for(int i:arr){}return arr;});
+    //return Arrays.stream(sArr).map(s->s.length()).collect(()->new int[11],(arr,n)->arr[n<10?n:10]++,(arr,other)->{for(int i; i<11;){}return arr;});
 
     return Arrays.stream(sArr).map(s->s.length()).reduce(new int[11],(ints,n)->{ints[n<10?n:10]++; return ints;},(ints,o)->ints);
 
