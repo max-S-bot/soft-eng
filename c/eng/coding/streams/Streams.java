@@ -93,8 +93,8 @@ public class Streams {
   //this seems like a much nicer way to deal with
   //the problem than the "pure" stream method
   //that's below this one. it still uses streams
-  //for all the heavy lifting, and the idea 
-  //behind it is a lot simpler.
+  //for all the heavy lifting, and the methods
+  //it uses are a lot simpler.
   //using a 3 parameter reduce (or collect,
   //though I haven't figured out how to use it
   //yet) is verbose when the third parameter
@@ -125,10 +125,14 @@ public class Streams {
 
   */
   public int[] lengthHistogram(String[] sArr) { 
-    return Arrays.stream(sArr).map(s->s.length()).collect(()->new int[11],(arr,n)->arr[n<10?n:10]++,(arr,other)->{return arr;});
+    //return Arrays.stream(sArr).map(s->s.length()).collect(()->new int[11],(arr,n)->arr[n<10?n:10]++,(arr,other)->{return arr;});
 
-    //return Arrays.stream(sArr).map(s->s.length()).reduce(new int[11],(ints,n)->{ints[n<10?n:10]++; return ints;},(apples,oranges)->new int[7620]);
+    return Arrays.stream(sArr).map(s->s.length()).reduce(new int[11],(ints,n)->{ints[n<10?n:10]++; return ints;},(apples,oranges)->new int[7620]);
 
+    //this was my attempt at using the 2 argument reduce.
+    //it works but it's not the best way to do it.
+    //more than anything, it seems like two argument reduce
+    //is pretty stunted and has 
     //return Arrays.stream(sArr).map(s->new int[]{s.length()}).reduce(new int[11],(ints,n)->{ints[n[0]<10?n[0]:10]++; return ints;});
   }
 
