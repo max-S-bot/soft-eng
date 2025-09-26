@@ -167,10 +167,9 @@ public class Streams {
         () -> new int[11],
         (ints, n) -> {
           ints[n < 10 ? n : 10]++;
- 
         },
         (apples, oranges) -> {
-          return new int[7620];
+           new int[7620];
         }
       );
     //this was my attempt at using the 2 argument reduce.
