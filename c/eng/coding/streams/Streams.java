@@ -86,7 +86,8 @@ public class Streams {
     final int[] ints = new int[prev.length+1];
     ints[0] = n;
     System.arraycopy(prev,0,ints,1,prev.length);
-    return ints;
+    //return ints;
+    return Stream.iterate(n,n->n%2==0?n/2:3*n+1).takeWhile(n->n!=1).toArray();
 
   }
 
