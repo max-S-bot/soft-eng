@@ -1,0 +1,21 @@
+Dinosaur game
+
+[] Make background and ground 
+    [] also make a current score/max score thing.
+
+[] Make dinosaur
+    [] Animate legs
+    [] Make the rest
+    [] Make the dinosaur jump
+
+[] Make obstacles
+    [] Make different kinds of cacti
+    [] Make flying obstacle thingies. 
+    Are those meant to be pterodactyls? birds?
+
+[] Make the dinosaur die when he hits something.
+Maybe this should be under "Make Obstacles"?
+
+[] Maybe: 
+    [] Make the game speed up over time
+    [] Add day/night cycle 
