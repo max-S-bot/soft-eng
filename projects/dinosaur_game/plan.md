@@ -19,3 +19,5 @@ Maybe this should be under "Make Obstacles"?
 [] Maybe: 
     [] Make the game speed up over time
     [] Add day/night cycle 
+    [] Make the dinosaur duck
+    [] Make clouds
