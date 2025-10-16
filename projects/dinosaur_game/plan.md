@@ -1,7 +1,7 @@
 Dinosaur game
 
-[] Make background and ground 
-    [] also make a current score/max score thing.
+[x] Make background and ground 
+    [x] also make a current score/max score thing.
 
 [] Make dinosaur
     [] Animate legs

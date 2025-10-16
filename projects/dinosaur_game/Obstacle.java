@@ -1,6 +1,5 @@
-import java.util.*;
-import javax.swing.*;
-import java.awt.Point;
+import java.util.ArrayList;
+import java.util.List;
 
 public enum Obstacle {
     CACTUS("projects/dinosaur_game/imgs/cactus.png",200,200),
@@ -13,23 +12,28 @@ public enum Obstacle {
     private final String img;
     private final int width;
     private final int height;
-    public final int x;
-    public int y;
 
     private static final Obstacle[] obstacles = Obstacle.values();
 
-    private static final List<ImageIcon> inGameObsts = new ArrayList<>();
+    private static final List<ObstacleWithLoc> inGameObsts = new ArrayList<>();
 
     private Obstacle(String img, int width, int height) {
         this.img = img;
         this.width = width;
         this.height = height;
-        this.x = 0;
-        this.y = 
     }
 
-    public static  getRand() {
-        inGameObsts.add();
-        return inGameObsts.getLast();
+    public static void getRand() {
+        final int randIndex = (int) (obstacles.length*Math.random());
+        inGameObsts.add(new ObstacleWithLoc(obstacles[randIndex]));
+        
+    }
+
+    private static class ObstacleWithLoc {
+        private final Obstacle o;
+        private final java.awt.Point p = new java.awt.Point();
+        public ObstacleWithLoc (Obstacle o) {
+            this.o = o;
+        }
     }
 }

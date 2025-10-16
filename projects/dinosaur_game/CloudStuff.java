@@ -1,16 +1,17 @@
 import java.awt.Point;
 import java.util.*;
 import javax.swing.ImageIcon;
+import java.awt.Image;
 
 public class CloudStuff {
 
-    private final Map<ImageIcon,Point> clouds = new HashMap<>();
+    public static final int CloudW = 300;
+    public static final int CloudH = 200;
 
-    public CloudStuff() {
-        addCloud();
-    }
+    public static final Map<Image,Point> clouds = new HashMap<>();
 
-    private void addCloud() {
-        ImageIcon cloud = new ImageIcon("imgs/cloud.png");
+
+    public static void addCloud() {
+        clouds.put(new ImageIcon("imgs/cloud.png").getImage(),new Point());
     }
 }

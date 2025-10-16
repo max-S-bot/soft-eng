@@ -1,15 +1,14 @@
-import java.awt.TextArea;
 import java.util.Timer;
 import java.util.TimerTask;
 
-class Score extends TextArea {
+class Score extends java.awt.TextArea {
 
     private int maxScore = 0;
     private int score = 0;
     private Timer timer;
 
     public Score() {
-        super(format(0),1,1,SCROLLBARS_NONE);
+        super(format(0),2,5,SCROLLBARS_NONE);
         setEditable(false);
         setupScore();
     }
@@ -26,7 +25,7 @@ class Score extends TextArea {
                 setText();
                 score++;
             }
-        },0,10);
+        },0,200);
     }
 
     private static String format(int s) {
@@ -47,5 +46,5 @@ class Score extends TextArea {
     //for clarity
     public void newGame() {setText();}
 
-    public long getScore() {return score;}
+    public int getScore() {return score;}
 }

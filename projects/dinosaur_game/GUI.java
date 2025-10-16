@@ -32,8 +32,4 @@ public class GUI {
     // Make the frame actually appear.
     frame.setVisible(true);
   }
-
-  public static void gameOver() {
-    
-  }
 }
