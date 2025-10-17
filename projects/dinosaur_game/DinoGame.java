@@ -11,11 +11,11 @@ public class DinoGame extends JPanel{
     private static final int maxObstGap = 1000;
 
     private final Score score;
+    private final CloudStuff cStuff;
 
     public DinoGame() {
         this.score = new Score();
-        this.add(score);
-        //this.setLayout(null);
+        cStuff = new CloudStuff();
         initGround();
         setFocusable(true);
         //this.add(new JLabel(new ImageIcon("projects/dinosaur_game/imgs/cloud.png")));
@@ -29,6 +29,7 @@ public class DinoGame extends JPanel{
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
         //drawClouds(g);
+        drawScore(g);
         var d = getSize();
         g.setColor(Color.GRAY);
         g.fillRect(0,3*d.height/4, d.width, d.height/4);
@@ -36,16 +37,22 @@ public class DinoGame extends JPanel{
     }
 
     private void drawClouds(Graphics g) {
-        for (Map.Entry<Image,Point> cloud : CloudStuff.clouds.entrySet()) {
+        for (Map.Entry<Image,Point> cloud : cStuff.clouds.entrySet()) {
             final Point p = cloud.getValue();
             final Image img = cloud.getKey();
             g.drawImage(img,p.x,p.y,CloudStuff.CloudW,CloudStuff.CloudH,this);
         }
     }
 
-    @SuppressWarnings("unused")
-    private void displayObstacle() {
-        
+    private void drawScore(Graphics g) {
+        g.drawChars(score.getChars(),0,score.NUM_CH,0,0);
+    }
+
+    private void drawObstacles(Graphics g) {
+        for (Obstacle.ObstWithLoc owl : Obstacle.inGame) {
+            Obstacle o = owl.o;
+            g.drawImage(o.img,owl.p.x,owl.p.y,o.w,o.h,this);
+        }
     }
 }
 

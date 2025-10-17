@@ -1,19 +1,14 @@
 import java.util.Timer;
 import java.util.TimerTask;
 
-class Score extends java.awt.TextArea {
+class Score {
+    public static final int NUM_CH = 11;
 
     private int maxScore = 0;
     private int score = 0;
-    private Timer timer;
+    private final Timer timer;
 
     public Score() {
-        super(format(0),2,5,SCROLLBARS_NONE);
-        setEditable(false);
-        setupScore();
-    }
-
-    private void setupScore() {
         timer = new Timer();
         handleScore();
     }
@@ -22,15 +17,9 @@ class Score extends java.awt.TextArea {
         timer.scheduleAtFixedRate(new TimerTask() {
             @Override
             public void run() {
-                setText();
                 score++;
             }
         },0,200);
-    }
-
-    private static String format(int s) {
-        //staying true to 5 digit max score
-        return String.format("%05d",s % (int)1e5);
     }
 
     public void endGame() {
@@ -39,12 +28,16 @@ class Score extends java.awt.TextArea {
         score = 0;
     }
 
-    private void setText() {
-        setText(format(maxScore)+"\n"+format(score));
+    public void newGame() {
+        handleScore();
     }
 
-    //for clarity
-    public void newGame() {setText();}
+    public char[] getChars() {
+        return (format(maxScore)+"\n"+format(score)).toCharArray();
+    }
 
-    public int getScore() {return score;}
+    private static String format(int s) {
+    //staying true to 5 digit max score
+    return String.format("%05d",s % (int)1e5);
+    }
 }

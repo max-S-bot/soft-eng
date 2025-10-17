@@ -9,31 +9,31 @@ public enum Obstacle {
     HI_PTER("",0,0);
 
 
-    private final String img;
-    private final int width;
-    private final int height;
+    public final java.awt.Image img;
+    public final int w;
+    public final int h;
 
     private static final Obstacle[] obstacles = Obstacle.values();
 
-    private static final List<ObstacleWithLoc> inGameObsts = new ArrayList<>();
+    public static final List<ObstWithLoc> inGame = new ArrayList<>();
 
-    private Obstacle(String img, int width, int height) {
-        this.img = img;
-        this.width = width;
-        this.height = height;
+    private Obstacle (String img, int width, int height) {
+        this.img = new javax.swing.ImageIcon(img).getImage();
+        this.w = width;
+        this.h = height;
     }
 
-    public static void getRand() {
+    public static void newObst() {
         final int randIndex = (int) (obstacles.length*Math.random());
-        inGameObsts.add(new ObstacleWithLoc(obstacles[randIndex]));
-        
+        inGame.add(new ObstWithLoc(obstacles[randIndex]));
     }
 
-    private static class ObstacleWithLoc {
-        private final Obstacle o;
-        private final java.awt.Point p = new java.awt.Point();
-        public ObstacleWithLoc (Obstacle o) {
+    public static class ObstWithLoc {
+        public final Obstacle o;
+        public final java.awt.Point p;
+        public ObstWithLoc (Obstacle o) {
             this.o = o;
+            this.p = new java.awt.Point();
         }
     }
 }
