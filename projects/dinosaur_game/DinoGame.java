@@ -12,16 +12,17 @@ public class DinoGame extends JPanel{
 
     private final Score score;
     private final CloudStuff cStuff;
+    private final Obstacles obstacles = new Obstacles();
 
     public DinoGame() {
-        this.score = new Score();
+        score = new Score();
         cStuff = new CloudStuff();
-        initGround();
+        initGame();
         setFocusable(true);
         //this.add(new JLabel(new ImageIcon("projects/dinosaur_game/imgs/cloud.png")));
     }
 
-    private void initGround() {
+    private void initGame() {
         repaint();
     }
 
@@ -49,9 +50,9 @@ public class DinoGame extends JPanel{
     }
 
     private void drawObstacles(Graphics g) {
-        for (Obstacle.ObstWithLoc owl : Obstacle.inGame) {
-            Obstacle o = owl.o;
-            g.drawImage(o.img,owl.p.x,owl.p.y,o.w,o.h,this);
+        for (Obstacles.ObstWithLoc owl : obstacles.obstacles) {
+            Obstacles.Obstacle o = owl.o();
+            g.drawImage(o.img,owl.p().x,owl.p().y,o.w,o.h,this);
         }
     }
 }
