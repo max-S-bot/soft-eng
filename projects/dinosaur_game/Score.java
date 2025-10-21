@@ -6,10 +6,9 @@ class Score {
 
     private int maxScore = 0;
     private int score = 0;
-    private final Timer timer;
+    private final Timer timer = new Timer();;
 
     public Score() {
-        timer = new Timer();
         handleScore();
     }
 

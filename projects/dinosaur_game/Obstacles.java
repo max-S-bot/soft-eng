@@ -1,15 +1,48 @@
 import java.awt.Point;
-import java.util.LinkedList;
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.Timer;
+import java.util.TimerTask;
 
 
 public class Obstacles {
 
-    public final List<ObstWithLoc> obstacles = new LinkedList<>();
+    public final Set<ObstWithLoc> obstacles = new HashSet<>();
+    private final Timer timer = new Timer();
+
+    /*
+    this will take the dimensions of the game as
+    params so that the initial position can be determined
+    in this class instead of the game class
+    */
+    public Obstacles() {
+        handlePosition();
+    }
 
     public void addObst() {
         final Obstacle o = Obstacle.randObst();
         obstacles.add(new ObstWithLoc(o, new Point()));
+    }
+
+    private void handlePosition() {
+        timer.scheduleAtFixedRate(new TimerTask() {
+            @Override
+            public void run() {
+                for (ObstWithLoc o : obstacles) {
+                    o.p().x -= 1;
+                    if (o.p().x<0) obstacles.remove(o);
+                }
+            }
+        },0,200);
+    }
+
+    public void endGame() {
+        obstacles.clear();
+        timer.cancel();
+    }
+
+    public void newGame() {
+        handlePosition();
     }
 
     public static enum Obstacle {
@@ -18,7 +51,6 @@ public class Obstacles {
         LOW_PTER("", 0, 0),
         MED_PTER("", 0, 0),
         HI_PTER("", 0, 0);
-
 
         public final java.awt.Image img;
         public final int w;

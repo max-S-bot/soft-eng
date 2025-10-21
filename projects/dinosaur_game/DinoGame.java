@@ -1,14 +1,9 @@
 
 import java.awt.*;
-import java.util.*;
 import javax.swing.*;
 
 
 public class DinoGame extends JPanel{
-
-    //not sure if it should be an int or double
-    private static final int minObstGap = 500;
-    private static final int maxObstGap = 1000;
 
     private final Score score;
     private final CloudStuff cStuff;
@@ -38,10 +33,10 @@ public class DinoGame extends JPanel{
     }
 
     private void drawClouds(Graphics g) {
-        for (Map.Entry<Image,Point> cloud : cStuff.clouds.entrySet()) {
-            final Point p = cloud.getValue();
-            final Image img = cloud.getKey();
-            g.drawImage(img,p.x,p.y,CloudStuff.CloudW,CloudStuff.CloudH,this);
+        for (CloudStuff.Cloud cloud : cStuff.clouds) {
+            final Point p = cloud.p();
+            final Image img = cloud.img();
+            g.drawImage(img,p.x,p.y,CloudStuff.W,CloudStuff.H,this);
         }
     }
 
@@ -50,6 +45,7 @@ public class DinoGame extends JPanel{
     }
 
     private void drawObstacles(Graphics g) {
+        //owl is an acronym
         for (Obstacles.ObstWithLoc owl : obstacles.obstacles) {
             Obstacles.Obstacle o = owl.o();
             g.drawImage(o.img,owl.p().x,owl.p().y,o.w,o.h,this);

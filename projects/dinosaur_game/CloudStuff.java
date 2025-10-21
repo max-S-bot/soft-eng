@@ -13,10 +13,14 @@ public class CloudStuff {
 
 
     public final Set<Cloud> clouds = new HashSet<>();
-    private final Timer timer;
+    private final Timer timer = new Timer();
 
+    /*
+    this will take the dimensions of the game as
+    params so that the initial position can be determined
+    in this class instead of the game class
+    */
     public CloudStuff() {
-        timer = new Timer();
         handlePosition();
     }
 
@@ -26,6 +30,7 @@ public class CloudStuff {
             public void run() {
                 for (Cloud c : clouds) {
                     c.p().x -= 1;
+                    if (c.p().x<0) clouds.remove(c);
                 }
             }
         },0,200);
