@@ -1,42 +1,74 @@
 
 import java.awt.*;
+import java.util.Timer;
 import javax.swing.*;
 
 
-public class DinoGame extends JPanel{
+public class DinoGame extends JPanel {
 
-    private final Score score;
+    public static void main(String[] args) {
+        JFrame frame = new JFrame("Dinosaur Game");
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+        frame.setSize(800, 400);
+        //frame.setExtendedState(JFrame.MAXIMIZED_BOTH);
+
+        // Use this to make the frame size to fit the components we put in it.
+        //frame.pack();
+        
+        frame.add(new DinoGame(frame.getSize()));
+        frame.setVisible(true);
+    }
+
+    private final Dimension d;
+    private final int groundY;
+
+    private final Score score = new Score();
     private final CloudStuff cStuff;
-    private final Obstacles obstacles = new Obstacles();
+    private final Obstacles obstacles;
+    private final Dino dino;
+    private final Timer timer = new Timer();
 
-    public DinoGame() {
-        score = new Score();
-        cStuff = new CloudStuff();
-        initGame();
+    public DinoGame(Dimension d) {
+        this.d = d;
+        groundY = 3*d.height/4;
+        cStuff = new CloudStuff(d.width, groundY, d.height);
+        obstacles = new Obstacles(d.width, d.height/2);
+        dino = new Dino(d.width, groundY,d.height);
         setFocusable(true);
-        //this.add(new JLabel(new ImageIcon("projects/dinosaur_game/imgs/cloud.png")));
+        repaint();
+
     }
 
-    private void initGame() {
-        repaint();
-    }
 
     @Override
     protected void paintComponent(Graphics g) {
+
+        System.out.println(d);
         super.paintComponent(g);
-        //drawClouds(g);
-        drawScore(g);
-        var d = getSize();
         g.setColor(Color.GRAY);
-        g.fillRect(0,3*d.height/4, d.width, d.height/4);
-        g.drawImage(new ImageIcon("projects/dinosaur_game/imgs/cactus.png").getImage(),0,3*d.height/4-200,200,200,this);
+        g.fillRect(0, groundY, d.width, d.height/4);
+        
+        drawGround(g);
+        //drawClouds(g);
+        
+        //g.drawImage(new ImageIcon("projects/dinosaur_game/imgs/cactus.png").getImage(),0,groundY-200,200,200,this);
+    }
+
+    private void endGame() {
+
+    }
+
+    /* 
+    private void drawDino(Graphics g) {
+        g.drawImage(dino.img, dino.x(), dino.y(), dino.w, dino.h, this);
     }
 
     private void drawClouds(Graphics g) {
-        for (CloudStuff.Cloud cloud : cStuff.clouds) {
-            final Point p = cloud.p();
-            final Image img = cloud.img();
-            g.drawImage(img,p.x,p.y,CloudStuff.W,CloudStuff.H,this);
+        for (CloudStuff.Cloud c : cStuff.clouds) {
+            final Point p = c.p();
+            final Image img = c.img();
+            g.drawImage(img, p.x, p.y, cStuff.w, cStuff.h, this);
         }
     }
 
@@ -45,11 +77,16 @@ public class DinoGame extends JPanel{
     }
 
     private void drawObstacles(Graphics g) {
-        //owl is an acronym
+        //owl is an acronym 
         for (Obstacles.ObstWithLoc owl : obstacles.obstacles) {
             Obstacles.Obstacle o = owl.o();
             g.drawImage(o.img,owl.p().x,owl.p().y,o.w,o.h,this);
         }
+    } */
+
+    private void drawGround(Graphics g) {
+        g.setColor(Color.GRAY);
+        g.fillRect(0, groundY, d.width, d.height/4);
     }
 }
 

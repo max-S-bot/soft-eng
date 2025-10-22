@@ -8,32 +8,50 @@ import javax.swing.ImageIcon;
 
 public class CloudStuff {
 
-    public static final int W = 300;
-    public static final int H = 200;
-
+    private static final String CLOUD_PATH = "projects/dinosaur_game/imgs/cloud.png";
+    private static final int DELAY = 200;
 
     public final Set<Cloud> clouds = new HashSet<>();
     private final Timer timer = new Timer();
+    private final int startX;
+    private final int lowerY;
+    private final int upperY;
+    public final int w;
+    public final int h;
 
-    /*
-    this will take the dimensions of the game as
-    params so that the initial position can be determined
-    in this class instead of the game class
-    */
-    public CloudStuff() {
+    public CloudStuff(int w, int groundH, int h) {
+        this.startX = w;
+        this.lowerY = groundH;
+        this.upperY = h;
+        this.w = w/10;
+        this.h = h/8;
+
         handlePosition();
     }
 
-    private void handlePosition() {
+    public void addCloud() {
+        final Image img = new ImageIcon(CLOUD_PATH).getImage();
+        clouds.add(new Cloud(img, new Point(startX,randY())));
+    }
+
+    private int randY() {
+        final int dif = upperY - lowerY;
+        return (int) (Math.random()*dif) + lowerY;
+    }
+
+    public static record Cloud(Image img, Point p) {}
+
+        private void handlePosition() {
         timer.scheduleAtFixedRate(new TimerTask() {
             @Override
             public void run() {
                 for (Cloud c : clouds) {
                     c.p().x -= 1;
-                    if (c.p().x<0) clouds.remove(c);
+                    if (c.p().x+w<0) clouds.remove(c);
                 }
+                if (clouds.size()<5) addCloud();
             }
-        },0,200);
+        },0,DELAY);
     }
 
     public void endGame() {
@@ -44,11 +62,4 @@ public class CloudStuff {
     public void newGame() {
         handlePosition();
     }
-
-    public void addCloud() {
-        final Image img = new ImageIcon("imgs/cloud.png").getImage();
-        clouds.add(new Cloud(img, new Point()));
-    }
-
-    public static record Cloud(Image img, Point p) {}
 }
