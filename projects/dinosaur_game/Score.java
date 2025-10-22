@@ -31,7 +31,7 @@ class Score {
         handleScore();
     }
 
-    public char[] getChars() {
+    public char[] chars() {
         return (format(maxScore)+"\n"+format(score)).toCharArray();
     }
 

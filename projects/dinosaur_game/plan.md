@@ -1,7 +1,7 @@
 Dinosaur game
 
 [x] Make background and ground 
-    [x] also make a current score/max score thing.
+    [] also make a current score/max score thing.
 
 [] Make dinosaur
     [] Animate legs
@@ -20,4 +20,4 @@ Maybe this should be under "Make Obstacles"?
     [] Make the game speed up over time
     [] Add day/night cycle 
     [] Make the dinosaur duck
-    [] Make clouds
+    [x] Make clouds

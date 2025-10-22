@@ -57,6 +57,8 @@ public class DinoGame extends JPanel {
         super.paintComponent(g);
         drawGround(g);
         drawClouds(g);
+        drawDino(g);
+
         //g.drawImage(new ImageIcon("projects/dinosaur_game/imgs/cactus.png").getImage(),0,groundY-200,200,200,this);
     }
 
@@ -64,8 +66,9 @@ public class DinoGame extends JPanel {
 
     }
 
-    private void drawDino(Graphics g) {
-        g.drawImage(dino.img, dino.x(), dino.y(), dino.w, dino.h, this);
+    private void drawGround(Graphics g) {
+        g.setColor(Color.GRAY);
+        g.fillRect(0, groundY, d.width, groundH);
     }
 
     private void drawClouds(Graphics g) {
@@ -76,8 +79,12 @@ public class DinoGame extends JPanel {
         }
     }
 
+    private void drawDino(Graphics g) {
+        g.drawImage(dino.img, dino.x(), dino.y(), dino.w, dino.h, this);
+    }
+
     private void drawScore(Graphics g) {
-        g.drawChars(score.getChars(),0,score.NUM_CH,0,0);
+        g.drawChars(score.chars(),0,score.NUM_CH,0,0);
     }
 
     private void drawObstacles(Graphics g) {
@@ -88,9 +95,5 @@ public class DinoGame extends JPanel {
         }
     } 
 
-    private void drawGround(Graphics g) {
-        g.setColor(Color.GRAY);
-        g.fillRect(0, groundY, d.width, groundH);
-    }
 }
 

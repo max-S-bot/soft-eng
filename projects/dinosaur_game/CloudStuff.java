@@ -9,7 +9,7 @@ import javax.swing.ImageIcon;
 public class CloudStuff {
 
     private static final String CLOUD_PATH = "projects/dinosaur_game/imgs/cloud.png";
-    private static final int DELAY = 100;
+    private static final int DELAY = 80;
     private static final double P = .01;
 
     public final List<Cloud> clouds = new LinkedList<>();
@@ -29,14 +29,12 @@ public class CloudStuff {
 
     public void addCloud() {
         final Image img = new ImageIcon(CLOUD_PATH).getImage();
-        clouds.add(new Cloud(img, new Point(startX,randY())));
-        System.out.println("new cloud!");
-        System.out.println(clouds.getLast().p());
+        final Point p = new Point(startX,randY());
+        clouds.add(new Cloud(img, p));
     }
 
     private int randY() {
         return (int) (Math.random()*yRange);
-        
     }
 
     public static record Cloud(Image img, Point p) {}

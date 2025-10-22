@@ -57,7 +57,7 @@ public class Obstacles {
 
     public static record ObstWithLoc(Obstacle o, Point p) {}
 
-        private void handlePosition() {
+    private void handlePosition() {
         timer.scheduleAtFixedRate(new TimerTask() {
             @Override
             public void run() {
