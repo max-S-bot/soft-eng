@@ -1,6 +1,7 @@
 
 import java.awt.*;
 import java.util.Timer;
+import java.util.TimerTask;
 import javax.swing.*;
 
 
@@ -20,8 +21,11 @@ public class DinoGame extends JPanel {
         frame.setVisible(true);
     }
 
+    private static final int DELAY = 50;
+
     private final Dimension d;
     private final int groundY;
+    private final int groundH;
 
     private final Score score = new Score();
     private final CloudStuff cStuff;
@@ -32,10 +36,17 @@ public class DinoGame extends JPanel {
     public DinoGame(Dimension d) {
         this.d = d;
         groundY = 3*d.height/4;
-        cStuff = new CloudStuff(d.width, groundY, d.height);
+        groundH = d.height/4;
+        cStuff = new CloudStuff(d.width, d.height-2*groundH, d.height);
         obstacles = new Obstacles(d.width, d.height/2);
         dino = new Dino(d.width, groundY,d.height);
         setFocusable(true);
+        timer.scheduleAtFixedRate(new TimerTask() {
+                @Override
+                public void run() {
+                    repaint();
+                }
+            },0,DELAY);
         repaint();
 
     }
@@ -43,15 +54,9 @@ public class DinoGame extends JPanel {
 
     @Override
     protected void paintComponent(Graphics g) {
-
-        System.out.println(d);
         super.paintComponent(g);
-        g.setColor(Color.GRAY);
-        g.fillRect(0, groundY, d.width, d.height/4);
-        
         drawGround(g);
-        //drawClouds(g);
-        
+        drawClouds(g);
         //g.drawImage(new ImageIcon("projects/dinosaur_game/imgs/cactus.png").getImage(),0,groundY-200,200,200,this);
     }
 
@@ -59,7 +64,6 @@ public class DinoGame extends JPanel {
 
     }
 
-    /* 
     private void drawDino(Graphics g) {
         g.drawImage(dino.img, dino.x(), dino.y(), dino.w, dino.h, this);
     }
@@ -82,11 +86,11 @@ public class DinoGame extends JPanel {
             Obstacles.Obstacle o = owl.o();
             g.drawImage(o.img,owl.p().x,owl.p().y,o.w,o.h,this);
         }
-    } */
+    } 
 
     private void drawGround(Graphics g) {
         g.setColor(Color.GRAY);
-        g.fillRect(0, groundY, d.width, d.height/4);
+        g.fillRect(0, groundY, d.width, groundH);
     }
 }
 
