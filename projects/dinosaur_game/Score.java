@@ -4,6 +4,7 @@ import java.util.Timer;
 import java.util.TimerTask;
 
 class Score {
+    public static final Color BACKGROUND = Color.WHITE;
     public static final Color COLOR = Color.BLACK;
     private static final int FONT_SIZE = 20;
     public static final Font FONT = new Font("Arial",Font.BOLD,FONT_SIZE);

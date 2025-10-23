@@ -87,6 +87,8 @@ public class DinoGame extends javax.swing.JPanel {
     }
 
     private void drawScore(Graphics g) {
+        g.setColor(score.BACKGROUND);
+        g.fillRect(score.x,0,d.width-score.x,2*score.y);
         g.setColor(score.COLOR);
         g.setFont(score.FONT);
         g.drawString(score.getMaxScore(),score.x,score.y);
