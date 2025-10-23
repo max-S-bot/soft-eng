@@ -2,11 +2,9 @@ import java.awt.Image;
 import java.awt.Point;
 import java.util.HashSet;
 import java.util.Set;
-import java.util.Timer;
-import java.util.TimerTask;
 import javax.swing.ImageIcon;
 
-public class CloudStuff {
+public class CloudStuff extends DinoGamePart {
 
     private static final String CLOUD_PATH = "projects/dinosaur_game/imgs/cloud.png";
     public static final Image IMG = new ImageIcon(CLOUD_PATH).getImage();
@@ -15,7 +13,6 @@ public class CloudStuff {
     private static final double P = .01;
 
     public final Set<Point> clouds = new HashSet<>();
-    private final Timer timer = new Timer();
     private final int startX;
     private final int yRange;
     public final int w;
@@ -26,11 +23,14 @@ public class CloudStuff {
         this.w = w/10;
         this.startX = w;
         this.yRange = yRange-this.h;
-        handlePosition();
+        startDoingStuff();
     }
 
     public void addCloud() {
-        //System.out.println(clouds.size());
+        if (clouds.size()>10) {
+            for (Point p: clouds)
+                System.out.println(p);
+        }
         if (clouds.size()>10) return;
         if (Math.random()>P) return;
         final Point p = new Point(startX,randY());
@@ -41,25 +41,26 @@ public class CloudStuff {
         return (int) (Math.random()*yRange);
     }
 
-    private void handlePosition() {
-        timer.scheduleAtFixedRate(new TimerTask() {
-            @Override
-            public void run() {
-                for (final Point c : clouds) {
-                    c.x -= 1;
-                    if (c.x+w<0) clouds.remove(c);
-                }
-                addCloud();
-            }
-        }, 0, DELAY);
+    @Override
+    protected void doStuff() {
+        for (final Point c : clouds) {
+            c.x -= 1;
+            if (c.x+w<0) clouds.remove(c);
+        }
+        addCloud();
     }
 
+    @Override
     public void endGame() {
+        super.endGame();
         clouds.clear();
-        timer.cancel();
     }
 
     public void newGame() {
-        handlePosition();
+        startDoingStuff();
     }
+
+    @Override
+    protected int getDelay() {return DELAY;}
+
 }

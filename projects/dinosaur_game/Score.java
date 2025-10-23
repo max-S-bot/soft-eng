@@ -1,43 +1,38 @@
 import java.awt.Color;
 import java.awt.Font;
-import java.util.Timer;
-import java.util.TimerTask;
 
-class Score {
+class Score extends DinoGamePart {
     public static final Color BACKGROUND = Color.WHITE;
     public static final Color COLOR = Color.BLACK;
     private static final int FONT_SIZE = 20;
     public static final Font FONT = new Font("Arial",Font.BOLD,FONT_SIZE);
+    private static final int DELAY = 200;
 
     private int maxScore = 0;
     private int score = 0;
-    private final Timer timer = new Timer();
     public final int x;
     public final int y;
 
     public Score(int w) {
         this.x = w - 5*FONT_SIZE;
         this.y = FONT_SIZE;
-        handleScore();
+        startDoingStuff();
     }
 
-    private void handleScore() {
-        timer.scheduleAtFixedRate(new TimerTask() {
-            @Override
-            public void run() {
-                score++;
-            }
-        },0,200);
+    @Override
+    protected void doStuff() {
+        score++;
     }
 
+    @Override
     public void endGame() {
-        timer.cancel();
+        super.endGame();
         maxScore = Math.max(score, maxScore);
         score = 0;
     }
 
     public void newGame() {
-        handleScore();
+        startDoingStuff();
     }
 
     private String format(int s) {
@@ -52,4 +47,7 @@ class Score {
     public String getMaxScore() {
         return format(maxScore);
     }
+
+    @Override
+    protected int getDelay() {return DELAY;}
 }

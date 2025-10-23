@@ -2,11 +2,9 @@ import java.awt.Image;
 import java.awt.Point;
 import java.util.HashSet;
 import java.util.Set;
-import java.util.Timer;
-import java.util.TimerTask;
 import javax.swing.ImageIcon;
 
-public class Obstacles {
+public class Obstacles extends DinoGamePart {
 
     private static final int DELAY = 200;
     private static final double P = .1;
@@ -25,7 +23,6 @@ public class Obstacles {
     private final int[] ws;
     private final int[] hs;
 
-    private final Timer timer = new Timer();
     private final int startX;
     private final int groundH;
     public final Set<Obstacle> obstacles = new HashSet<>();
@@ -35,7 +32,7 @@ public class Obstacles {
         this.groundH = groundH;
         ws = new int[] {};
         hs = new int[] {};
-        handlePosition();
+        startDoingStuff();
     }
 
     public void addObst() {
@@ -52,26 +49,26 @@ public class Obstacles {
 
     public static record Obstacle(Image img, int w, int h, Point p) {}
 
-    private void handlePosition() {
-        timer.scheduleAtFixedRate(new TimerTask() {
-            @Override
-            public void run() {
-                for (Obstacle o : obstacles) {
-                    o.p().x -= 1;
-                    if (o.p().x+o.w<0) obstacles.remove(o);
-                }
-                addObst();
-            }
-        },0,DELAY);
+    @Override 
+    protected void doStuff() {
+        for (Obstacle o : obstacles) {
+            o.p().x -= 1;
+            if (o.p().x+o.w<0) obstacles.remove(o);
+        }
+        addObst();
     }
 
+    @Override
     public void endGame() {
+        super.endGame();
         obstacles.clear();
-        timer.cancel();
     }
 
     public void newGame() {
-        handlePosition();
+        startDoingStuff();
     }
+
+    @Override
+    protected int getDelay() {return DELAY;}
 }
 

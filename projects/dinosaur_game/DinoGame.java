@@ -49,7 +49,6 @@ public class DinoGame extends javax.swing.JPanel {
     }
 
     private void startGame() {
-        dino.jump();
         addKeyListener(dinoJumpListener);
         timer.scheduleAtFixedRate(new TimerTask() {
                 @Override
