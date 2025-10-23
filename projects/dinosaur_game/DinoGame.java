@@ -1,4 +1,3 @@
-
 import java.awt.Dimension;
 import java.awt.Graphics;
 import java.util.Timer;
@@ -87,8 +86,8 @@ public class DinoGame extends javax.swing.JPanel {
     }
 
     private void drawClouds(Graphics g) {
-        for (final java.awt.Point c: cStuff) {
-            g.drawImage(cStuff.IMG, c.x, c.y, cStuff.w, cStuff.h, this);
+        for (final Point c: cStuff) {
+            g.drawImage(cStuff.IMG, c.x(), c.y(), cStuff.w, cStuff.h, this);
         }
     }
 
