@@ -5,7 +5,12 @@ import java.util.Timer;
 import java.util.TimerTask;
 import javax.swing.JFrame;
 
-
+/*
+ * I wanted to have this extend DinoGamePart,
+ * but a class can't extend two classes and 
+ * DinoGamePart needed to have an instance variable
+ * (the timer)
+ */
 public class DinoGame extends javax.swing.JPanel {
 
     public static void main(String[] args) {
@@ -82,7 +87,7 @@ public class DinoGame extends javax.swing.JPanel {
     }
 
     private void drawClouds(Graphics g) {
-        for (final java.awt.Point c : cStuff.clouds) {
+        for (final java.awt.Point c: cStuff) {
             g.drawImage(cStuff.IMG, c.x, c.y, cStuff.w, cStuff.h, this);
         }
     }
@@ -101,7 +106,7 @@ public class DinoGame extends javax.swing.JPanel {
     }
 
     private void drawObstacles(Graphics g) {
-        for (final Obstacles.Obstacle o : obstacles.obstacles) {
+        for (final Obstacles.Obstacle o: obstacles) {
             g.drawImage(o.img(),o.p().x,o.p().y,o.w(),o.h(),this);
         }
     } 

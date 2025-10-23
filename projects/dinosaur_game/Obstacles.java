@@ -4,7 +4,7 @@ import java.util.HashSet;
 import java.util.Set;
 import javax.swing.ImageIcon;
 
-public class Obstacles extends DinoGamePart {
+public class Obstacles extends DinoGamePart implements Iterable<Obstacles.Obstacle>{
 
     private static final int DELAY = 200;
     private static final double P = .1;
@@ -25,18 +25,18 @@ public class Obstacles extends DinoGamePart {
 
     private final int startX;
     private final int groundH;
-    public final Set<Obstacle> obstacles = new HashSet<>();
+    private final Set<Obstacle> obstacles = new HashSet<>();
 
     public Obstacles(int w, int groundH) {
         this.startX = w;
         this.groundH = groundH;
         ws = new int[] {};
         hs = new int[] {};
-        startDoingStuff();
+        //startDoingStuff();
     }
 
     public void addObst() {
-        if (obstacles.size()>10) return;
+        if (obstacles.size()>6) return;
         if (Math.random()>P) return;
         final int randInd = (int) (Math.random()*NUM_OBSTS);
         final Point p = new Point(startX,groundH);
@@ -70,5 +70,10 @@ public class Obstacles extends DinoGamePart {
 
     @Override
     protected int getDelay() {return DELAY;}
+
+    @Override 
+    public java.util.Iterator<Obstacle> iterator() {
+        return obstacles.iterator();
+    }
 }
 
