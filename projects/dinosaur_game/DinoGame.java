@@ -11,7 +11,7 @@ public class DinoGame extends JPanel {
         JFrame frame = new JFrame("Dinosaur Game");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
-        frame.setSize(800, 400);
+        frame.setSize(1000, 450);
         //frame.setExtendedState(JFrame.MAXIMIZED_BOTH);
 
         // Use this to make the frame size to fit the components we put in it.
@@ -22,7 +22,7 @@ public class DinoGame extends JPanel {
     }
 
     private static final int DELAY = 50;
-    private static final Font FONT = new Font(Font.DIALOG,Font.PLAIN,14);
+    private static final Font FONT = new Font("Arial",Font.BOLD,20);
 
     private final Dimension d;
     private final int groundY;
@@ -58,10 +58,8 @@ public class DinoGame extends JPanel {
         super.paintComponent(g);
         drawGround(g);
         drawClouds(g);
-        drawScore(g);
         drawDino(g);
-
-        //g.drawImage(new ImageIcon("projects/dinosaur_game/imgs/cactus.png").getImage(),0,groundY-200,200,200,this);
+        drawScore(g);
     }
 
     private void endGame() {
@@ -84,15 +82,16 @@ public class DinoGame extends JPanel {
     }
 
     private void drawScore(Graphics g) {
+        g.setColor(Color.BLUE);
         g.setFont(FONT);
+        System.out.println(score.toString());
         g.drawString(score.toString(),0,0);
     }
 
     private void drawObstacles(Graphics g) {
         //owl is an acronym 
-        for (final Obstacles.ObstWithLoc owl : obstacles.obstacles) {
-            Obstacles.Obstacle o = owl.o();
-            g.drawImage(o.img,owl.p().x,owl.p().y,o.w,o.h,this);
+        for (final Obstacles.Obstacle o : obstacles.obstacles) {
+            g.drawImage(o.img(),o.p().x,o.p().y,o.w(),o.h(),this);
         }
     } 
 

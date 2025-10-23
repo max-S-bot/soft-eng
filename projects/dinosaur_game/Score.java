@@ -36,7 +36,6 @@ class Score {
 
     @Override
     public String toString() {
-        System.out.println(score);
-        return (format(maxScore)+"\n"+format(score));
+        return format(maxScore)+"\n"+format(score);
     }
 }
