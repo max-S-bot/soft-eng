@@ -30,6 +30,9 @@ public class CloudStuff {
     }
 
     public void addCloud() {
+        System.out.println(clouds.size());
+        if (clouds.size()>10) return;
+        if (Math.random()>P) return;
         final Point p = new Point(startX,randY());
         clouds.add(p);
     }
@@ -46,14 +49,9 @@ public class CloudStuff {
                     c.x -= 1;
                     if (c.x+w<0) clouds.remove(c);
                 }
-                tryToMakeCloud();
+                addCloud();
             }
         },0,DELAY);
-    }
-
-    private void tryToMakeCloud() {
-        if (clouds.size()>10) return;
-        if (Math.random()<P) addCloud();
     }
 
     public void endGame() {

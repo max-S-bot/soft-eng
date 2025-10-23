@@ -5,13 +5,18 @@ import java.util.TimerTask;
 
 class Score {
     public static final Color COLOR = Color.BLACK;
-    public static final Font FONT = new Font("Arial",Font.BOLD,20);
+    private static final int FONT_SIZE = 20;
+    public static final Font FONT = new Font("Arial",Font.BOLD,FONT_SIZE);
 
     private int maxScore = 0;
     private int score = 0;
     private final Timer timer = new Timer();
+    public final int x;
+    public final int y;
 
-    public Score() {
+    public Score(int w) {
+        this.x = w - 5*FONT_SIZE;
+        this.y = FONT_SIZE;
         handleScore();
     }
 

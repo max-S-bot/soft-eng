@@ -1,11 +1,12 @@
 
-import java.awt.*;
+import java.awt.Dimension;
+import java.awt.Graphics;
 import java.util.Timer;
 import java.util.TimerTask;
-import javax.swing.*;
+import javax.swing.JFrame;
 
 
-public class DinoGame extends JPanel {
+public class DinoGame extends javax.swing.JPanel {
 
     public static void main(String[] args) {
         JFrame frame = new JFrame("Dinosaur Game");
@@ -27,7 +28,7 @@ public class DinoGame extends JPanel {
     private final int groundY;
     private final int groundH;
 
-    private final Score score = new Score();
+    private final Score score;
     private final CloudStuff cStuff;
     private final Obstacles obstacles;
     private final Dino dino;
@@ -37,6 +38,7 @@ public class DinoGame extends JPanel {
         this.d = d;
         groundY = 3*d.height/4;
         groundH = d.height/4;
+        score = new Score(d.width);
         cStuff = new CloudStuff(d.width, d.height-2*groundH, d.height);
         obstacles = new Obstacles(d.width, d.height/2);
         dino = new Dino(d.width, groundY,d.height);
@@ -63,16 +65,19 @@ public class DinoGame extends JPanel {
     }
 
     private void endGame() {
-
+        dino.endGame();
+        cStuff.endGame();
+        obstacles.endGame();
+        score.endGame();
     }
 
     private void drawGround(Graphics g) {
-        g.setColor(Color.GRAY);
+        g.setColor(java.awt.Color.GRAY);
         g.fillRect(0, groundY, d.width, groundH);
     }
 
     private void drawClouds(Graphics g) {
-        for (final Point c : cStuff.clouds) {
+        for (final java.awt.Point c : cStuff.clouds) {
             g.drawImage(cStuff.IMG, c.x, c.y, cStuff.w, cStuff.h, this);
         }
     }
@@ -84,8 +89,8 @@ public class DinoGame extends JPanel {
     private void drawScore(Graphics g) {
         g.setColor(score.COLOR);
         g.setFont(score.FONT);
-        g.drawString(score.getMaxScore(),d.width-100,20);
-        g.drawString(score.getScore(),d.width-100,40);
+        g.drawString(score.getMaxScore(),score.x,score.y);
+        g.drawString(score.getScore(),score.x,2*score.y);
     }
 
     private void drawObstacles(Graphics g) {

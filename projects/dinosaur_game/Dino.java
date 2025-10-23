@@ -36,5 +36,7 @@ public class Dino {
             }
         },0,DELAY);
     }
+
+    public void endGame() {timer.cancel();}
     
 }
