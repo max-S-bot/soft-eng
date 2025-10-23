@@ -22,6 +22,7 @@ public class DinoGame extends JPanel {
     }
 
     private static final int DELAY = 50;
+    private static final Font FONT = new Font(Font.DIALOG,Font.PLAIN,14);
 
     private final Dimension d;
     private final int groundY;
@@ -57,6 +58,7 @@ public class DinoGame extends JPanel {
         super.paintComponent(g);
         drawGround(g);
         drawClouds(g);
+        drawScore(g);
         drawDino(g);
 
         //g.drawImage(new ImageIcon("projects/dinosaur_game/imgs/cactus.png").getImage(),0,groundY-200,200,200,this);
@@ -72,10 +74,8 @@ public class DinoGame extends JPanel {
     }
 
     private void drawClouds(Graphics g) {
-        for (CloudStuff.Cloud c : cStuff.clouds) {
-            final Point p = c.p();
-            final Image img = c.img();
-            g.drawImage(img, p.x, p.y, cStuff.w, cStuff.h, this);
+        for (final Point c : cStuff.clouds) {
+            g.drawImage(cStuff.IMG, c.x, c.y, cStuff.w, cStuff.h, this);
         }
     }
 
@@ -84,12 +84,13 @@ public class DinoGame extends JPanel {
     }
 
     private void drawScore(Graphics g) {
-        g.drawChars(score.chars(),0,score.NUM_CH,0,0);
+        g.setFont(FONT);
+        g.drawString(score.toString(),0,0);
     }
 
     private void drawObstacles(Graphics g) {
         //owl is an acronym 
-        for (Obstacles.ObstWithLoc owl : obstacles.obstacles) {
+        for (final Obstacles.ObstWithLoc owl : obstacles.obstacles) {
             Obstacles.Obstacle o = owl.o();
             g.drawImage(o.img,owl.p().x,owl.p().y,o.w,o.h,this);
         }

@@ -4,7 +4,6 @@ import java.util.Timer;
 import java.util.TimerTask;
 import javax.swing.ImageIcon;
 
-
 public class Dino {
     public static final String DINO_PATH = "projects/dinosaur_game/imgs/dino.png";
     public static final Image img = new ImageIcon(DINO_PATH).getImage();
@@ -15,13 +14,13 @@ public class Dino {
     public final int w;
     private final Timer timer = new Timer();
     private final int maxH;
-    private final int dy = -1;
+    private final int dy = 1;
 
     public Dino(int w, int groundY, int h) {
         this.h = h/4;
-        this.w = w/10;
+        this.w = w/8;
         this.maxH = h/2;
-        this.p = new Point(this.w,groundY+this.h);
+        this.p = new Point(this.w,groundY-this.h);
     }
 
     public int x() {return p.x;}
@@ -30,6 +29,7 @@ public class Dino {
 
     public void jump() {
         timer.scheduleAtFixedRate(new TimerTask() {
+            @Override
             public void run() {
                 if (p.y<maxH) p.y += dy;
                 else p.y -= dy;

@@ -2,11 +2,9 @@ import java.util.Timer;
 import java.util.TimerTask;
 
 class Score {
-    public static final int NUM_CH = 11;
-
     private int maxScore = 0;
     private int score = 0;
-    private final Timer timer = new Timer();;
+    private final Timer timer = new Timer();
 
     public Score() {
         handleScore();
@@ -31,12 +29,14 @@ class Score {
         handleScore();
     }
 
-    public char[] chars() {
-        return (format(maxScore)+"\n"+format(score)).toCharArray();
+    private String format(int s) {
+        //staying true to 5 digit max score
+        return String.format("%05d",s % (int)1e5);
     }
 
-    private static String format(int s) {
-    //staying true to 5 digit max score
-    return String.format("%05d",s % (int)1e5);
+    @Override
+    public String toString() {
+        System.out.println(score);
+        return (format(maxScore)+"\n"+format(score));
     }
 }

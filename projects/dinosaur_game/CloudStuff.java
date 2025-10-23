@@ -1,7 +1,7 @@
 import java.awt.Image;
 import java.awt.Point;
-import java.util.LinkedList;
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.Timer;
 import java.util.TimerTask;
 import javax.swing.ImageIcon;
@@ -9,10 +9,12 @@ import javax.swing.ImageIcon;
 public class CloudStuff {
 
     private static final String CLOUD_PATH = "projects/dinosaur_game/imgs/cloud.png";
+    public static final Image IMG = new ImageIcon(CLOUD_PATH).getImage();
+    
     private static final int DELAY = 80;
     private static final double P = .01;
 
-    public final List<Cloud> clouds = new LinkedList<>();
+    public final Set<Point> clouds = new HashSet<>();
     private final Timer timer = new Timer();
     private final int startX;
     private final int yRange;
@@ -28,27 +30,22 @@ public class CloudStuff {
     }
 
     public void addCloud() {
-        final Image img = new ImageIcon(CLOUD_PATH).getImage();
         final Point p = new Point(startX,randY());
-        clouds.add(new Cloud(img, p));
+        clouds.add(p);
     }
 
     private int randY() {
         return (int) (Math.random()*yRange);
     }
 
-    public static record Cloud(Image img, Point p) {}
-
     private void handlePosition() {
         timer.scheduleAtFixedRate(new TimerTask() {
             @Override
             public void run() {
-                final List<Cloud> toRemove = new LinkedList<>();
-                for (Cloud c : clouds) {
-                    c.p().x -= 1;
-                    if (c.p().x+w<0) toRemove.add(c);
+                for (final Point c : clouds) {
+                    c.x -= 1;
+                    if (c.x+w<0) clouds.remove(c);
                 }
-                for (Cloud c : toRemove) clouds.remove(c);
                 tryToMakeCloud();
             }
         },0,DELAY);
