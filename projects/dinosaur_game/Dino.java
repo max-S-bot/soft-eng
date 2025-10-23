@@ -32,7 +32,7 @@ public class Dino {
             public void run() {
                 if (p.y<maxH) p.y += 1;
                 else p.y -= 1;
-                if (p.y<=h) timer.cancel();
+                if (p.y>=h) timer.cancel();
             }
         },0,DELAY);
     }

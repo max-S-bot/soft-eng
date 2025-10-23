@@ -30,7 +30,7 @@ public class CloudStuff {
     }
 
     public void addCloud() {
-        System.out.println(clouds.size());
+        //System.out.println(clouds.size());
         if (clouds.size()>10) return;
         if (Math.random()>P) return;
         final Point p = new Point(startX,randY());
@@ -51,7 +51,7 @@ public class CloudStuff {
                 }
                 addCloud();
             }
-        },0,DELAY);
+        }, 0, DELAY);
     }
 
     public void endGame() {

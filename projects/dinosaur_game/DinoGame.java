@@ -32,6 +32,7 @@ public class DinoGame extends javax.swing.JPanel {
     private final CloudStuff cStuff;
     private final Obstacles obstacles;
     private final Dino dino;
+    private final JumpListener dinoJumpListener;
     private final Timer timer = new Timer();
 
     public DinoGame(Dimension d) {
@@ -42,11 +43,14 @@ public class DinoGame extends javax.swing.JPanel {
         cStuff = new CloudStuff(d.width, d.height-2*groundH, d.height);
         obstacles = new Obstacles(d.width, d.height/2);
         dino = new Dino(d.width, groundY,d.height);
+        dinoJumpListener = new JumpListener(dino);
         setFocusable(true);
         startGame();
     }
 
     private void startGame() {
+        dino.jump();
+        addKeyListener(dinoJumpListener);
         timer.scheduleAtFixedRate(new TimerTask() {
                 @Override
                 public void run() {
@@ -65,6 +69,8 @@ public class DinoGame extends javax.swing.JPanel {
     }
 
     private void endGame() {
+        removeKeyListener(dinoJumpListener);
+        timer.cancel();
         dino.endGame();
         cStuff.endGame();
         obstacles.endGame();
