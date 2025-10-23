@@ -22,7 +22,6 @@ public class DinoGame extends JPanel {
     }
 
     private static final int DELAY = 50;
-    private static final Font FONT = new Font("Arial",Font.BOLD,20);
 
     private final Dimension d;
     private final int groundY;
@@ -42,16 +41,17 @@ public class DinoGame extends JPanel {
         obstacles = new Obstacles(d.width, d.height/2);
         dino = new Dino(d.width, groundY,d.height);
         setFocusable(true);
+        startGame();
+    }
+
+    private void startGame() {
         timer.scheduleAtFixedRate(new TimerTask() {
                 @Override
                 public void run() {
                     repaint();
                 }
-            },0,DELAY);
-        repaint();
-
+        },0,DELAY);
     }
-
 
     @Override
     protected void paintComponent(Graphics g) {
@@ -82,14 +82,13 @@ public class DinoGame extends JPanel {
     }
 
     private void drawScore(Graphics g) {
-        g.setColor(Color.BLUE);
-        g.setFont(FONT);
-        System.out.println(score.toString());
-        g.drawString(score.toString(),0,0);
+        g.setColor(score.COLOR);
+        g.setFont(score.FONT);
+        g.drawString(score.getMaxScore(),d.width-100,20);
+        g.drawString(score.getScore(),d.width-100,40);
     }
 
     private void drawObstacles(Graphics g) {
-        //owl is an acronym 
         for (final Obstacles.Obstacle o : obstacles.obstacles) {
             g.drawImage(o.img(),o.p().x,o.p().y,o.w(),o.h(),this);
         }

@@ -14,7 +14,6 @@ public class Dino {
     public final int w;
     private final Timer timer = new Timer();
     private final int maxH;
-    private final int dy = 1;
 
     public Dino(int w, int groundY, int h) {
         this.h = h/4;
@@ -31,8 +30,8 @@ public class Dino {
         timer.scheduleAtFixedRate(new TimerTask() {
             @Override
             public void run() {
-                if (p.y<maxH) p.y += dy;
-                else p.y -= dy;
+                if (p.y<maxH) p.y += 1;
+                else p.y -= 1;
                 if (p.y<=h) timer.cancel();
             }
         },0,DELAY);

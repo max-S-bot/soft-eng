@@ -1,7 +1,12 @@
+import java.awt.Color;
+import java.awt.Font;
 import java.util.Timer;
 import java.util.TimerTask;
 
 class Score {
+    public static final Color COLOR = Color.BLACK;
+    public static final Font FONT = new Font("Arial",Font.BOLD,20);
+
     private int maxScore = 0;
     private int score = 0;
     private final Timer timer = new Timer();
@@ -34,8 +39,11 @@ class Score {
         return String.format("%05d",s % (int)1e5);
     }
 
-    @Override
-    public String toString() {
-        return format(maxScore)+"\n"+format(score);
+    public String getScore() {
+        return format(score);
+    }
+
+    public String getMaxScore() {
+        return format(maxScore);
     }
 }
