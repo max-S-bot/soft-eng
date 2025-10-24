@@ -1,40 +1,53 @@
 import java.awt.Image;
 import java.util.HashSet;
+import java.util.LinkedList;
+import java.util.List;
 import java.util.Set;
 import javax.swing.ImageIcon;
 
 public class Obstacles extends DinoGamePart implements Iterable<Obstacles.Obstacle> {
 
-    private static final int DELAY = 200;
+    private static final int DELAY = 100;
     private static final double P = .01;
     private static final int MAX_OBSTS = 6;
+    private static final int DX = -10;
 
     private final int startX;
-    private final int groundH;
-    private final Set<Obstacle> obstacles = new HashSet<>();
+    private final int groundY;
+    private final int minGap;
+    private final int wMultiplier;
+    private final int hMultiplier;
+    private final List<Obstacle> obstacles = new LinkedList<>();
     private final Set<Obstacle> toRemove = new HashSet<>();
 
-    public Obstacles(int w, int groundH) {
+    public Obstacles(int w, int groundY, int h) {
         this.startX = w;
-        this.groundH = groundH;
+        this.groundY = groundY;
+        this.minGap = w/MAX_OBSTS;
+        this.wMultiplier = w/25;
+        this.hMultiplier = h/10;
         startDoingStuff();
     }
 
     public void manageObsts() {
         obstacles.removeAll(toRemove);
         toRemove.clear();
-        if (obstacles.size()>MAX_OBSTS) return;
+        if (!obstacles.isEmpty()&&startX-obstacles.getLast().p.x()<minGap) {
+            return;
+        }
         if (Math.random()>P) return;
         final ObstInfo obst = ObstInfo.getRand();
-        final Point p = new Point(startX,groundH);
-        final Obstacle o = new Obstacle(obst.img,obst.w,obst.h,p);
+        final int w = obst.w*wMultiplier;
+        final int h = obst.h*hMultiplier;
+        final Point p = new Point(startX,groundY-h);
+        final Obstacle o = new Obstacle(obst.img, w, h, p);
         obstacles.add(o);
     }
 
     private enum ObstInfo {
-        CACTUS("cactus", 20, 20),
-        CACTI("cacti", 20, 20),
-        PTER("pter", 20, 20);
+        CACTUS("cactus", 1, 2),
+        CACTI("cacti", 2, 2),
+        PTER("pter", 1, 1);
 
         private static final String PATH_START = "projects/dinosaur_game/imgs/";
         private static final ObstInfo[] OBSTS = ObstInfo.values();
@@ -60,8 +73,8 @@ public class Obstacles extends DinoGamePart implements Iterable<Obstacles.Obstac
 
     @Override 
     protected void doStuff() {
-        for (Obstacle o : obstacles) {
-            o.p().move(-1,0);
+        for (Obstacle o: obstacles) {
+            o.p().move(DX, 0);
             if (o.p().x()+o.w<0) toRemove.add(o);
         }
         manageObsts();

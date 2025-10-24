@@ -16,7 +16,7 @@ public class Dino extends DinoGamePart {
     private int dy = -1;
 
     public Dino(int w, int groundY, int h) {
-        this.h = h/4;
+        this.h = h/5;
         this.w = w/8;
         this.maxH = h/3;
         this.y = groundY-this.h;

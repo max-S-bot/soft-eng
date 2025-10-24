@@ -1,3 +1,5 @@
+
+
 public class CollisionChecker {
 
     private final Dino dino;
@@ -9,9 +11,7 @@ public class CollisionChecker {
     }
 
     public boolean colliding() {
-        for (Obstacles.Obstacle o: obstacles) {
-            
-        }
+        //StreamSupport.stream
         return false;
     }
 }
