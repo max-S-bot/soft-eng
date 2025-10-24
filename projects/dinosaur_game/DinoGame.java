@@ -89,6 +89,7 @@ public class DinoGame extends javax.swing.JPanel {
         g.fillRect(0, groundY, d.width, groundH);
     }
 
+    @SuppressWarnings("static-access")
     private void drawClouds(Graphics g) {
         for (final Point c: cStuff) {
             g.drawImage(cStuff.IMG, c.x(), c.y(), cStuff.w, cStuff.h, this);
@@ -96,14 +97,14 @@ public class DinoGame extends javax.swing.JPanel {
     }
 
     private void drawDino(Graphics g) {
-        g.drawImage(dino.IMG, dino.x(), dino.y(), dino.w, dino.h, this);
+        g.drawImage(Dino.IMG, dino.x(), dino.y(), dino.w, dino.h, this);
     }
 
     private void drawScore(Graphics g) {
-        g.setColor(score.BACKGROUND);
+        g.setColor(Score.BACKGROUND);
         g.fillRect(score.x,0,d.width-score.x,2*score.y);
-        g.setColor(score.COLOR);
-        g.setFont(score.FONT);
+        g.setColor(Score.COLOR);
+        g.setFont(Score.FONT);
         g.drawString(score.getMaxScore(),score.x,score.y);
         g.drawString(score.getScore(),score.x,2*score.y);
     }

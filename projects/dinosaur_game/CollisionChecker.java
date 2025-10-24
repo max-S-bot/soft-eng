@@ -11,7 +11,11 @@ public class CollisionChecker {
     }
 
     public boolean colliding() {
-        //StreamSupport.stream
-        return false;
+        return java.util.stream.StreamSupport
+        .stream(obstacles.spliterator(), true)
+        .reduce(false, (b, o) -> {
+            
+            return b;
+        }, (x, y) -> x || y);
     }
 }
