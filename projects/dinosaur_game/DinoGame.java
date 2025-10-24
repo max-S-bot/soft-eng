@@ -23,6 +23,7 @@ public class DinoGame extends javax.swing.JPanel {
     }
 
     private static final int DELAY = 50;
+    private final int LEEWAY = 10;
 
     private final java.awt.Dimension d;
     private final int groundY;
@@ -33,7 +34,6 @@ public class DinoGame extends javax.swing.JPanel {
     private final Obstacles obstacles;
     private final Dino dino;
     private final JumpListener dinoJumpListener;
-    private final CollisionChecker checker;
     private Timer timer = null;
 
     public DinoGame(java.awt.Dimension d) {
@@ -46,7 +46,6 @@ public class DinoGame extends javax.swing.JPanel {
         dino = new Dino(d.width, groundY,d.height);
         dino.jump();
         dinoJumpListener = new JumpListener(dino);
-        checker = new CollisionChecker(dino, obstacles);
         setFocusable(true);
         startGame();
     }
@@ -58,7 +57,7 @@ public class DinoGame extends javax.swing.JPanel {
             @Override
             public void run() {
                 repaint();
-                if (checker.colliding()) {
+                if (colliding()) {
                     endGame();
                 }
             }
@@ -82,6 +81,17 @@ public class DinoGame extends javax.swing.JPanel {
         cStuff.endGame();
         obstacles.endGame();
         score.endGame();
+    }
+
+    private boolean colliding() {
+        return java.util.stream.StreamSupport
+        .stream(obstacles.spliterator(), true)
+        .reduce(false, (b, o) ->
+            b || dino.x() + dino.w
+            > o.p().x() + LEEWAY 
+            && dino.y() + dino.h 
+            > o.p().y() + LEEWAY, 
+        (x, y) -> x || y);
     }
 
     private void drawGround(Graphics g) {
