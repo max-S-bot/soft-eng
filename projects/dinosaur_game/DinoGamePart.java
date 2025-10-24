@@ -2,9 +2,10 @@ import java.util.Timer;
 import java.util.TimerTask;
 
 public abstract class DinoGamePart {
-    private Timer timer = null;
+    private Timer timer = new Timer();
 
     public void startDoingStuff() {
+        timer.cancel();
         timer = new Timer();
         timer.scheduleAtFixedRate(new TimerTask() {
             @Override

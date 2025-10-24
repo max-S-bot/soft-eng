@@ -56,10 +56,10 @@ public class DinoGame extends javax.swing.JPanel {
         addKeyListener(dinoJumpListener);
         timer = new Timer();
         timer.scheduleAtFixedRate(new TimerTask() {
-                @Override
-                public void run() {
-                    repaint();
-                }
+            @Override
+            public void run() {
+                repaint();
+            }
         },0,DELAY);
     }
 

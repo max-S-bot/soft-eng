@@ -8,7 +8,7 @@ public class JumpListener implements java.awt.event.KeyListener{
     @Override
     public void keyPressed(KeyEvent e) {
         System.out.println(e.getKeyChar());
-        //if (e.getKeyChar() == ' ') dino.startDoingStuff();
+        if (e.getKeyChar() == ' ') dino.startDoingStuff();
     }
 
     @Override
