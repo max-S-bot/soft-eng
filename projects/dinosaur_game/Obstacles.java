@@ -80,13 +80,8 @@ public class Obstacles extends DinoGamePart implements Iterable<Obstacles.Obstac
         manageObsts();
     }
 
-    @Override
-    public void endGame() {
-        super.endGame();
-        obstacles.clear();
-    }
-
     public void newGame() {
+        obstacles.clear();
         startDoingStuff();
     }
 

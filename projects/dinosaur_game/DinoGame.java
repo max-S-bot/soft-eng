@@ -61,7 +61,7 @@ public class DinoGame extends javax.swing.JPanel {
                     endGame();
                 }
             }
-        },0,DELAY);
+        }, 0, DELAY);
     }
 
     @Override
