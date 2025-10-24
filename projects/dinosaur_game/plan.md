@@ -6,7 +6,7 @@ Dinosaur game
 [x] Make dinosaur
     [] Animate legs
     [x] Make the rest
-    [] Make the dinosaur jump
+    [x] Make the dinosaur jump
 
 [] Make obstacles
     [] Make different kinds of cacti

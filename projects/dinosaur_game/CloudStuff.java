@@ -23,6 +23,7 @@ public class CloudStuff extends DinoGamePart implements Iterable<Point> {
         this.w = w/10;
         this.startX = w;
         this.yRange = yRange-this.h;
+        System.out.println(this.yRange);
         startDoingStuff();
     }
 

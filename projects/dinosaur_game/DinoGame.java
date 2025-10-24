@@ -44,7 +44,7 @@ public class DinoGame extends javax.swing.JPanel {
         groundY = 3*d.height/4;
         groundH = d.height/4;
         score = new Score(d.width);
-        cStuff = new CloudStuff(d.width, d.height-2*groundH, d.height);
+        cStuff = new CloudStuff(d.width, d.height/3, d.height);
         obstacles = new Obstacles(d.width, d.height/2);
         dino = new Dino(d.width, groundY,d.height);
         dinoJumpListener = new JumpListener(dino);
