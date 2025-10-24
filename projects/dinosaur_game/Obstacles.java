@@ -1,5 +1,4 @@
 import java.awt.Image;
-import java.awt.Point;
 import java.util.HashSet;
 import java.util.Set;
 import javax.swing.ImageIcon;
@@ -52,8 +51,8 @@ public class Obstacles extends DinoGamePart implements Iterable<Obstacles.Obstac
     @Override 
     protected void doStuff() {
         for (Obstacle o : obstacles) {
-            o.p().x -= 1;
-            if (o.p().x+o.w<0) obstacles.remove(o);
+            o.p().move(-1,0);
+            if (o.p().x()+o.w<0) obstacles.remove(o);
         }
         addObst();
     }

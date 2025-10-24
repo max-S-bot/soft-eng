@@ -4,7 +4,7 @@ import javax.swing.ImageIcon;
 
 public class Dino extends DinoGamePart {
     public static final String DINO_PATH = "projects/dinosaur_game/imgs/dino.png";
-    public static final Image img = new ImageIcon(DINO_PATH).getImage();
+    public static final Image IMG = new ImageIcon(DINO_PATH).getImage();
     public static final int DELAY = 200;
 
     private final Point p;

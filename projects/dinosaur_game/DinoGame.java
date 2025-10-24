@@ -37,7 +37,7 @@ public class DinoGame extends javax.swing.JPanel {
     private final Obstacles obstacles;
     private final Dino dino;
     private final JumpListener dinoJumpListener;
-    private final Timer timer = new Timer();
+    private Timer timer = null;
 
     public DinoGame(Dimension d) {
         this.d = d;
@@ -54,6 +54,7 @@ public class DinoGame extends javax.swing.JPanel {
 
     private void startGame() {
         addKeyListener(dinoJumpListener);
+        timer = new Timer();
         timer.scheduleAtFixedRate(new TimerTask() {
                 @Override
                 public void run() {
@@ -92,7 +93,7 @@ public class DinoGame extends javax.swing.JPanel {
     }
 
     private void drawDino(Graphics g) {
-        g.drawImage(dino.img, dino.x(), dino.y(), dino.w, dino.h, this);
+        g.drawImage(dino.IMG, dino.x(), dino.y(), dino.w, dino.h, this);
     }
 
     private void drawScore(Graphics g) {
@@ -106,7 +107,7 @@ public class DinoGame extends javax.swing.JPanel {
 
     private void drawObstacles(Graphics g) {
         for (final Obstacles.Obstacle o: obstacles) {
-            g.drawImage(o.img(),o.p().x,o.p().y,o.w(),o.h(),this);
+            g.drawImage(o.img(), o.p().x(), o.p().y(), o.w(), o.h(), this);
         }
     } 
 

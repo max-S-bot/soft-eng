@@ -8,7 +8,7 @@ public class CloudStuff extends DinoGamePart implements Iterable<Point> {
     private static final String CLOUD_PATH = "projects/dinosaur_game/imgs/cloud.png";
     public static final Image IMG = new ImageIcon(CLOUD_PATH).getImage();
     
-    private static final int DELAY = 10; //80;
+    private static final int DELAY = 60;
     private static final double P = .01;
 
     private final Set<Point> clouds = new HashSet<>();
@@ -21,15 +21,12 @@ public class CloudStuff extends DinoGamePart implements Iterable<Point> {
     public CloudStuff(int w, int yRange, int h) {
         this.h = h/8;
         this.w = w/10;
-        System.out.println(this.w);
         this.startX = w;
         this.yRange = yRange-this.h;
         startDoingStuff();
     }
 
     public void manageClouds() {
-        System.out.println(toRemove);
-        System.out.println(clouds.containsAll(toRemove));
         clouds.removeAll(toRemove);
         toRemove.clear();
         //if (clouds.size()>10) return;
