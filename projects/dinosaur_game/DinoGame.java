@@ -8,7 +8,7 @@ import javax.swing.JFrame;
  * I wanted to have this extend DinoGamePart,
  * but a class can't extend two classes and 
  * DinoGamePart needed to have an instance variable
- * (the timer)
+ * (the timer).
  */
 public class DinoGame extends javax.swing.JPanel {
 

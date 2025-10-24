@@ -5,7 +5,7 @@ Dinosaur game
 
 [x] Make dinosaur
     [] Animate legs
-    [] Make the rest
+    [x] Make the rest
     [] Make the dinosaur jump
 
 [] Make obstacles

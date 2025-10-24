@@ -3,24 +3,10 @@ import java.util.HashSet;
 import java.util.Set;
 import javax.swing.ImageIcon;
 
-public class Obstacles extends DinoGamePart implements Iterable<Obstacles.Obstacle>{
+public class Obstacles extends DinoGamePart implements Iterable<Obstacles.Obstacle> {
 
     private static final int DELAY = 200;
     private static final double P = .1;
-
-    private static final String PATH_START = "projects/dinosaur_game/imgs";
-    private static final Image[] OBSTS = {
-        new ImageIcon(PATH_START + "cactus.png").getImage(),
-        new ImageIcon(PATH_START + "cacti.png").getImage(),
-        new ImageIcon(PATH_START + "high_pter.png").getImage(),
-        new ImageIcon(PATH_START + "low_pter.png").getImage(),
-        new ImageIcon(PATH_START + "med_pter.png").getImage()
-    };
-    private final int NUM_OBSTS = OBSTS.length;
-
-
-    private final int[] ws;
-    private final int[] hs;
 
     private final int startX;
     private final int groundH;
@@ -29,24 +15,46 @@ public class Obstacles extends DinoGamePart implements Iterable<Obstacles.Obstac
     public Obstacles(int w, int groundH) {
         this.startX = w;
         this.groundH = groundH;
-        ws = new int[] {};
-        hs = new int[] {};
         //startDoingStuff();
     }
 
     public void addObst() {
         if (obstacles.size()>6) return;
         if (Math.random()>P) return;
-        final int randInd = (int) (Math.random()*NUM_OBSTS);
+        final ObstInfo obst = ObstInfo.getRand();
         final Point p = new Point(startX,groundH);
-        final Image img = OBSTS[randInd];
-        final int w = ws[randInd];
-        final int h = hs[randInd];
-        final Obstacle o = new Obstacle(img,w,h,p);
+        final Obstacle o = new Obstacle(obst.img,obst.w,obst.h,p);
         obstacles.add(o);
     }
 
-    public static record Obstacle(Image img, int w, int h, Point p) {}
+    private enum ObstInfo {
+        CACTUS("cactus", 0, 0),
+        CACTI("cacti", 0, 0),
+        PTER("pter", 0, 0);
+
+        private static final String PATH_START = "projects/dinosaur_game/imgs/";
+        private static final ObstInfo[] OBSTS = ObstInfo.values();
+        private static final int NUM_OBSTS = OBSTS.length;
+
+        public final Image img;
+        public final int w;
+        public final int h;
+
+        private ObstInfo (String img, int w, int h) {
+            this.img = new ImageIcon(PATH_START+img+".png").getImage();
+            this.w = w;
+            this.h = h;
+        }
+
+        private static ObstInfo getRand() {
+            final int randInd = (int) (Math.random()*NUM_OBSTS);
+            return OBSTS[randInd];
+        }
+
+
+    }
+
+    public record Obstacle(Image img, int w, int h, Point p) {}
 
     @Override 
     protected void doStuff() {
