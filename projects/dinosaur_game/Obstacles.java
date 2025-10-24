@@ -6,20 +6,24 @@ import javax.swing.ImageIcon;
 public class Obstacles extends DinoGamePart implements Iterable<Obstacles.Obstacle> {
 
     private static final int DELAY = 200;
-    private static final double P = .1;
+    private static final double P = .01;
+    private static final int MAX_OBSTS = 6;
 
     private final int startX;
     private final int groundH;
     private final Set<Obstacle> obstacles = new HashSet<>();
+    private final Set<Obstacle> toRemove = new HashSet<>();
 
     public Obstacles(int w, int groundH) {
         this.startX = w;
         this.groundH = groundH;
-        //startDoingStuff();
+        startDoingStuff();
     }
 
-    public void addObst() {
-        if (obstacles.size()>6) return;
+    public void manageObsts() {
+        obstacles.removeAll(toRemove);
+        toRemove.clear();
+        if (obstacles.size()>MAX_OBSTS) return;
         if (Math.random()>P) return;
         final ObstInfo obst = ObstInfo.getRand();
         final Point p = new Point(startX,groundH);
@@ -28,9 +32,9 @@ public class Obstacles extends DinoGamePart implements Iterable<Obstacles.Obstac
     }
 
     private enum ObstInfo {
-        CACTUS("cactus", 0, 0),
-        CACTI("cacti", 0, 0),
-        PTER("pter", 0, 0);
+        CACTUS("cactus", 20, 20),
+        CACTI("cacti", 20, 20),
+        PTER("pter", 20, 20);
 
         private static final String PATH_START = "projects/dinosaur_game/imgs/";
         private static final ObstInfo[] OBSTS = ObstInfo.values();
@@ -50,8 +54,6 @@ public class Obstacles extends DinoGamePart implements Iterable<Obstacles.Obstac
             final int randInd = (int) (Math.random()*NUM_OBSTS);
             return OBSTS[randInd];
         }
-
-
     }
 
     public record Obstacle(Image img, int w, int h, Point p) {}
@@ -60,9 +62,9 @@ public class Obstacles extends DinoGamePart implements Iterable<Obstacles.Obstac
     protected void doStuff() {
         for (Obstacle o : obstacles) {
             o.p().move(-1,0);
-            if (o.p().x()+o.w<0) obstacles.remove(o);
+            if (o.p().x()+o.w<0) toRemove.add(o);
         }
-        addObst();
+        manageObsts();
     }
 
     @Override

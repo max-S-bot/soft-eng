@@ -4,7 +4,7 @@ import java.util.TimerTask;
 public abstract class DinoGamePart {
     private Timer timer = new Timer();
 
-    public void startDoingStuff() {
+    protected void startDoingStuff() {
         timer.cancel();
         timer = new Timer();
         timer.scheduleAtFixedRate(new TimerTask() {
@@ -15,7 +15,7 @@ public abstract class DinoGamePart {
         }, 0, getDelay());
     }
 
-    public void stopDoingStuff() {
+    protected void stopDoingStuff() {
         timer.cancel();
     }
 
@@ -28,7 +28,7 @@ public abstract class DinoGamePart {
      * which has the same shared timer structure 
      * as the other classes that extend this one,
      * but it uses it for slightly different stuff.
-     * So i had to settle on 'doStuff'.
+     * So I had to settle on 'doStuff'.
      */
     abstract protected void doStuff();
 

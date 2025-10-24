@@ -1,4 +1,3 @@
-import java.awt.Dimension;
 import java.awt.Graphics;
 import java.util.Timer;
 import java.util.TimerTask;
@@ -19,16 +18,13 @@ public class DinoGame extends javax.swing.JPanel {
         frame.setSize(1000, 450);
         //frame.setExtendedState(JFrame.MAXIMIZED_BOTH);
 
-        // Use this to make the frame size to fit the components we put in it.
-        //frame.pack();
-        
         frame.add(new DinoGame(frame.getSize()));
         frame.setVisible(true);
     }
 
     private static final int DELAY = 50;
 
-    private final Dimension d;
+    private final java.awt.Dimension d;
     private final int groundY;
     private final int groundH;
 
@@ -37,9 +33,10 @@ public class DinoGame extends javax.swing.JPanel {
     private final Obstacles obstacles;
     private final Dino dino;
     private final JumpListener dinoJumpListener;
+    private final CollisionChecker checker;
     private Timer timer = null;
 
-    public DinoGame(Dimension d) {
+    public DinoGame(java.awt.Dimension d) {
         this.d = d;
         groundY = 3*d.height/4;
         groundH = d.height/4;
@@ -47,7 +44,9 @@ public class DinoGame extends javax.swing.JPanel {
         cStuff = new CloudStuff(d.width, d.height/3, d.height);
         obstacles = new Obstacles(d.width, d.height/2);
         dino = new Dino(d.width, groundY,d.height);
+        dino.jump();
         dinoJumpListener = new JumpListener(dino);
+        checker = new CollisionChecker(dino, obstacles);
         setFocusable(true);
         startGame();
     }
@@ -59,6 +58,9 @@ public class DinoGame extends javax.swing.JPanel {
             @Override
             public void run() {
                 repaint();
+                if (checker.colliding()) {
+                    endGame();
+                }
             }
         },0,DELAY);
     }
@@ -70,6 +72,7 @@ public class DinoGame extends javax.swing.JPanel {
         drawClouds(g);
         drawDino(g);
         drawScore(g);
+        drawObstacles(g);
     }
 
     private void endGame() {
@@ -109,7 +112,6 @@ public class DinoGame extends javax.swing.JPanel {
         for (final Obstacles.Obstacle o: obstacles) {
             g.drawImage(o.img(), o.p().x(), o.p().y(), o.w(), o.h(), this);
         }
-    } 
-
+    }
 }
 
