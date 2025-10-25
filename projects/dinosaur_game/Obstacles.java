@@ -25,8 +25,7 @@ public class Obstacles extends DinoGamePart implements Iterable<Obstacles.Obstac
         this.groundY = groundY;
         this.minGap = w/MAX_OBSTS;
         this.wMultiplier = w/25;
-        this.hMultiplier = h/10;
-        startDoingStuff();
+        this.hMultiplier = h/12;
     }
 
     public void manageObsts() {
@@ -83,7 +82,7 @@ public class Obstacles extends DinoGamePart implements Iterable<Obstacles.Obstac
     @Override
     public void newGame() {
         obstacles.clear();
-        startDoingStuff();
+        super.newGame();
     }
 
     @Override

@@ -16,7 +16,6 @@ class Score extends DinoGamePart {
     public Score(int w) {
         this.x = w - 5*FONT_SIZE;
         this.y = FONT_SIZE;
-        startDoingStuff();
     }
 
     @Override
@@ -29,10 +28,6 @@ class Score extends DinoGamePart {
         super.endGame();
         maxScore = Math.max(score, maxScore);
         score = 0;
-    }
-
-    public void newGame() {
-        startDoingStuff();
     }
 
     private String format(int s) {

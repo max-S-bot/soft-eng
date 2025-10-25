@@ -23,7 +23,6 @@ public class CloudStuff extends DinoGamePart implements Iterable<Point> {
         this.w = w/10;
         this.startX = w;
         this.yRange = yRange-this.h;
-        startDoingStuff();
     }
 
     public void manageClouds() {
@@ -47,11 +46,6 @@ public class CloudStuff extends DinoGamePart implements Iterable<Point> {
             if ((c.x()+w)<0) toRemove.add(c);
         }
         manageClouds();
-    }
-
-    @Override
-    public void newGame() {
-        startDoingStuff();
     }
 
     @Override

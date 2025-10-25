@@ -37,7 +37,9 @@ public abstract class DinoGamePart {
         stopDoingStuff();
     }
 
-    abstract public void newGame();
+    public void newGame() {
+        startDoingStuff();
+    }
 
     abstract protected int getDelay();
 }

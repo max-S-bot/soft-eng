@@ -44,16 +44,15 @@ public class DinoGame extends javax.swing.JPanel {
         score = new Score(d.width);
         cStuff = new CloudStuff(d.width, d.height/3, d.height);
         obstacles = new Obstacles(d.width, groundY, d.height);
-        dino = new Dino(d.width, groundY,d.height);
+        dino = new Dino(d.width, groundY, d.height);
         dino.jump();
         listener = new SpaceListener(dino, this);
+         addKeyListener(listener);
         setFocusable(true);
-        startGame();
     }
 
     public void startGame() {
         inProgress = true;
-        addKeyListener(listener);
         cStuff.newGame();
         score.newGame();
         obstacles.newGame();
