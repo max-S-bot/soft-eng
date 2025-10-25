@@ -2,9 +2,10 @@ import java.util.Timer;
 import java.util.TimerTask;
 
 public abstract class DinoGamePart {
+
     private Timer timer = new Timer();
 
-    protected void startDoingStuff() {
+    protected final void startDoingStuff() {
         timer.cancel();
         timer = new Timer();
         timer.scheduleAtFixedRate(new TimerTask() {
@@ -35,6 +36,8 @@ public abstract class DinoGamePart {
     public void endGame() {
         stopDoingStuff();
     }
+
+    abstract public void newGame();
 
     abstract protected int getDelay();
 }

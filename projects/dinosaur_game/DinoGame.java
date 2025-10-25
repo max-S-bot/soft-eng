@@ -33,8 +33,9 @@ public class DinoGame extends javax.swing.JPanel {
     private final CloudStuff cStuff;
     private final Obstacles obstacles;
     private final Dino dino;
-    private final JumpListener dinoJumpListener;
+    private final SpaceListener listener;
     private Timer timer = null;
+    private boolean inProgress = false;
 
     public DinoGame(java.awt.Dimension d) {
         this.d = d;
@@ -45,13 +46,17 @@ public class DinoGame extends javax.swing.JPanel {
         obstacles = new Obstacles(d.width, groundY, d.height);
         dino = new Dino(d.width, groundY,d.height);
         dino.jump();
-        dinoJumpListener = new JumpListener(dino);
+        listener = new SpaceListener(dino, this);
         setFocusable(true);
         startGame();
     }
 
-    private void startGame() {
-        addKeyListener(dinoJumpListener);
+    public void startGame() {
+        inProgress = true;
+        addKeyListener(listener);
+        cStuff.newGame();
+        score.newGame();
+        obstacles.newGame();
         timer = new Timer();
         timer.scheduleAtFixedRate(new TimerTask() {
             @Override
@@ -75,7 +80,7 @@ public class DinoGame extends javax.swing.JPanel {
     }
 
     private void endGame() {
-        removeKeyListener(dinoJumpListener);
+        inProgress = false;
         timer.cancel();
         dino.endGame();
         cStuff.endGame();
@@ -123,6 +128,10 @@ public class DinoGame extends javax.swing.JPanel {
         for (final Obstacles.Obstacle o: obstacles) {
             g.drawImage(o.img(), o.p().x(), o.p().y(), o.w(), o.h(), this);
         }
+    }
+
+    public boolean inProgress() {
+        return inProgress;
     }
 }
 

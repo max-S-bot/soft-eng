@@ -49,8 +49,8 @@ public class CloudStuff extends DinoGamePart implements Iterable<Point> {
         manageClouds();
     }
 
+    @Override
     public void newGame() {
-        clouds.clear();
         startDoingStuff();
     }
 
