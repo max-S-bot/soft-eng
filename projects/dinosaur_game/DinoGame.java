@@ -7,7 +7,7 @@ import javax.swing.JFrame;
  * I wanted to have this extend DinoGamePart,
  * but a class can't extend two classes and 
  * DinoGamePart needed to have an instance variable
- * (the timer).
+ * (the java.util.Timer).
  */
 public class DinoGame extends javax.swing.JPanel {
 
@@ -23,7 +23,7 @@ public class DinoGame extends javax.swing.JPanel {
     }
 
     private static final int DELAY = 50;
-    private final int LEEWAY = 10;
+    private final int LEEWAY = 8;
 
     private final java.awt.Dimension d;
     private final int groundY;
@@ -33,7 +33,6 @@ public class DinoGame extends javax.swing.JPanel {
     private final CloudStuff cStuff;
     private final Obstacles obstacles;
     private final Dino dino;
-    private final SpaceListener listener;
     private Timer timer = null;
     private boolean inProgress = false;
 
@@ -46,12 +45,11 @@ public class DinoGame extends javax.swing.JPanel {
         obstacles = new Obstacles(d.width, groundY, d.height);
         dino = new Dino(d.width, groundY, d.height);
         dino.jump();
-        listener = new SpaceListener(dino, this);
-         addKeyListener(listener);
+        addKeyListener(new KeyListener(dino, this));
         setFocusable(true);
     }
 
-    public void startGame() {
+    public void newGame() {
         inProgress = true;
         cStuff.newGame();
         score.newGame();
@@ -90,8 +88,10 @@ public class DinoGame extends javax.swing.JPanel {
     private boolean colliding() {
         return java.util.stream.StreamSupport
         .stream(obstacles.spliterator(), true)
-        .reduce(false, (b, o) ->
-            b || dino.x() + dino.w
+        .reduce(false, (b, o) -> 
+            b || o.p().x() + o.w() 
+            > dino.x() + LEEWAY 
+            && dino.x() + dino.w 
             > o.p().x() + LEEWAY 
             && dino.y() + dino.h 
             > o.p().y() + LEEWAY, 

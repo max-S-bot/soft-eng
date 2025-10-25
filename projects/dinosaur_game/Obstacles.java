@@ -7,9 +7,9 @@ import javax.swing.ImageIcon;
 
 public class Obstacles extends DinoGamePart implements Iterable<Obstacles.Obstacle> {
 
-    private static final int DELAY = 100;
-    private static final double P = .01;
-    private static final int MAX_OBSTS = 6;
+    private static final int DELAY = 50;
+    private static final double P = .07;
+    private static final int MAX_OBSTS = 3;
     private static final int DX = -10;
 
     private final int startX;
@@ -25,7 +25,7 @@ public class Obstacles extends DinoGamePart implements Iterable<Obstacles.Obstac
         this.groundY = groundY;
         this.minGap = w/MAX_OBSTS;
         this.wMultiplier = w/25;
-        this.hMultiplier = h/12;
+        this.hMultiplier = h/13;
     }
 
     public void manageObsts() {
