@@ -88,16 +88,17 @@ public class DinoGame extends javax.swing.JPanel {
     }
 
     private boolean colliding() {
+        ImagePart d = dino.part;
         synchronized(obstacles) {
             return java.util.stream.StreamSupport
             .stream(obstacles.spliterator(), true)
             .reduce(false, (b, o) -> 
-                b || o.p().x() + o.w() 
-                > dino.x() + LEEWAY 
-                && dino.x() + dino.w 
-                > o.p().x() + LEEWAY 
-                && dino.y() + dino.h 
-                > o.p().y() + LEEWAY, 
+                b || o.x() + o.w 
+                > d.x() + LEEWAY 
+                && d.x() + d.w 
+                > o.x() + LEEWAY 
+                && d.y() + d.h 
+                > o.y() + LEEWAY, 
             (x, y) -> x || y);
         }
     }
@@ -107,17 +108,17 @@ public class DinoGame extends javax.swing.JPanel {
         g.fillRect(0, groundY, w, groundH);
     }
 
-    @SuppressWarnings("static-access")
     private void drawClouds(Graphics g) {
         synchronized (cStuff) {
-            for (final Point c: cStuff) {
-                g.drawImage(cStuff.IMG, c.x(), c.y(), cStuff.w, cStuff.h, this);
+            for (final ImagePart c: cStuff) {
+                g.drawImage(c.img, c.x(), c.y(), cStuff.w, cStuff.h, this);
             }
         }
     }
 
     private void drawDino(Graphics g) {
-        g.drawImage(Dino.IMG, dino.x(), dino.y(), dino.w, dino.h, this);
+        ImagePart d = dino.part;
+        g.drawImage(d.img, d.x(), d.y(), d.w, d.h, this);
     }
 
     private void drawScore(Graphics g) {
@@ -131,8 +132,8 @@ public class DinoGame extends javax.swing.JPanel {
 
     private void drawObstacles(Graphics g) {
         synchronized(obstacles) {
-            for (final Obstacles.Obstacle o: obstacles) {
-                g.drawImage(o.img(), o.p().x(), o.p().y(), o.w(), o.h(), this);
+            for (final ImagePart o: obstacles) {
+                g.drawImage(o.img, o.x(), o.y(), o.w, o.h, this);
             }
         }
     }

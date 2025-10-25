@@ -1,7 +1,7 @@
 import java.awt.Image;
 import javax.swing.ImageIcon;
 
-public class Obstacles extends MovingDinoGamePart<Obstacles.Obstacle> {
+public class Obstacles extends MovingDinoGamePart {
 
     private static final int DELAY = 50;
     private static final double P = .05;
@@ -31,26 +31,18 @@ public class Obstacles extends MovingDinoGamePart<Obstacles.Obstacle> {
     }
 
     @Override
-    protected Obstacle makeGameObj() {
+    protected ImagePart makeGameObj() {
         if (startX-distFromEnd<minGap) return null;
         distFromEnd = startX;
         final ObstInfo obst = ObstInfo.getRand();
-        final int w = obst.w*wMultiplier;
-        final int h = obst.h*hMultiplier;
-        final Point p = new Point(startX,groundY-h);
-        return new Obstacle(obst.img, w, h, p);
-    }
-
-    @Override
-    protected void manageGameObj(Obstacle o) {
-        o.p().move(DX, 0);
-        if (o.p().x()+o.w() < 0) remove(o);
-        distFromEnd += DX/size();
+        final int w = (int) obst.w*wMultiplier;
+        final int h = (int) obst.h*hMultiplier;
+        return new ImagePart(startX, groundY-h, w, h, obst.img);
     }
 
     private enum ObstInfo {
-        CACTUS("cactus", 1, 2),
-        CACTI("cacti", 2, 2),
+        CACTUS("cactus", 1, 1.98),
+        CACTI("cacti", 1.8, 1.8),
         PTER("pter", 1, 1);
 
         private static final String PATH_START = "projects/dinosaur_game/imgs/";
@@ -58,10 +50,10 @@ public class Obstacles extends MovingDinoGamePart<Obstacles.Obstacle> {
         private static final int NUM_OBSTS = OBSTS.length;
 
         public final Image img;
-        public final int w;
-        public final int h;
+        public final double w;
+        public final double h;
 
-        private ObstInfo (String img, int w, int h) {
+        private ObstInfo (String img, double w, double h) {
             this.img = new ImageIcon(PATH_START+img+".png").getImage();
             this.w = w;
             this.h = h;
@@ -72,8 +64,6 @@ public class Obstacles extends MovingDinoGamePart<Obstacles.Obstacle> {
             return OBSTS[randInd];
         }
     }
-
-    public record Obstacle(Image img, int w, int h, Point p) {}
 
     @Override
     public void newGame() {
@@ -86,5 +76,8 @@ public class Obstacles extends MovingDinoGamePart<Obstacles.Obstacle> {
 
     @Override
     protected double getP() {return P;}
+
+    @Override
+    protected int getDX() {return DX;}
 
 }

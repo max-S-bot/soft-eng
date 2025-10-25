@@ -1,10 +1,11 @@
 import java.awt.Image;
 import javax.swing.ImageIcon;
 
-public class CloudStuff extends MovingDinoGamePart<Point> {
+public class CloudStuff extends MovingDinoGamePart {
 
     private static final String CLOUD_PATH = "projects/dinosaur_game/imgs/cloud.png";
     public static final Image IMG = new ImageIcon(CLOUD_PATH).getImage();
+    private static final int DX = -1;
     
     private static final int DELAY = 60;
     private static final double P = .007;
@@ -22,14 +23,8 @@ public class CloudStuff extends MovingDinoGamePart<Point> {
     }
 
     @Override
-    protected void manageGameObj(Point c) {
-        c.move(-1,0);
-        if ((c.x()+w) < 0) remove(c);
-    }
-
-        @Override
-    protected Point makeGameObj() {
-        return new Point(startX, randY());
+    protected ImagePart makeGameObj() {
+        return new ImagePart(startX, randY(), w , h, IMG);
     }
 
     private int randY() {
@@ -42,4 +37,6 @@ public class CloudStuff extends MovingDinoGamePart<Point> {
     @Override
     protected double getP() {return P;}
 
+    @Override
+    protected int getDX() {return DX;}
 }

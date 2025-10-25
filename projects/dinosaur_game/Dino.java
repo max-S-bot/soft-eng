@@ -8,30 +8,22 @@ public class Dino extends DinoGamePart {
     public static final int DELAY = 45;
     private static final int DY = 5;
 
-    private final Point p;
-    public final int h;
-    public final int w;
-    private final int y;
+    public final ImagePart part;
+    private final int minH;
     private final int maxH;
     private int dy = -DY;
 
     public Dino(int w, int groundY, int h) {
-        this.h = h/6;
-        this.w = w/13;
-        this.maxH = h/3;
-        this.y = groundY-this.h;
-        this.p = new Point(this.w, this.y);
+        maxH = h/3;
+        minH = groundY-h/6;
+        part = new ImagePart(w/13, minH, w/13, h/6, IMG);
     }
-
-    public int x() {return p.x();}
-    
-    public int y() {return p.y();}
 
     @Override
     protected void doStuff() {
-        if (p.y() < maxH) dy = DY;
-        p.move(0, dy);
-        if (p.y() >= y) {
+        if (part.y() < maxH) dy = DY;
+        part.move(0, dy);
+        if (part.y() >= minH) {
             dy = -DY;
             stopDoingStuff();
         }
