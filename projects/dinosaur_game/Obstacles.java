@@ -1,24 +1,19 @@
 import java.awt.Image;
-import java.util.HashSet;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.Set;
 import javax.swing.ImageIcon;
 
-public class Obstacles extends DinoGamePart implements Iterable<Obstacles.Obstacle> {
+public class Obstacles extends MovingDinoGamePart<Obstacles.Obstacle> {
 
     private static final int DELAY = 50;
-    private static final double P = .07;
-    private static final int MAX_OBSTS = 3;
+    private static final double P = .05;
+    private static final int MAX_OBSTS = 2;
     private static final int DX = -10;
 
     private final int startX;
     private final int groundY;
-    private final int minGap;
+    private final double minGap;
     private final int wMultiplier;
     private final int hMultiplier;
-    private final List<Obstacle> obstacles = new LinkedList<>();
-    private final Set<Obstacle> toRemove = new HashSet<>();
+    private double distFromEnd;
 
     public Obstacles(int w, int groundY, int h) {
         this.startX = w;
@@ -26,21 +21,31 @@ public class Obstacles extends DinoGamePart implements Iterable<Obstacles.Obstac
         this.minGap = w/MAX_OBSTS;
         this.wMultiplier = w/25;
         this.hMultiplier = h/13;
+        this.distFromEnd = startX;
     }
 
-    public void manageObsts() {
-        obstacles.removeAll(toRemove);
-        toRemove.clear();
-        if (!obstacles.isEmpty()&&startX-obstacles.getLast().p.x()<minGap) {
-            return;
-        }
-        if (Math.random()>P) return;
+    @Override 
+    protected void doStuff() {
+        super.doStuff();
+        distFromEnd += DX;
+    }
+
+    @Override
+    protected Obstacle makeGameObj() {
+        if (startX-distFromEnd<minGap) return null;
+        distFromEnd = startX;
         final ObstInfo obst = ObstInfo.getRand();
         final int w = obst.w*wMultiplier;
         final int h = obst.h*hMultiplier;
         final Point p = new Point(startX,groundY-h);
-        final Obstacle o = new Obstacle(obst.img, w, h, p);
-        obstacles.add(o);
+        return new Obstacle(obst.img, w, h, p);
+    }
+
+    @Override
+    protected void manageGameObj(Obstacle o) {
+        o.p().move(DX, 0);
+        if (o.p().x()+o.w() < 0) remove(o);
+        distFromEnd += DX/size();
     }
 
     private enum ObstInfo {
@@ -70,27 +75,16 @@ public class Obstacles extends DinoGamePart implements Iterable<Obstacles.Obstac
 
     public record Obstacle(Image img, int w, int h, Point p) {}
 
-    @Override 
-    protected void doStuff() {
-        for (Obstacle o: obstacles) {
-            o.p().move(DX, 0);
-            if (o.p().x()+o.w<0) toRemove.add(o);
-        }
-        manageObsts();
-    }
-
     @Override
     public void newGame() {
-        obstacles.clear();
+        clear();
         super.newGame();
     }
 
     @Override
     protected int getDelay() {return DELAY;}
 
-    @Override 
-    public java.util.Iterator<Obstacle> iterator() {
-        return obstacles.iterator();
-    }
-}
+    @Override
+    protected double getP() {return P;}
 
+}

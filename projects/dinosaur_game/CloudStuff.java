@@ -1,9 +1,7 @@
 import java.awt.Image;
-import java.util.HashSet;
-import java.util.Set;
 import javax.swing.ImageIcon;
 
-public class CloudStuff extends DinoGamePart implements Iterable<Point> {
+public class CloudStuff extends MovingDinoGamePart<Point> {
 
     private static final String CLOUD_PATH = "projects/dinosaur_game/imgs/cloud.png";
     public static final Image IMG = new ImageIcon(CLOUD_PATH).getImage();
@@ -11,8 +9,6 @@ public class CloudStuff extends DinoGamePart implements Iterable<Point> {
     private static final int DELAY = 60;
     private static final double P = .007;
 
-    private final Set<Point> clouds = new HashSet<>();
-    private final Set<Point> toRemove = new HashSet<>();
     private final int startX;
     private final int yRange;
     public final int w;
@@ -25,13 +21,15 @@ public class CloudStuff extends DinoGamePart implements Iterable<Point> {
         this.yRange = yRange-this.h;
     }
 
-    public void manageClouds() {
-        clouds.removeAll(toRemove);
-        toRemove.clear();
-        //if (clouds.size()>10) return;
-        if (Math.random()>P) return;
-        final Point p = new Point(startX,randY());
-        clouds.add(p);
+    @Override
+    protected void manageGameObj(Point c) {
+        c.move(-1,0);
+        if ((c.x()+w) < 0) remove(c);
+    }
+
+        @Override
+    protected Point makeGameObj() {
+        return new Point(startX, randY());
     }
 
     private int randY() {
@@ -39,20 +37,9 @@ public class CloudStuff extends DinoGamePart implements Iterable<Point> {
     }
 
     @Override
-    protected void doStuff() {
-        toRemove.clear();
-        for (final Point c: clouds) {
-            c.move(-1,0);
-            if ((c.x()+w)<0) toRemove.add(c);
-        }
-        manageClouds();
-    }
-
-    @Override
     protected int getDelay() {return DELAY;}
 
     @Override
-    public java.util.Iterator<Point> iterator() {
-        return clouds.iterator();
-    }
+    protected double getP() {return P;}
+
 }

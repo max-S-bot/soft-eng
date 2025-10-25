@@ -23,9 +23,10 @@ public class DinoGame extends javax.swing.JPanel {
     }
 
     private static final int DELAY = 50;
-    private final int LEEWAY = 8;
+    private static final int LEEWAY = 8;
 
-    private final java.awt.Dimension d;
+    private final int w;
+    private final int h;
     private final int groundY;
     private final int groundH;
 
@@ -37,9 +38,10 @@ public class DinoGame extends javax.swing.JPanel {
     private boolean inProgress = false;
 
     public DinoGame(java.awt.Dimension d) {
-        this.d = d;
-        groundY = 3*d.height/4;
-        groundH = d.height/4;
+        w = d.width;
+        h = d.height;
+        groundY = 3*h/4;
+        groundH = h/4;
         score = new Score(d.width);
         cStuff = new CloudStuff(d.width, d.height/3, d.height);
         obstacles = new Obstacles(d.width, groundY, d.height);
@@ -86,27 +88,31 @@ public class DinoGame extends javax.swing.JPanel {
     }
 
     private boolean colliding() {
-        return java.util.stream.StreamSupport
-        .stream(obstacles.spliterator(), true)
-        .reduce(false, (b, o) -> 
-            b || o.p().x() + o.w() 
-            > dino.x() + LEEWAY 
-            && dino.x() + dino.w 
-            > o.p().x() + LEEWAY 
-            && dino.y() + dino.h 
-            > o.p().y() + LEEWAY, 
-        (x, y) -> x || y);
+        synchronized(obstacles) {
+            return java.util.stream.StreamSupport
+            .stream(obstacles.spliterator(), true)
+            .reduce(false, (b, o) -> 
+                b || o.p().x() + o.w() 
+                > dino.x() + LEEWAY 
+                && dino.x() + dino.w 
+                > o.p().x() + LEEWAY 
+                && dino.y() + dino.h 
+                > o.p().y() + LEEWAY, 
+            (x, y) -> x || y);
+        }
     }
 
     private void drawGround(Graphics g) {
         g.setColor(java.awt.Color.GRAY);
-        g.fillRect(0, groundY, d.width, groundH);
+        g.fillRect(0, groundY, w, groundH);
     }
 
     @SuppressWarnings("static-access")
     private void drawClouds(Graphics g) {
-        for (final Point c: cStuff) {
-            g.drawImage(cStuff.IMG, c.x(), c.y(), cStuff.w, cStuff.h, this);
+        synchronized (cStuff) {
+            for (final Point c: cStuff) {
+                g.drawImage(cStuff.IMG, c.x(), c.y(), cStuff.w, cStuff.h, this);
+            }
         }
     }
 
@@ -116,7 +122,7 @@ public class DinoGame extends javax.swing.JPanel {
 
     private void drawScore(Graphics g) {
         g.setColor(Score.BACKGROUND);
-        g.fillRect(score.x,0,d.width-score.x,2*score.y);
+        g.fillRect(score.x,0,w-score.x,2*score.y);
         g.setColor(Score.COLOR);
         g.setFont(Score.FONT);
         g.drawString(score.getMaxScore(),score.x,score.y);
@@ -124,8 +130,10 @@ public class DinoGame extends javax.swing.JPanel {
     }
 
     private void drawObstacles(Graphics g) {
-        for (final Obstacles.Obstacle o: obstacles) {
-            g.drawImage(o.img(), o.p().x(), o.p().y(), o.w(), o.h(), this);
+        synchronized(obstacles) {
+            for (final Obstacles.Obstacle o: obstacles) {
+                g.drawImage(o.img(), o.p().x(), o.p().y(), o.w(), o.h(), this);
+            }
         }
     }
 
