@@ -3,7 +3,6 @@ import javax.swing.ImageIcon;
 
 public class Obstacles extends MovingDinoGamePart {
 
-    private static final int DELAY = 50;
     private static final double P = .05;
     private static final int MAX_OBSTS = 2;
     private static final int DX = -10;
@@ -25,8 +24,8 @@ public class Obstacles extends MovingDinoGamePart {
     }
 
     @Override 
-    protected void doStuff() {
-        super.doStuff();
+    public void update() {
+        super.update();
         distFromEnd += DX;
     }
 
@@ -35,14 +34,14 @@ public class Obstacles extends MovingDinoGamePart {
         if (startX-distFromEnd<minGap) return null;
         distFromEnd = startX;
         final ObstInfo obst = ObstInfo.getRand();
-        final int w = (int) obst.w*wMultiplier;
-        final int h = (int) obst.h*hMultiplier;
+        final int w = (int) (obst.w*wMultiplier);
+        final int h = (int) (obst.h*hMultiplier);
         return new ImagePart(startX, groundY-h, w, h, obst.img);
     }
 
     private enum ObstInfo {
-        CACTUS("cactus", 1, 1.98),
-        CACTI("cacti", 1.8, 1.8),
+        CACTUS("cactus", 1, 1.9),
+        CACTI("cacti", 1.7, 1.7),
         PTER("pter", 1, 1);
 
         private static final String PATH_START = "projects/dinosaur_game/imgs/";
@@ -65,14 +64,7 @@ public class Obstacles extends MovingDinoGamePart {
         }
     }
 
-    @Override
-    public void newGame() {
-        clear();
-        super.newGame();
-    }
-
-    @Override
-    protected int getDelay() {return DELAY;}
+    public void newGame() {clear();}
 
     @Override
     protected double getP() {return P;}

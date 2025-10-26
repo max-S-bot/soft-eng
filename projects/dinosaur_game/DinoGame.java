@@ -1,14 +1,10 @@
 import java.awt.Graphics;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.Timer;
 import java.util.TimerTask;
 import javax.swing.JFrame;
 
-/*
- * I wanted to have this extend DinoGamePart,
- * but a class can't extend two classes and 
- * DinoGamePart needed to have an instance variable
- * (the java.util.Timer).
- */
 public class DinoGame extends javax.swing.JPanel {
 
     public static void main(String[] args) {
@@ -23,17 +19,16 @@ public class DinoGame extends javax.swing.JPanel {
     }
 
     private static final int DELAY = 50;
-    private static final int LEEWAY = 8;
 
     private final int w;
     private final int h;
     private final int groundY;
     private final int groundH;
 
+    private final Set<DinoGamePart> parts = new HashSet<>();
     private final Score score;
-    private final CloudStuff cStuff;
-    private final Obstacles obstacles;
     private final Dino dino;
+    private final Obstacles obstacles;
     private Timer timer = null;
     private boolean inProgress = false;
 
@@ -42,26 +37,26 @@ public class DinoGame extends javax.swing.JPanel {
         h = d.height;
         groundY = 3*h/4;
         groundH = h/4;
-        score = new Score(d.width);
-        cStuff = new CloudStuff(d.width, d.height/3, d.height);
-        obstacles = new Obstacles(d.width, groundY, d.height);
-        dino = new Dino(d.width, groundY, d.height);
-        dino.jump();
+        this.score = new Score(w);
+        parts.add(score);
+        parts.add(new CloudStuff(w, h/3, h));
+        this.obstacles = new Obstacles(w, groundY, h);
+        parts.add(obstacles);
+        this.dino = new Dino(w, groundY, h); 
+        parts.add(dino);
         addKeyListener(new KeyListener(dino, this));
         setFocusable(true);
     }
 
     public void newGame() {
         inProgress = true;
-        cStuff.newGame();
-        score.newGame();
         obstacles.newGame();
         timer = new Timer();
         timer.scheduleAtFixedRate(new TimerTask() {
             @Override
             public void run() {
                 repaint();
-                if (colliding()) {
+                if (dino.colliding(obstacles)) {
                     endGame();
                 }
             }
@@ -72,70 +67,22 @@ public class DinoGame extends javax.swing.JPanel {
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
         drawGround(g);
-        drawClouds(g);
-        drawDino(g);
-        drawScore(g);
-        drawObstacles(g);
+        parts.stream().parallel()
+        .forEach(part -> {
+            part.draw(g, this);
+            part.update();
+        });
     }
 
     private void endGame() {
         inProgress = false;
         timer.cancel();
-        dino.endGame();
-        cStuff.endGame();
-        obstacles.endGame();
         score.endGame();
-    }
-
-    private boolean colliding() {
-        ImagePart d = dino.part;
-        synchronized(obstacles) {
-            return java.util.stream.StreamSupport
-            .stream(obstacles.spliterator(), true)
-            .reduce(false, (b, o) -> 
-                b || o.x() + o.w 
-                > d.x() + LEEWAY 
-                && d.x() + d.w 
-                > o.x() + LEEWAY 
-                && d.y() + d.h 
-                > o.y() + LEEWAY, 
-            (x, y) -> x || y);
-        }
     }
 
     private void drawGround(Graphics g) {
         g.setColor(java.awt.Color.GRAY);
         g.fillRect(0, groundY, w, groundH);
-    }
-
-    private void drawClouds(Graphics g) {
-        synchronized (cStuff) {
-            for (final ImagePart c: cStuff) {
-                g.drawImage(c.img, c.x(), c.y(), cStuff.w, cStuff.h, this);
-            }
-        }
-    }
-
-    private void drawDino(Graphics g) {
-        ImagePart d = dino.part;
-        g.drawImage(d.img, d.x(), d.y(), d.w, d.h, this);
-    }
-
-    private void drawScore(Graphics g) {
-        g.setColor(Score.BACKGROUND);
-        g.fillRect(score.x,0,w-score.x,2*score.y);
-        g.setColor(Score.COLOR);
-        g.setFont(Score.FONT);
-        g.drawString(score.getMaxScore(),score.x,score.y);
-        g.drawString(score.getScore(),score.x,2*score.y);
-    }
-
-    private void drawObstacles(Graphics g) {
-        synchronized(obstacles) {
-            for (final ImagePart o: obstacles) {
-                g.drawImage(o.img, o.x(), o.y(), o.w, o.h, this);
-            }
-        }
     }
 
     public boolean inProgress() {

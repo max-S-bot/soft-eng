@@ -1,39 +1,50 @@
 import java.awt.Image;
 import javax.swing.ImageIcon;
 
-public class Dino extends DinoGamePart {
+public class Dino extends ImagePart {
 
-    public static final String DINO_PATH = "projects/dinosaur_game/imgs/dino.png";
-    public static final Image IMG = new ImageIcon(DINO_PATH).getImage();
-    public static final int DELAY = 45;
+    private static final String DINO_PATH = "projects/dinosaur_game/imgs/dino.png";
+    private static final Image IMG = new ImageIcon(DINO_PATH).getImage();
     private static final int DY = 5;
+    private static final int LEEWAY = 8;
 
-    public final ImagePart part;
     private final int minH;
     private final int maxH;
     private int dy = -DY;
+    private boolean jumping = false;
 
     public Dino(int w, int groundY, int h) {
+        super(w/13, groundY-h/6, w/13, h/6, IMG);
         maxH = h/3;
         minH = groundY-h/6;
-        part = new ImagePart(w/13, minH, w/13, h/6, IMG);
+    }
+
+    public boolean colliding(Obstacles obstacles) {
+        return obstacles.stream()
+        .parallel()
+        .reduce(false, (b, o) -> 
+            b || o.x() + o.w 
+            > x() + LEEWAY 
+            && x() + w 
+            > o.x() + LEEWAY 
+            && y() + h 
+            > o.y() + LEEWAY, 
+        (x, y) -> x || y);
     }
 
     @Override
-    protected void doStuff() {
-        if (part.y() < maxH) dy = DY;
-        part.move(0, dy);
-        if (part.y() >= minH) {
+    public void update() {
+        if (!jumping) return;
+        if (y() < maxH) dy = DY;
+        move(0, dy);
+        if (y() >= minH) {
             dy = -DY;
-            stopDoingStuff();
+            jumping = false;
         }
     }
 
-    public void jump() {
-        startDoingStuff();
+    public void startJumping() {
+        jumping = true;
     }
-
-    @Override
-    protected int getDelay() {return DELAY;}
     
 }

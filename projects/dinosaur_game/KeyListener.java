@@ -14,7 +14,7 @@ public class KeyListener implements java.awt.event.KeyListener {
     public void keyPressed(KeyEvent e) {
         final char ch = e.getKeyChar();
         if (ch == ' ' && game.inProgress()) {
-            dino.jump();
+            dino.startJumping();
         }
         
         if (ch == 'n') {

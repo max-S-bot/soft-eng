@@ -1,34 +1,38 @@
-import static java.util.Collections.synchronizedSet;
 import java.util.HashSet;
 import java.util.Set;
+import java.awt.Graphics;
 
-public abstract class MovingDinoGamePart extends DinoGamePart implements Iterable<ImagePart> {
+public abstract class MovingDinoGamePart implements DinoGamePart {
 
-    private final Set<ImagePart> inGame = synchronizedSet(new HashSet<>());
+    private final Set<ImagePart> inGame = new HashSet<>();
     private final Set<ImagePart> toRemove = new HashSet<>();
 
     private void manageGameObjs() {
         inGame.removeAll(toRemove);
         toRemove.clear();
         if (Math.random() > getP()) return;
-        inGame.add(makeGameObj());
-        inGame.remove(null);
+        ImagePart part = makeGameObj();
+        if (part != null) inGame.add(part);
     }
 
     @Override
-    protected void doStuff() {
-        synchronized(inGame) {
-            for (ImagePart part: inGame) {
-                part.move(getDX(), 0);
-                if (part.x()+part.w < 0) toRemove.add(part);
-            }
+    public void draw(Graphics g, DinoGame game) {
+        for (ImagePart p: inGame) {
+            p.draw(g, game);
+        }
+    }
+
+    @Override
+    public void update() {
+        for (ImagePart p: inGame) {
+            p.move(getDX(), 0);
+            if (p.x()+p.w < 0) toRemove.add(p);
         }
         manageGameObjs();
     }
 
-    @Override
-    public java.util.Iterator<ImagePart> iterator() {
-        return inGame.iterator();
+    public java.util.stream.Stream<ImagePart> stream() {
+        return inGame.stream();
     }
 
     protected void clear() {inGame.clear();}

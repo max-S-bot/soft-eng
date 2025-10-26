@@ -1,6 +1,7 @@
+import java.awt.Graphics;
 import java.awt.Image;
 
-public class ImagePart {
+public class ImagePart implements DinoGamePart {
 
     private int x;
     private int y;
@@ -21,7 +22,15 @@ public class ImagePart {
         y += dy;
     }
 
+    @Override
+    public void draw (Graphics g, DinoGame game) {
+        g.drawImage(img, x, y, w, h, game);
+    }
+
     public int x() {return x;}
 
     public int y() {return y;}
+
+    @Override
+    public void update() {}
 }
