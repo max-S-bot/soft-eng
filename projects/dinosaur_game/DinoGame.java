@@ -1,9 +1,8 @@
 import java.awt.Graphics;
 import java.util.HashSet;
 import java.util.Set;
-import java.util.Timer;
-import java.util.TimerTask;
 import javax.swing.JFrame;
+import javax.swing.Timer;
 
 public class DinoGame extends javax.swing.JPanel {
 
@@ -29,7 +28,8 @@ public class DinoGame extends javax.swing.JPanel {
     private final Score score;
     private final Dino dino;
     private final Obstacles obstacles;
-    private Timer timer = null;
+    private final Timer timer = new Timer
+    (DELAY, e -> repaint());
     private boolean inProgress = false;
 
     public DinoGame(java.awt.Dimension d) {
@@ -49,15 +49,10 @@ public class DinoGame extends javax.swing.JPanel {
     }
 
     public void newGame() {
+        endGame();
         inProgress = true;
         obstacles.newGame();
-        (timer = new Timer())
-        .scheduleAtFixedRate(new TimerTask() {
-            @Override
-            public void run() {
-                repaint();
-            }
-        }, 0, DELAY);
+        timer.start();
     }
 
     @Override
@@ -76,7 +71,7 @@ public class DinoGame extends javax.swing.JPanel {
 
     private void endGame() {
         inProgress = false;
-        timer.cancel();
+        timer.stop();
         score.endGame();
     }
 
