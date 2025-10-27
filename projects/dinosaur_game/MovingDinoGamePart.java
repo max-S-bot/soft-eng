@@ -1,6 +1,6 @@
+import java.awt.Graphics;
 import java.util.HashSet;
 import java.util.Set;
-import java.awt.Graphics;
 
 public abstract class MovingDinoGamePart implements DinoGamePart {
 

@@ -51,14 +51,11 @@ public class DinoGame extends javax.swing.JPanel {
     public void newGame() {
         inProgress = true;
         obstacles.newGame();
-        timer = new Timer();
-        timer.scheduleAtFixedRate(new TimerTask() {
+        (timer = new Timer())
+        .scheduleAtFixedRate(new TimerTask() {
             @Override
             public void run() {
                 repaint();
-                if (dino.colliding(obstacles)) {
-                    endGame();
-                }
             }
         }, 0, DELAY);
     }
@@ -72,6 +69,9 @@ public class DinoGame extends javax.swing.JPanel {
             part.draw(g, this);
             part.update();
         });
+        if (dino.colliding(obstacles)) {
+            endGame();
+        }
     }
 
     private void endGame() {
@@ -89,4 +89,3 @@ public class DinoGame extends javax.swing.JPanel {
         return inProgress;
     }
 }
-

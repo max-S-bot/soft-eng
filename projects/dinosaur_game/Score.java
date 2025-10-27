@@ -9,7 +9,7 @@ class Score implements DinoGamePart {
     private static final Font FONT = new Font("Times New Roman",Font.BOLD,FONT_SIZE);
 
     private int maxScore = 0;
-    private int score = 0;
+    private double score = 0;
     private final int gameW;
     private final int x;
     private final int y;
@@ -32,16 +32,16 @@ class Score implements DinoGamePart {
 
     @Override
     public void update() {
-        score++;
+        score += .2;
     }
 
     public void endGame() {
-        maxScore = Math.max(score, maxScore);
+        maxScore = Math.max((int) score, maxScore);
         score = 0;
     }
 
-    private String format(int s) {
+    private String format(double s) {
         //staying true to 5 digit max score
-        return String.format("%05d",s % (int)1e5);
+        return String.format("%05d",(int) s % (int)1e5);
     }
 }
