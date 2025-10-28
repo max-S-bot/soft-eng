@@ -1,12 +1,16 @@
 import java.awt.Graphics;
 import java.awt.Image;
 
-public class ImagePart implements DinoGamePart {
+public abstract class ImagePart {
 
     private int x;
     private int y;
     public final int w;
     public final int h;
+
+    // This is package private 
+    // (and not final) because
+    // Dino needs to change it. 
     Image img;
 
     public ImagePart(int x, int y, int w, int h, Image img) {
@@ -17,20 +21,30 @@ public class ImagePart implements DinoGamePart {
         this.img = img;
     }
 
-    public void move(int dx, int dy) {
-        x += dx;
-        y += dy;
-    }
-
-    @Override
-    public void draw (Graphics g, DinoGame game) {
-        g.drawImage(img, x, y, w, h, game);
-    }
-
     public int x() {return x;}
 
     public int y() {return y;}
 
-    @Override
-    public void update() {}
+    private void move(int dx, int dy) {
+        x += dx;
+        y += dy;
+    }
+
+    public ImagePart draw (Graphics g, DinoGame game) {
+        g.drawImage(img, x, y, w, h, game);
+        update();
+        return this;
+    }
+
+    void update() {
+        move(dx(), dy());
+    }
+
+    public boolean offScreen() {
+        return x + w < 0;
+    }
+
+    abstract int dx();
+
+    abstract int dy();
 }

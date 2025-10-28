@@ -2,7 +2,7 @@ import java.awt.Color;
 import java.awt.Font;
 import java.awt.Graphics;
 
-class Score implements DinoGamePart {
+public class Score {
     private static final Color BACKGROUND = Color.WHITE;
     private static final Color COLOR = Color.BLACK;
     private static final int FONT_SIZE = 20;
@@ -20,7 +20,6 @@ class Score implements DinoGamePart {
         this.y = FONT_SIZE;
     }
 
-    @Override
     public void draw(Graphics g, DinoGame game) {
         g.setColor(BACKGROUND);
         g.fillRect(x, 0, gameW-x, 2*y);
@@ -28,10 +27,10 @@ class Score implements DinoGamePart {
         g.setFont(Score.FONT);
         g.drawString(format(maxScore), x, y);
         g.drawString(format(score), x, 2*y);
+        update();
     } 
 
-    @Override
-    public void update() {
+    private void update() {
         score += .4;
     }
 
