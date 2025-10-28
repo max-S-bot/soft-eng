@@ -24,10 +24,11 @@ public abstract class MovingDinoGamePart implements DinoGamePart {
 
     @Override
     public void update() {
-        for (ImagePart p: inGame) {
+        inGame.stream().parallel()
+        .forEach(p -> {
             p.move(getDX(), 0);
             if (p.x()+p.w < 0) toRemove.add(p);
-        }
+        });
         manageGameObjs();
     }
 
