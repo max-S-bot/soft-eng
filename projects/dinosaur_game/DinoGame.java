@@ -46,13 +46,13 @@ public class DinoGame extends javax.swing.JPanel {
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
         drawGround(g);
+        parts.removeIf(p -> p.offScreen());
         parts.stream().parallel()
         .forEach(p -> {
             if (p instanceof Obstacle && 
             dino.colliding((Obstacle) p)) {
                 inProgress = false;
             }
-            if (p.offScreen()) toRemove.add(p);
             p.draw(g, this);
         });
         score.draw(g, this);
@@ -62,8 +62,6 @@ public class DinoGame extends javax.swing.JPanel {
     }
 
     private void manageParts() {
-        parts.removeAll(toRemove);
-        toRemove.clear();
         Cloud c = Cloud.makeCloudOrNull(w, h);
         if (c != null) parts.add(c);
         Obstacle o = Obstacle.makeObstOrNull(w, (int)(h*GRND_Y_MUL), h);
@@ -71,11 +69,7 @@ public class DinoGame extends javax.swing.JPanel {
     }
 
     private void endGame() {
-        parts.stream().parallel()
-        .forEach(p -> {
-            if (p instanceof Obstacle)
-                toRemove.add(p);
-        });
+        parts.removeIf(p -> p instanceof Obstacle);
         manageParts();
         timer.stop();
         score.endGame();
