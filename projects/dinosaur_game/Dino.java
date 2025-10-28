@@ -3,10 +3,14 @@ import javax.swing.ImageIcon;
 
 public class Dino extends ImagePart {
 
-    private static final String DINO_PATH = "projects/dinosaur_game/imgs/dino.png";
-    private static final Image IMG = new ImageIcon(DINO_PATH).getImage();
-    private static final int DY = 5;
+    private static final String DINO_PATH = "projects/dinosaur_game/imgs/dino";
+    private static final Image IMG = new ImageIcon(DINO_PATH + ".png").getImage();
+    private static final int DY = 10;
     private static final int LEEWAY = 8;
+        private static final Image NO_LEFT = 
+    new ImageIcon(DINO_PATH + "NoL" + ".png").getImage();
+    private static final Image NO_RIGHT = 
+    new ImageIcon(DINO_PATH + "NoR" + ".png").getImage();
 
     private final int minH;
     private final int maxH;
@@ -34,7 +38,11 @@ public class Dino extends ImagePart {
 
     @Override
     public void update() {
-        if (!jumping) return;
+        if (!jumping) {
+            img = img == NO_RIGHT ?
+            NO_LEFT : NO_RIGHT;
+            return;
+        }
         if (y() < maxH) dy = DY;
         move(0, dy);
         if (y() >= minH) {
@@ -45,6 +53,7 @@ public class Dino extends ImagePart {
 
     public void startJumping() {
         jumping = true;
+        img = IMG;
     }
     
 }

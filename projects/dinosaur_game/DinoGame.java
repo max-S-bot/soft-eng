@@ -17,7 +17,7 @@ public class DinoGame extends javax.swing.JPanel {
         frame.setVisible(true);
     }
 
-    private static final int DELAY = 50;
+    private static final int DELAY = 100;
 
     private final int w;
     private final int h;

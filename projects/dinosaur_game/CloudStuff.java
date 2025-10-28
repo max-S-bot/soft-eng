@@ -5,8 +5,8 @@ public class CloudStuff extends MovingDinoGamePart {
 
     private static final String CLOUD_PATH = "projects/dinosaur_game/imgs/cloud.png";
     public static final Image IMG = new ImageIcon(CLOUD_PATH).getImage();
-    private static final int DX = -1;
-    private static final double P = .007;
+    private static final int DX = -2;
+    private static final double P = .014;
 
     private final int startX;
     private final int yRange;

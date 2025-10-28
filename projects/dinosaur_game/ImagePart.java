@@ -7,7 +7,7 @@ public class ImagePart implements DinoGamePart {
     private int y;
     public final int w;
     public final int h;
-    public final Image img;
+    Image img;
 
     public ImagePart(int x, int y, int w, int h, Image img) {
         this.x = x;

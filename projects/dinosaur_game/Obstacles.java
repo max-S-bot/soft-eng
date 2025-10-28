@@ -3,9 +3,9 @@ import javax.swing.ImageIcon;
 
 public class Obstacles extends MovingDinoGamePart {
 
-    private static final double P = .05;
+    private static final double P = .1;
     private static final int MAX_OBSTS = 2;
-    private static final int DX = -10;
+    private static final int DX = -20;
 
     private final int startX;
     private final int groundY;

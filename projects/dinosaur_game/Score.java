@@ -32,7 +32,7 @@ class Score implements DinoGamePart {
 
     @Override
     public void update() {
-        score += .2;
+        score += .4;
     }
 
     public void endGame() {

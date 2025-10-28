@@ -4,7 +4,7 @@ Dinosaur game
     [x] also make a current score/max score thing.
 
 [x] Make dinosaur
-    [] Animate legs
+    [x] Animate legs
     [x] Make the rest
     [x] Make the dinosaur jump
 
