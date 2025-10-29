@@ -3,7 +3,7 @@ import javax.swing.ImageIcon;
 
 public class Cloud extends ImagePart {
 
-    private static final String CLOUD_PATH = "max-S-bot/projects/dinosaur_game/imgs/cloud.png";
+    private static final String CLOUD_PATH = "projects/dinosaur_game/imgs/cloud.png";
     private static final Image IMG = new ImageIcon(CLOUD_PATH).getImage();
     private static final int DX = -2;
     private static final double P = .014;

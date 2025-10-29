@@ -3,7 +3,7 @@ import javax.swing.ImageIcon;
 
 public class Dino extends ImagePart {
 
-    private static final String DINO_PATH = "max-S-bot/projects/dinosaur_game/imgs/dino";
+    private static final String DINO_PATH = "projects/dinosaur_game/imgs/dino";
     private static final Image IMG = new ImageIcon(DINO_PATH + ".png").getImage();
     private static final int DY = 10;
     private static final int LEEWAY = 8;
@@ -36,7 +36,6 @@ public class Dino extends ImagePart {
         if (dy == 0) {
             img = img == NO_RIGHT ?
             NO_LEFT : NO_RIGHT;
-            return;
         }
         if (y() <= maxH) dy = DY;
         super.update();

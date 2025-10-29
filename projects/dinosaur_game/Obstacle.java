@@ -1,7 +1,7 @@
 
 public class Obstacle extends ImagePart {
 
-    private static final double P = .01;
+    private static final double P = .14;
     private static final int MAX_OBSTS = 2;
     private static final int DX = -20;
 
@@ -13,8 +13,9 @@ public class Obstacle extends ImagePart {
         o.img);
     }
 
-    public static Obstacle makeObstOrNull(int w, int groundY, int h) {
-        if (Math.random() > P) return null;
+    public static Obstacle makeObstOrNull(Obstacle last, int w, int groundY, int h) {
+        boolean farEnough = last == null || w-last.x() > w/MAX_OBSTS;
+        if (!farEnough || Math.random() > P) return null;
         return new Obstacle(w, groundY, h, ObstInfo.getRand());
     }
 

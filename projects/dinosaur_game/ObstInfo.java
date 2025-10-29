@@ -6,7 +6,7 @@ public enum ObstInfo {
     CACTI("cacti", 1.7, 1.7),
     PTER("pter", 1, 1);
 
-    private static final String PATH_START = "max-S-bot/projects/dinosaur_game/imgs/";
+    private static final String PATH_START = "projects/dinosaur_game/imgs/";
     private static final ObstInfo[] OBSTS = ObstInfo.values();
     private static final int NUM_OBSTS = OBSTS.length;
 

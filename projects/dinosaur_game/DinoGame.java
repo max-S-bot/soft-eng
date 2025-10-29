@@ -24,9 +24,9 @@ public class DinoGame extends javax.swing.JPanel {
     private final int w;
     private final int h;
     private boolean inProgress = false;
+    private Obstacle lastObst = null;
 
     private final Set<ImagePart> parts = new HashSet<>();
-    private final Set<ImagePart> toRemove = new HashSet<>();
     private final Score score;
     private final Dino dino;
     private final Timer timer = new Timer
@@ -46,7 +46,7 @@ public class DinoGame extends javax.swing.JPanel {
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
         drawGround(g);
-        parts.removeIf(p -> p.offScreen());
+        parts.removeIf(p -> p == null || p.offScreen());
         parts.stream().parallel()
         .forEach(p -> {
             if (p instanceof Obstacle && 
@@ -56,21 +56,24 @@ public class DinoGame extends javax.swing.JPanel {
             p.draw(g, this);
         });
         score.draw(g, this);
-        if (!inProgress) endGame();
-        manageParts();
+        manage();
         
     }
 
-    private void manageParts() {
-        Cloud c = Cloud.makeCloudOrNull(w, h);
-        if (c != null) parts.add(c);
-        Obstacle o = Obstacle.makeObstOrNull(w, (int)(h*GRND_Y_MUL), h);
-        if (o != null) parts.add(o);
+    private void manage() {
+        if (!inProgress) endGame();
+        parts.add(Cloud.makeCloudOrNull(w, h));
+        /*parts.add(lastObst = Obstacle.makeObstOrNull
+        (lastObst, w, (int)(h*GRND_Y_MUL), h));*/
+        var o = Obstacle.makeObstOrNull
+        (lastObst, w, (int)(h*GRND_Y_MUL), h);
+        if (o != null) parts.add(lastObst = o);
+
     }
 
     private void endGame() {
         parts.removeIf(p -> p instanceof Obstacle);
-        manageParts();
+        lastObst = null;
         timer.stop();
         score.endGame();
     }
