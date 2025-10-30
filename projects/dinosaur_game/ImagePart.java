@@ -2,6 +2,8 @@ import java.awt.Graphics;
 import java.awt.Image;
 import java.util.Collection;
 
+// I might make position a function 
+// of time.
 public abstract class ImagePart {
 
     private int x;
