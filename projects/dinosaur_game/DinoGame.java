@@ -4,6 +4,10 @@ import java.util.Set;
 import javax.swing.JFrame;
 import javax.swing.Timer;
 
+/*
+ * I'm not too crazy about how 
+ * much this manages parts.
+ */
 public class DinoGame extends javax.swing.JPanel {
 
     public static void main(String[] args) {
@@ -60,11 +64,11 @@ public class DinoGame extends javax.swing.JPanel {
     }
 
     private void manage() {
-        if (!inProgress) endGame();
         parts.add(Cloud.makeCloudOrNull(w, h));
         var o = Obstacle.makeObstOrNull
         (lastObst, w, (int)(h*GRND_Y_MUL), h);
         if (o != null) parts.add(lastObst = o);
+        if (!inProgress) endGame();
     }
 
     private void endGame() {
@@ -75,7 +79,7 @@ public class DinoGame extends javax.swing.JPanel {
     }
 
     public void newGame() {
-        endGame();
+        if (inProgress) endGame();
         inProgress = true;
         timer.start();
     }
