@@ -1,5 +1,6 @@
 import java.awt.Graphics;
 import java.awt.Image;
+import java.util.Collection;
 
 public abstract class ImagePart {
 
@@ -38,6 +39,10 @@ public abstract class ImagePart {
 
     void update() {
         move(dx(), dy());
+    }
+
+    public static void manage(Collection<ImagePart> parts) {
+        parts.removeIf(p -> p == null || p.offScreen());
     }
 
     public boolean offScreen() {

@@ -1,3 +1,4 @@
+import java.util.Collection;
 
 public class Obstacle extends ImagePart {
 
@@ -17,6 +18,10 @@ public class Obstacle extends ImagePart {
         boolean farEnough = last == null || w-last.x() > w/MAX_OBSTS;
         if (!farEnough || Math.random() > P) return null;
         return new Obstacle(w, groundY, h, ObstInfo.getRand());
+    }
+
+    public static void removeAll(Collection<ImagePart> parts) {
+        parts.removeIf(p -> p instanceof Obstacle);
     }
 
     @Override
