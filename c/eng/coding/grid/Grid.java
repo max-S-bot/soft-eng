@@ -14,7 +14,7 @@ public class Grid {
   }
 
   public int sumGrid(int[][] mat) {
-    return stream(mat).mapToInt(r -> stream(r).sum()).sum;
+    return stream(mat).mapToInt(r -> stream(r).sum()).sum();
   }
 
   public boolean inBounds(int[][] mat, int r, int c) {
