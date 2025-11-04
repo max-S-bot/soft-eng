@@ -7,8 +7,8 @@ public class Grid {
 
   public int sumColumn(int[][] mat, int c) {
     int s = 0;
-    for (int n : mat[c]) {
-      s += n;
+    for (int i=0; i<mat.length; i++) {
+      s += mat[i][c];
     }
     return s;
   }
