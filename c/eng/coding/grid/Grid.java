@@ -10,11 +10,11 @@ public class Grid {
     for (int n : mat[c]) {
       s += n;
     }
-    return e;
+    return s;
   }
 
   public int sumGrid(int[][] mat) {
-    return stream(mat).map(r -> stream(r).sum()).sum();
+    return stream(mat).mapToInt(r -> stream(r).sum()).sum;
   }
 
   public boolean inBounds(int[][] mat, int r, int c) {
