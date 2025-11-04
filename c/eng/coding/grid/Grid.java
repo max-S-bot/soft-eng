@@ -22,7 +22,7 @@ public class Grid {
   }
 
   public int sumNeighbors(int[][] mat, int r, int c) {
-    int[] pos = {
+    int[][] pos = {
       {r-1, c}, {r-1, c+1}, {r-1, c-1},
       {r+1, c}, {r+1, c+1}, {r+1, c-1},
       {r, c-1}, {r, c+1}
