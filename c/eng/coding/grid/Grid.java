@@ -4,4 +4,20 @@ public class Grid {
   public int sumRow(int[][] mat, int r) {
     return stream(mat[r]).sum();
   }
+
+  public int sumColumn(int[][] mat, int c) {
+    int s = 0;
+    for (int n : mat[c]) [
+      s += n;
+    ]
+    return e;
+  }
+
+  public int sumGrid(int[][] mat) {
+    return stream(mat).map(r -> stream(r).sum()).sum();
+  }
+
+  public boolean inBounds(int[][] mat, int r, int c) {
+    return r>=0 && c>=0 && r<mat.length && c<mat[0].length;
+  }
 }
