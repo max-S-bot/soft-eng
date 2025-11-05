@@ -34,7 +34,7 @@ public class Grid {
   public int sumCheckerboard(int[][] mat) {
     int s = 0;
     for (int i=0; i<mat.length; i++) {
-      for (int j=0; j<mat[i].length; i++) {
+      for (int j=0; j<mat[i].length; j++) {
         if ((i&1) == (j&1)) s += mat[i][j];
       }
     }
