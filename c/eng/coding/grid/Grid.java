@@ -59,6 +59,7 @@ public class Grid {
 
   // sometimes doesn't work when tBnd == dBnd
   // and when lBnd == rBnd
+  // testcases got changed? 
   public String collectSpiral(String[][] mat) {
     String str = "";
     int lBnd = 0;
