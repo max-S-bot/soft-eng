@@ -75,8 +75,10 @@ public class Grid {
         i--;
         continue;
       }
-      if (tBnd == dBnd) {
+      if (tBnd == dBnd && mat.length%2==0) {
         // as will this
+        j--;
+        continue;
       }
       if (i==tBnd && j<rBnd) {
         j++;
