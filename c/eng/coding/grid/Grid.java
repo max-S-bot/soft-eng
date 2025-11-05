@@ -32,7 +32,7 @@ public class Grid {
     .limit(mat.length).mapToInt(i -> java.util.stream
     .Stream.iterate(0, j -> j+1).limit(mat[i].length)
     .filter(j -> (i&1) == (j&1)).mapToInt(j -> mat[i][j])
-    .sum()).sum()+1;
+    .sum()).sum();
   } 
 
   public String collectZigZag(String[][] mat) {
