@@ -79,6 +79,7 @@ public class Grid {
         i--;
         if (i==tBnd) lBnd++;
       }
+      System.out.println(i+", "+j);
     }
     return str;
   }
