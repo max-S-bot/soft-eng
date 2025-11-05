@@ -1,5 +1,7 @@
 import static java.util.Arrays.stream;
+import static java.util.Arrays.asList;
 import static java.util.stream.Stream.iterate;
+import static java.util.Collections.reverse;
 
 public class Grid {
   
