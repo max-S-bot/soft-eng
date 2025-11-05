@@ -12,6 +12,7 @@ public class Grid {
       s += mat[i][c];
     }
     return s;
+    
   }
 
   public int sumGrid(int[][] mat) {
@@ -56,7 +57,8 @@ public class Grid {
     return str;
   } 
 
-  // doesn't work when tBnd == dBnd
+  // sometimes doesn't work when tBnd == dBnd
+  // and when lBnd == rBnd
   public String collectSpiral(String[][] mat) {
     String str = "";
     int lBnd = 0;
