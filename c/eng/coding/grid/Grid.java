@@ -1,5 +1,5 @@
 import static java.util.Arrays.stream;
-import static java.util.stream.Stream.iterator;
+import static java.util.stream.Stream.iterate;
 
 public class Grid {
   
