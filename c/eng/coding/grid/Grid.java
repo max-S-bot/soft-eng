@@ -56,6 +56,7 @@ public class Grid {
     return str;
   } 
 
+  // doesn't work when tBnd == dBnd
   public String collectSpiral(String[][] mat) {
     String str = "";
     int lBnd = 0;
@@ -64,7 +65,6 @@ public class Grid {
     int dBnd = mat.length-1;
     int i = 0, j = 0;
     int n = (rBnd+1) * (dBnd+1);
-
     for (int c=0; c<n; c++) {
       str += mat[i][j];
       if (i==tBnd && j<rBnd) {
