@@ -71,13 +71,13 @@ public class Grid {
     for (int c=0; c<n; c++) {
       str += mat[i][j];
       if (lBnd == rBnd) {
-        System.error.println(lBnd+", "+i", "+j);
+        System.error.println(lBnd+", "+i+", "+j);
         // this will do stuff
         //i--;
         //continue;
       }
       if (tBnd == dBnd) {
-        System.error.println(tBnd+", "+i", "+j);
+        System.error.println(tBnd+", "+i+", "+j);
         // as will this
         //j--;
         //continue;
