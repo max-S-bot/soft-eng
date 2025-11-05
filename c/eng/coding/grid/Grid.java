@@ -58,12 +58,12 @@ public class Grid {
   public String collectSpiral(String[][] mat) {
     String str = "";
     int lBnd = 0;
-    int rBnd = mat.length;
+    int rBnd = mat.length-1;
     int tBnd = 0;
-    int dBnd = mat[0].length;
+    int dBnd = mat[0].length-1;
     int i = 0, j = 0;
-    int n = rBnd * dBnd;
-    rBnd--; dBnd--;
+    int n = (rBnd+1) * (dBnd+1);
+
     for (int c=0; c<n; c++) {
       str += mat[i][j];
       if (i==tBnd && j<rBnd) {
