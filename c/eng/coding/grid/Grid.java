@@ -19,12 +19,11 @@ public class Grid {
   }
 
   public int sumNeighbors(int[][] mat, int r, int c) {
-    int[][] pos = {
+    return stream(new int[][] {
       {r-1, c}, {r-1, c+1}, {r-1, c-1},
       {r+1, c}, {r+1, c+1}, {r+1, c-1},
       {r, c-1}, {r, c+1}
-    };
-    return stream(pos).filter(p -> inBounds(mat, p[0], p[1]))
+    }).filter(p -> inBounds(mat, p[0], p[1]))
     .mapToInt(p -> mat[p[0]][p[1]]).sum();
   }
 
