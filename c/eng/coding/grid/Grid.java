@@ -38,7 +38,7 @@ public class Grid {
     int s = 0;
     for (int i=0; i<mat.length; i++) {
       int k = i;
-      s += java.util.stream.Stream.iterate(k&1, j -> j+1).limit(mat[k].length)
+      s += java.util.stream.Stream.iterate(0, j -> j+1).limit(mat[k].length)
       .filter(j -> (k&1) == (j&1)).reduce(0, (a,j) -> a+mat[k][j]);
     }
     return s;
