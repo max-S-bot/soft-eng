@@ -72,12 +72,12 @@ public class Grid {
       str += mat[i][j];
       if (lBnd == rBnd) {
         // this will do stuff
-        i--;
+        //i--;
         continue;
       }
       if (tBnd == dBnd) {
         // as will this
-        j--;
+        //j--;
         continue;
       }
       if (i==tBnd && j<rBnd) {
