@@ -72,6 +72,8 @@ public class Grid {
       str += mat[i][j];
       if (lBnd == rBnd && mat[0].length%2==0) {
         // this will do stuff
+        i--;
+        continue;
       }
       if (tBnd == dBnd) {
         // as will this
