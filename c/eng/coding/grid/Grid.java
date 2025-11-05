@@ -48,8 +48,8 @@ public class Grid {
       int l = mat[i].length;
       int s = ev ? 0 : l-1;
       int d = ev ? 1 : -1;
-      for (int j=s; ev?i<l:i>=0; +=d) {
-        str += mat[i][j]
+      for (int j=s; ev?j<l:j>=0; j+=d) {
+        str += mat[i][j];
       }
     }
     return str;
