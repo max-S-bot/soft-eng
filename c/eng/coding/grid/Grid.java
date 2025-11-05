@@ -60,7 +60,7 @@ public class Grid {
     int lBnd = 0;
     int rBnd = mat.length;
     int tBnd = 0;
-    int dBnd = mat[0].length
+    int dBnd = mat[0].length;
     int i = 0, j = 0;
     int n = rBnd * dBnd;
     rBnd--; dBnd--;
