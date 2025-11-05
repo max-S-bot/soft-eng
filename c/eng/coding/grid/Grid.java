@@ -40,4 +40,18 @@ public class Grid {
     }
     return s;
   } 
+
+  public String collectZigZag(String[][] mat) {
+    String str = "";
+    for (int i=0; i<mat.length; i++) {
+      var ev = (i&1) == 0;
+      int l = mat[i].length;
+      int s = ev ? 0 : l-1;
+      int d = ev ? 1 : -1;
+      for (int j=s; ev?i<l:i>=0; +=d) {
+        str += mat[i][j]
+      }
+    }
+    return str;
+  } 
 }
