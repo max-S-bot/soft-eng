@@ -37,6 +37,7 @@ public class Grid {
     .mapToInt(j -> mat[i][j]).sum()).sum();
   } 
 
+  // STREAMS!!!!!!
   public String collectZigZag(String[][] mat) {
     /*String str = "";
     for (int i=0; i<mat.length; i++) {
