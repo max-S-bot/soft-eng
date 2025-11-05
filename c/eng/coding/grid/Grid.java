@@ -70,12 +70,12 @@ public class Grid {
     int n = (rBnd+1) * (dBnd+1);
     for (int c=0; c<n; c++) {
       str += mat[i][j];
-      if (lBnd == rBnd && lBnd%2==1) {
+      if (lBnd == rBnd) {
         // this will do stuff
         i--;
         continue;
       }
-      if (tBnd == dBnd && tBnd%2==0) {
+      if (tBnd == dBnd) {
         // as will this
         j--;
         continue;
