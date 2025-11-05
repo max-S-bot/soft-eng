@@ -73,12 +73,12 @@ public class Grid {
       if (lBnd == rBnd) {
         // this will do stuff
         //i--;
-        continue;
+        //continue;
       }
       if (tBnd == dBnd) {
         // as will this
         //j--;
-        continue;
+        //continue;
       }
       if (i==tBnd && j<rBnd) {
         j++;
