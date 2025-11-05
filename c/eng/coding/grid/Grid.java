@@ -30,4 +30,14 @@ public class Grid {
     return stream(pos).filter(p -> inBounds(mat, p[0], p[1]))
     .mapToInt(p -> mat[p[0]][p[1]]).sum();
   }
+
+  public int sumCheckerboard(int[][] mat) {
+    int s = 0;
+    for (int i=0; i<mat.length; i++) {
+      for (int j=0; j<mat[i].length; i++) {
+        if ((i&1) == (j&1)) s += mat[i][j];
+      }
+    }
+    return s;
+  } 
 }
