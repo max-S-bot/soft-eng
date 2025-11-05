@@ -7,12 +7,7 @@ public class Grid {
   }
 
   public int sumColumn(int[][] mat, int c) {
-    int s = 0;
-    for (int i=0; i<mat.length; i++) {
-      s += mat[i][c];
-    }
-    return s;
-    
+    return stream(mat).mapToInt(r -> r[c]).sum();
   }
 
   public int sumGrid(int[][] mat) {
