@@ -61,6 +61,7 @@ public class Grid {
   // and when lBnd == rBnd
   // testcases got changed? twice?
   public String collectSpiral(String[][] mat) {
+    System.err.println(java.util.Arrays.toString(mat));
     String str = "";
     int lBnd = 0;
     int rBnd = mat[0].length-1;
