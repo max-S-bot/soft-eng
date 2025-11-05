@@ -30,13 +30,13 @@ public class Grid {
 
   public int sumCheckerboard(int[][] mat) {
     return iterate(0, i -> i+1)
-    .limit(mat.length).mapToInt(i -> iterate(0, j -> j+1).limit(mat[i].length)
-    .filter(j -> (i&1) == (j&1)).mapToInt(j -> mat[i][j])
-    .sum()).sum();
+    .limit(mat.length).mapToInt(i -> iterate(0, j -> j+1)
+    .limit(mat[i].length).filter(j -> (i&1) == (j&1))
+    .mapToInt(j -> mat[i][j]).sum()).sum();
   } 
 
   public String collectZigZag(String[][] mat) {
-    String str = "";
+    /*String str = "";
     for (int i=0; i<mat.length; i++) {
       var ev = (i&1) == 0;
       int l = mat[i].length;
@@ -46,8 +46,12 @@ public class Grid {
         str += mat[i][j];
       }
     }
-    return str;
-
+    return str;*/
+    return iterate(0, i -> i+1).limit(mat.length)
+    .map(i -> {
+      if ((i&1)==1) reverse(asList(mat[i]));
+      return stream(mat[i]).reduce("", (a,s) -> a+s);
+    }).reduce("", (a,s) -> a+s);
   } 
 
   // sometimes doesn't work when tBnd == dBnd
