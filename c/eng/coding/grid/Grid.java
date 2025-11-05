@@ -55,7 +55,7 @@ public class Grid {
     }
     return str;
   } 
-
+/*
   public String collectSpiral(String[][] mat) {
     String str = "";
     int lBnd = 0;
@@ -83,5 +83,5 @@ public class Grid {
       IO.println(i+", "+j);
     }
     return str;
-  }
+  }*/
 }
