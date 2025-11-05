@@ -28,18 +28,11 @@ public class Grid {
   }
 
   public int sumCheckerboard(int[][] mat) {
-    /*int s = 0;
-    for (int i=0; i<mat.length; i++) {
-      int k = i;
-      s += java.util.stream.Stream.iterate(0, j -> j+1)
-      .limit(mat[k].length).filter(j -> (k&1) == (j&1))
-      .reduce(0, (a,j) -> a+mat[k][j]);
-    }
-    return s;*/
-    return java.util.stream.Stream.iterate(0, i -> i+1).limit(mat.length)
-    .mapToInt(i -> java.util.stream.Stream.iterate(0, j -> j+1)
-    .limit(mat[i].length).filter(j -> (i&1) == (j&1))
-    .reduce(0, (a,j) -> a+mat[i][j])).sum();
+    return java.util.stream.Stream.iterate(0, i -> i+1)
+    .limit(mat.length).mapToInt(i -> java.util.stream
+    .Stream.iterate(0, j -> j+1).limit(mat[i].length)
+    .filter(j -> (i&1) == (j&1)).mapToInt(j -> mat[i][j])
+    .sum()).sum();
   } 
 
   public String collectZigZag(String[][] mat) {
@@ -54,6 +47,7 @@ public class Grid {
       }
     }
     return str;
+
   } 
 
   // sometimes doesn't work when tBnd == dBnd
