@@ -49,8 +49,7 @@ public class Grid {
       }
     }
     return str;*/
-    return iterate(0, i -> i+1).limit(mat.length)
-    .map(i -> {
+    return range(0, mat.length).map(i -> {
       if ((i&1)==1) reverse(asList(mat[i]));
       return stream(mat[i]).reduce("", (a,s) -> a+s);
     }).reduce("", (a,s) -> a+s);
