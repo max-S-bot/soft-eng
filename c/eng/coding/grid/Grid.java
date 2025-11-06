@@ -32,7 +32,7 @@ public class Grid {
   }
 
   public int sumCheckerboard(int[][] mat) {
-    return range(0, mat.length).mapToInt(i -> iterate(0, j -> j+1)
+    return range(0, mat.length).map(i -> iterate(0, j -> j+1)
     .limit(mat[i].length).filter(j -> (i&1) == (j&1))
     .mapToInt(j -> mat[i][j]).sum()).sum();
   } 
