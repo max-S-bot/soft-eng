@@ -33,7 +33,7 @@ public class Grid {
 
   public int sumCheckerboard(int[][] mat) {
     return range(0, mat.length).map(i -> range(0, mat[i].length)
-    .filter(j -> (i&1) == (j&1)).mapToInt(j -> mat[i][j]).sum()).sum();
+    .filter(j -> (i&1) == (j&1)).map(j -> mat[i][j]).sum()).sum();
   } 
 
   // STREAMS!!!!!!
