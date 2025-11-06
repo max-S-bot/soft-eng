@@ -1,6 +1,7 @@
 import static java.util.Arrays.stream;
 import static java.util.Arrays.asList;
 import static java.util.stream.Stream.iterate;
+import static java.util.stream.IntStream.range;
 import static java.util.Collections.reverse;
 
 public class Grid {
@@ -31,8 +32,7 @@ public class Grid {
   }
 
   public int sumCheckerboard(int[][] mat) {
-    return iterate(0, i -> i+1)
-    .limit(mat.length).mapToInt(i -> iterate(0, j -> j+1)
+    return range(0, mat.length).mapToInt(i -> iterate(0, j -> j+1)
     .limit(mat[i].length).filter(j -> (i&1) == (j&1))
     .mapToInt(j -> mat[i][j]).sum()).sum();
   } 
