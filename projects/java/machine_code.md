@@ -45,27 +45,27 @@
 # 0x04 => divide the following two registers
 # 0x05 => mod the following two registers
 # 0x06 => put the following value in the 
-# register in the following byte
+# register in the following byte. big endian format
+# is used for this.
 # 0x07 => bitewise OR with the following two registers
 # 0x08 => bitewise AND with the following two registers
 # 0x09 => bitewise XOR with the following two registers
 # 0x0a => bitewise NOT with the following register
 # 0x0b => GOTO the position stored in the 
-# following register
+# following register (unconditional jump)
 # 0x0c => IF the following register's value evaluates
 # to true go to the position in the memory stored
-# in the next register
+# in the next register (flavor of conditional jump)
 # 0x0d => IF the following register's value evaluates 
 # to true go to the position specified in the next register
 # otherwise go to the position specified in the register
-# after that 
-# 0x0f => in the following register, store the value 
-# that is at the following memory address (memory 
-# address is stored in it's own register)
-
-
-
-
-
-
-
+# after that (flavor of conditional jump)
+# 0x0e => in the following register, LOAD the value 
+# from the memory address in the register after
+# that 
+# 0x0f => in the memory address specified by the 
+# following register, STORE the value from the 
+# register after that. The memory address n
+# can only be used if the address n-1 has 
+# already been used (unless n is 0). The
+# value at a memory address can be overwritten.
