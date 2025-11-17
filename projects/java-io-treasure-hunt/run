@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+
+if [[ ! -d puzzle ]]; then
+    echo "No puzzle. Run ./start"
+    exit 1
+fi
+
+java -cp treasure.jar $@

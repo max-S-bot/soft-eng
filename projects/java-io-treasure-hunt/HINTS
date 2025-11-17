@@ -1,0 +1,19 @@
+If you need some hints. There is a class com.gigamonkeys.treasure.Hints that
+contains the following static methods for checking the various intermediate
+values you need to find along the way to unlocking your trophy.
+
+  - checkNamePosition(int pos)
+
+  - checkKeyPosition(int pos)
+
+  - checkTrophyName(String name)
+
+  - checkKey(byte[] key)
+
+  - checkTrophyCipherText(String text)
+
+  - checkTrophyBytes(byte[] bytes)
+
+These methods will print out a message about whether the given value is correct
+or not. They also exit if the value is incorrect is there's no point in
+continuing on with bad data.

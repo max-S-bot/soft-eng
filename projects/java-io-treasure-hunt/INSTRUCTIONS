@@ -1,0 +1,40 @@
+Your goal is to unlock your personal trophy which is lost somewhere in a
+cluttered trophy room and also encrypted with a secret key. To get it you will
+need to write a Java program to find the name of the file and the location of
+the key you need to decrypt it following the steps described below.
+
+Your program should import com.gigamonkeys.treasure.Cryptography to get access
+to the method you will need to use to decrypt your trophy.
+
+Step 1. The first information you need is in the text file puzzle/notes.txt.
+Find the line in that file that starts with "TROPHY". That line should consist
+of that word, a colon, and then a bunch of hex digits. Extract those hex digits.
+
+Step 2. The hex digits encode of two int values, each encoded in eight hex
+digits. The first is the catalog number for your trophy. The second is the
+position of the key to unlock your trophy. Decode these two numbers and move to
+the next step.
+
+Step 3. To get the filename of your trophy, you need to look in the text file
+puzzle/catalog.txt. The filename is at the line indicated by the first number
+from Step 2.
+
+Step 4. Now that you know the name of your trophy file, you need to read its
+contents. It is a text file containing a Base64 encoded data. You need to load
+it and decode it into a byte array.
+
+Step 5. The key to unlock your trophy is in puzzle/keychain, a binary file
+containing a bunch of 32 byte keys. Your key is the Nth key in that file where N
+is the second number you extracted in Step 2. You need to extract the key as a
+byte[].
+
+Step 6. Get the plaintext version of your trophy! Pass the byte arrays from
+steps 4 and 5 to the static method: Cryptography.decrypt(byte[], byte[]) which
+will return the decrypted contents of your trophy as a String. Print an enjoy!
+
+When you run your program you will need to have treasure.jar in your classpath.
+The simplest way to do that is to use the included run script, like:
+
+  ./run Solver.java
+
+where Solver.java is your source code containing your main method.

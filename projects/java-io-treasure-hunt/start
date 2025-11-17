@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+
+java -jar treasure.jar
+
+echo ""
+cat INSTRUCTIONS
+echo ""
+echo "[These instructions are available in the file INSTRUCTIONS.]"
+echo ""
+echo "[If you get really stuck look at HINTS.]"
