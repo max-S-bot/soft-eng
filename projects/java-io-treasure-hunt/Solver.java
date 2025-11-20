@@ -38,8 +38,7 @@ public class Solver {
     }
 
     static byte[] step4(String trophyName) {
-        return java.util.Base64.getDecoder()
-        .decode(fileAsStr("puzzle/trophies/"+trophyName));
+        return decoder(fileAsStr("puzzle/trophies/"+trophyName));
     }
 
     static byte[] step5(int keyNum) {
@@ -66,4 +65,31 @@ public class Solver {
         }
         return s.toString();
     }
+
+    static byte[] decoder(String data) {
+        var bits = new StringBuilder();
+        for (char c : data.toCharArray()) {
+            if (c == '=') bits.append("00");
+            else {
+                int toFormat = base64Key.get(c) | (1 << 6);
+                bits.append(Integer.toBinaryString(toFormat).substring(1));
+            }
+        }
+        var bytes = new byte[bits.length() / 8];
+        for (int i=0; i<bytes.length; i++) {
+            String aByte = bits.substring(i*8, i*8 + 8);
+            bytes[i] = (byte) Integer.parseInt(aByte, 2);
+        }
+        return bytes;
+    }
+
+    static final java.util.Map<Character, Integer> 
+    base64Key = new java.util.HashMap<>() {{
+        for (int i=0; i<26; i++) {
+            put((char) ('A'+i), i);
+            put((char) ('a'+i), 26 + i);
+        }
+        for (char i='0'; i<='9'; i++) put(i,52 + i-'0');
+        put('+', 62); put('/', 63);
+    }};
 }
