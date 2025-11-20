@@ -38,7 +38,7 @@ public class Solver {
     }
 
     static byte[] step4(String trophyName) {
-        return decoder(fileAsStr("puzzle/trophies/"+trophyName));
+        return base64Decoder(fileAsStr("puzzle/trophies/"+trophyName));
     }
 
     static byte[] step5(int keyNum) {
@@ -66,7 +66,7 @@ public class Solver {
         return s.toString();
     }
 
-    static byte[] decoder(String data) {
+    static byte[] base64Decoder(String data) {
         var bits = new StringBuilder();
         for (char c : data.toCharArray()) {
             if (c == '=') bits.append("00");
