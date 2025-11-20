@@ -1,4 +1,3 @@
-import static com.gigamonkeys.treasure.Cryptography.decrypt;
 import java.io.IOException;
 import java.io.Reader;
 import java.nio.file.Files;
@@ -9,7 +8,9 @@ public class Solver {
         var trophyNums = step2(step1());
         var trophyBytes = step4(step3(trophyNums[0]));
         var key = step5(trophyNums[1]);
-        IO.println(decrypt(trophyBytes, key));
+        var trophy = com.gigamonkeys.treasure
+        .Cryptography.decrypt(trophyBytes, key);
+        IO.println(trophy);
     }
 
     static long step1() {
@@ -45,7 +46,7 @@ public class Solver {
         try {
             return java.util.Arrays.copyOfRange(
             Files.readAllBytes(Path.of("puzzle/keychain")),
-            keyNum << 5, (keyNum << 5) + 32);
+            keyNum << 5, (keyNum + 1) << 5);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -88,8 +89,8 @@ public class Solver {
         for (int i=0; i<26; i++) {
             put((char) ('A'+i), i);
             put((char) ('a'+i), 26 + i);
+            if(i<10) put((char) ('0'+i), 52 + i);
         }
-        for (char i='0'; i<='9'; i++) put(i,52 + i-'0');
         put('+', 62); put('/', 63);
     }};
 }
