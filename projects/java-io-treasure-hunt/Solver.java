@@ -7,18 +7,14 @@ static void main() throws java.io.IOException {
 }
 
 static byte[] base64Decoder(String data) {
-    var bits = new StringBuilder();
-    for (char c : data.toCharArray()) {
-        if (c != '=') {
-            int toFormat = base64Key.get(c) | (1 << 6);
-            bits.append(Integer.toBinaryString(toFormat).substring(1));
-        }
-    }
+    var bits = java.util.Arrays.stream(data.split(""))
+    .filter(c -> !c.equals("=")).map(c -> base64Key.get(c.charAt(0)))
+    .map(i -> i | (1 << 6)).map(Integer::toBinaryString)
+    .map(s -> s.substring(1)).reduce("", (a, c) -> a + c);
     var bytes = new byte[bits.length() >> 3];
-    for (int i=0; i<bytes.length; i++) {
-        String aByte = bits.substring(i << 3, (i << 3) + 8);
-        bytes[i] = (byte) Integer.parseInt(aByte, 2);
-    }
+    java.util.stream.IntStream.range(0, bytes.length)
+    .forEach(i -> {bytes[i] = (byte) Integer.parseInt(
+    bits.substring(i << 3, (i << 3) + 8), 2);});
     return bytes;
 }
 
