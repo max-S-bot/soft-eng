@@ -9,15 +9,14 @@ static void main() throws java.io.IOException {
 static byte[] base64Decoder(String data) {
     var bits = new StringBuilder();
     for (char c : data.toCharArray()) {
-        if (c == '=') bits.delete(bits.length()-2, bits.length());
-        else {
+        if (c != '=') {
             int toFormat = base64Key.get(c) | (1 << 6);
             bits.append(Integer.toBinaryString(toFormat).substring(1));
         }
     }
-    var bytes = new byte[bits.length() / 8];
+    var bytes = new byte[bits.length() >> 3];
     for (int i=0; i<bytes.length; i++) {
-        String aByte = bits.substring(i*8, i*8 + 8);
+        String aByte = bits.substring(i << 3, (i << 3) + 8);
         bytes[i] = (byte) Integer.parseInt(aByte, 2);
     }
     return bytes;
