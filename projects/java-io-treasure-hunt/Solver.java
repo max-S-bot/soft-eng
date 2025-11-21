@@ -9,7 +9,7 @@ static void main() throws java.io.IOException {
 static byte[] base64Decoder(String data) {
     var bits = new StringBuilder();
     for (char c : data.toCharArray()) {
-        if (c == '=') bits.append("00");
+        if (c == '=') bits.delete(bits.length()-2, bits.length());
         else {
             int toFormat = base64Key.get(c) | (1 << 6);
             bits.append(Integer.toBinaryString(toFormat).substring(1));
