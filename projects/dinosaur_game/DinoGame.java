@@ -33,8 +33,7 @@ public class DinoGame extends javax.swing.JPanel {
     private final Set<ImagePart> parts = new HashSet<>();
     private final Score score;
     private final Dino dino;
-    private final Timer timer = new Timer
-    (DELAY, e -> repaint());
+    private final Timer timer = new Timer(DELAY, e -> repaint());
 
     public DinoGame(java.awt.Dimension d) {
         w = d.width;
@@ -81,6 +80,7 @@ public class DinoGame extends javax.swing.JPanel {
     public void newGame() {
         if (inProgress) endGame();
         inProgress = true;
+        score.newGame();
         timer.start();
     }
 
