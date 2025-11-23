@@ -5,7 +5,7 @@ public class Cloud extends ImagePart {
 
     private static final String CLOUD_PATH = "projects/dinosaur_game/imgs/cloud.png";
     private static final Image IMG = new ImageIcon(CLOUD_PATH).getImage();
-    private static final int DX = -2;
+    private static final double M_X = -0.03;
     private static final double P = .014;
     private static final int W_DIV = 10; 
     private static final int H_DIV = 8;
@@ -20,14 +20,12 @@ public class Cloud extends ImagePart {
     }
 
     public static Cloud makeCloudOrNull(int w, int h) {
-        if (Math.random() > P) return null;
-        return new Cloud(w, h);
+        return Math.random() > P ? null : new Cloud(w, h);
     }
 
     @Override
-    int dx() {return DX;}
+    double mx() {return M_X;}
 
     @Override
-    int dy() {return 0;}
-
+    double my() {return 0;}
 }

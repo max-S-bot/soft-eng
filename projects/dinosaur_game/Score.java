@@ -8,7 +8,7 @@ public class Score {
     private static final Color COLOR = Color.BLACK;
     private static final int FONT_SIZE = 20;
     private static final Font FONT = new Font("Times New Roman",Font.BOLD,FONT_SIZE);
-    private static final int SCORE_DIVISOR = 250; 
+    private static final int SCORE_DIV = 250; 
 
     private int maxScore = 0;
     private final int gameW;
@@ -33,7 +33,7 @@ public class Score {
 
     public int score() {
         return (int) (currentTimeMillis()
-        - startTime) / SCORE_DIVISOR;
+        - startTime) / SCORE_DIV;
     }
 
     public void newGame() {
@@ -46,6 +46,6 @@ public class Score {
 
     private String format(double s) {
         //staying true to 5 digit max score
-        return String.format("%05d", (int) s % (int)1e5);
+        return String.format("%05d", (int) s % (int) 1e5);
     }
 }

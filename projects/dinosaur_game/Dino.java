@@ -1,57 +1,66 @@
 import java.awt.Image;
 import javax.swing.ImageIcon;
 
-public class Dino extends ImagePart {
+public class Dino {
 
     private static final String DINO_PATH = "projects/dinosaur_game/imgs/dino";
     private static final Image IMG = new ImageIcon(DINO_PATH + ".png").getImage();
-    private static final int DY = 10;
+    private static final int JUMP_TIME = 2000;
     private static final int LEEWAY = 8;
-    private static final Image NO_LEFT = 
+    private static final Image NO_L_IMG = 
     new ImageIcon(DINO_PATH + "NoL" + ".png").getImage();
-    private static final Image NO_RIGHT = 
+    private static final Image NO_R_IMG = 
     new ImageIcon(DINO_PATH + "NoR" + ".png").getImage();
 
-    private final int minH;
-    private final int maxH;
-    private int dy = 0;
+    private final int x;
+    private final int y0;
+    private final int w;
+    private final int h;
+    private final double a;
+    private final double b;
+    private long jumpStart = 0;
 
-    public Dino(int w, int groundY, int h) {
-        super(2*w/13, groundY-h/6, w/13, h/6, IMG);
-        maxH = h/3;
-        minH = groundY-h/6;
+    public Dino(int gameW, int groundY, int gameH) {
+        w = gameW / 13;
+        h = gameH / 6;
+        x = 2 * w;
+        y0 = groundY - h;
+        a = - gameH / sqr(JUMP_TIME);
+        b = gameH / (double) JUMP_TIME; 
+        //maxH = h/3;
     }
 
     public boolean colliding(Obstacle o) {
         return o.x() + o.w 
-            > x() + LEEWAY 
-            && x() + w 
+            > x + LEEWAY 
+            && x + w 
             > o.x() + LEEWAY 
             && y() + h 
             > o.y() + LEEWAY;
     }
 
-    @Override
-    void update() {
-        if (dy == 0) {
-            img = img == NO_RIGHT ?
-            NO_LEFT : NO_RIGHT;
-        }
-        if (y() <= maxH) dy = DY;
-        super.update();
-        if (y() >= minH) dy = 0;
-    }
-
     public void startJumping() {
-        if (dy != 0) return;
-        dy = -DY;
-        img = IMG;
+        if (jumping()) return;
+        jumpStart = t();
     }
-    
-    @Override
-    int dx() {return 0;}
 
-    @Override 
-    int dy() {return dy;}
+    private boolean jumping() {
+        return jumpStart != 0 && 
+        t() - jumpStart < JUMP_TIME;
+    }
 
+    public int y() {
+        long tDif = t() - jumpStart;
+        return y0 - (int) Math.max(a * sqr(tDif) + b * tDif, 0);
+    }
+
+    public void draw (java.awt.Graphics g, DinoGame game) {
+        Image img = jumping() ? IMG : 
+        (byte) t() < 0 ? NO_L_IMG : NO_R_IMG;
+        g.drawImage(img, x, y(), w, h, game);
+    }
+
+    static double sqr(long x) {return Math.pow(x, 2);}
+
+    static long t() {return System.currentTimeMillis();}
 }

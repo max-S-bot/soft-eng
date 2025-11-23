@@ -13,13 +13,9 @@ public class KeyListener implements java.awt.event.KeyListener {
     @Override
     public void keyPressed(KeyEvent e) {
         final char ch = e.getKeyChar();
-        if (ch == ' ' && game.inProgress()) {
+        if (ch == ' ' && game.inProgress())
             dino.startJumping();
-        }
-        
-        if (ch == 'n') {
-            game.newGame();
-        }
+        if (ch == 'n') game.newGame();
     }
 
     @Override
@@ -27,6 +23,4 @@ public class KeyListener implements java.awt.event.KeyListener {
 
     @Override
     public void keyTyped(KeyEvent e) {}
-
-    
 }

@@ -13,10 +13,7 @@ public class DinoGame extends javax.swing.JPanel {
     public static void main(String[] args) {
         JFrame frame = new JFrame("Dinosaur Game");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-
         frame.setSize(1000, 450);
-        //frame.setExtendedState(JFrame.MAXIMIZED_BOTH);
-
         frame.add(new DinoGame(frame.getSize()));
         frame.setVisible(true);
     }
@@ -38,9 +35,8 @@ public class DinoGame extends javax.swing.JPanel {
     public DinoGame(java.awt.Dimension d) {
         w = d.width;
         h = d.height;
-        this.score = new Score(w);
-        this.dino = new Dino(w, (int) (h*GRND_Y_MUL), h); 
-        parts.add(dino);
+        score = new Score(w);
+        dino = new Dino(w, (int) (h*GRND_Y_MUL), h); 
         addKeyListener(new KeyListener(dino, this));
         setFocusable(true);
     }
@@ -53,11 +49,11 @@ public class DinoGame extends javax.swing.JPanel {
         parts.stream().parallel()
         .forEach(p -> {
             if (p instanceof Obstacle && 
-            dino.colliding((Obstacle) p)) {
+            dino.colliding((Obstacle) p))
                 inProgress = false;
-            }
             p.draw(g, this);
         });
+        dino.draw(g, this);
         score.draw(g, this);
         manage();
     }
@@ -65,7 +61,7 @@ public class DinoGame extends javax.swing.JPanel {
     private void manage() {
         parts.add(Cloud.makeCloudOrNull(w, h));
         var o = Obstacle.makeObstOrNull
-        (lastObst, w, (int)(h*GRND_Y_MUL), h);
+        (lastObst, w, (int) (h*GRND_Y_MUL), h);
         if (o != null) parts.add(lastObst = o);
         if (!inProgress) endGame();
     }
