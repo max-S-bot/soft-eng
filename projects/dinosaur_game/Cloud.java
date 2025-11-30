@@ -12,7 +12,7 @@ public class Cloud extends ImagePart {
 
     private Cloud(int w, int h) {
         super(w, randY(h/3 - h/H_DIV),
-        w/W_DIV, h/H_DIV, IMG);
+        w/W_DIV, h/H_DIV, M_X, IMG);
     }
 
     private static int randY(int yRange) {
@@ -22,10 +22,4 @@ public class Cloud extends ImagePart {
     public static Cloud makeCloudOrNull(int w, int h) {
         return Math.random() > P ? null : new Cloud(w, h);
     }
-
-    @Override
-    double mx() {return M_X;}
-
-    @Override
-    double my() {return 0;}
 }

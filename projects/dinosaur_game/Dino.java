@@ -30,7 +30,7 @@ public class Dino {
         //maxH = h/3;
     }
 
-    public boolean colliding(Obstacle o) {
+    public boolean colliding(ImagePart o) {
         return o.x() + o.w 
             > x + LEEWAY 
             && x + w 

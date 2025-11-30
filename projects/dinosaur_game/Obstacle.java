@@ -11,7 +11,7 @@ public class Obstacle extends ImagePart {
         (int) (o.h * h / 13), 
         (int) (o.w * w / 25), 
         (int) (o.h * h / 13), 
-        o.img);
+        M_X, o.img);
     }
 
     public static Obstacle makeObstOrNull(Obstacle last, int w, int groundY, int h) {
@@ -23,10 +23,4 @@ public class Obstacle extends ImagePart {
     public static void removeAll(Collection<ImagePart> parts) {
         parts.removeIf(p -> p instanceof Obstacle);
     }
-
-    @Override
-    double mx() {return M_X;}
-
-    @Override
-    double my() {return 0;}
 }

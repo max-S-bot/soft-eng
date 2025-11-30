@@ -46,13 +46,11 @@ public class DinoGame extends javax.swing.JPanel {
         super.paintComponent(g);
         drawGround(g);
         ImagePart.manage(parts);
-        parts.stream().parallel()
-        .forEach(p -> {
+        for (var p : parts) {
             if (p instanceof Obstacle && 
-            dino.colliding((Obstacle) p))
-                inProgress = false;
+            dino.colliding(p)) inProgress = false;
             p.draw(g, this);
-        });
+        }
         dino.draw(g, this);
         score.draw(g, this);
         manage();

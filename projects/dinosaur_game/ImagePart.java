@@ -9,23 +9,23 @@ public abstract class ImagePart {
     private final int y0;
     public final int w;
     public final int h;
+    private final double mx;
     private final long t0 = t();
 
-    public ImagePart(int x, int y, int w, int h, Image img) {
+    public ImagePart(int x, int y, int w, int h, double mx, Image img) {
         this.x0 = x;
         this.y0 = y;
         this.w = w;
         this.h = h;
+        this.mx = mx;
         this.img = img;
     }
 
     public int x() {
-        return x0 + (int) ((t()-t0) * mx());
+        return x0 + (int) ((t()-t0) * mx);
     }
 
-    public int y() {
-        return y0 + (int) ((t()-t0) * my());
-    }
+    public int y() {return y0;}
 
     public ImagePart draw (Graphics g, DinoGame game) {
         g.drawImage(img, x(), y(), w, h, game);
@@ -35,10 +35,6 @@ public abstract class ImagePart {
     public static void manage(Collection<ImagePart> parts) {
         parts.removeIf(p -> p == null || p.x() + p.w < 0);
     }
-
-    abstract double mx();
-
-    abstract double my();
 
     static long t() {return System.currentTimeMillis();}
 }
