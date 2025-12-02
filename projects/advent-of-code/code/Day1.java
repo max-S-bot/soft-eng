@@ -16,7 +16,7 @@ public class Day1 {
         d = 50;
         c = 0;
         for (int t : arrData) {
-            c += Math.abs((d=d+t)>0 ? d/100 : d-t!=0 ? (d-100)/100 : d/100); 
+            c += Math.abs(((d=d+t)>0 || d-t==0 ? 0 : -1) + d/100); 
             d = (100+(d%100))%100;
         }
         IO.println(c);
