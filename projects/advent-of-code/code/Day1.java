@@ -4,7 +4,7 @@ import java.nio.file.Path;
 
 public class Day1 {
     static final String PATH = "projects/advent-of-code/data/";
-    public static void main(String[] args) throws java.io.IOException{
+    public static void main(String[] args) throws java.io.IOException {
         int[] arrData = Files.lines(Path.of(PATH+"day1.txt")).mapToInt(t -> 
         (t.charAt(0)=='L'?-1:1) * Integer.parseInt(t.substring(1))).toArray();
         int d = 50;
