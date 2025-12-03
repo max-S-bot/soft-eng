@@ -7,7 +7,7 @@ public class Day2 {
     public static void main(String[] args) throws java.io.IOException {
         long[][] arrData = Arrays.stream(Files.lines(Path.of(PATH+"day2.txt"))
         .reduce("", (a, c) -> a+c).split(",")).map(rng -> Arrays.stream(rng.split("-"))
-        .mapToLong(s -> Long.parseLong(s)).toArray()).toArray(long[][]::new);
+        .mapToLong(s -> Long.valueOf(s)).toArray()).toArray(long[][]::new);
         long sum = 0;
         for (var rng : arrData) 
             for (long i=rng[0]; i<=rng[1]; i++) {
@@ -21,15 +21,11 @@ public class Day2 {
             for (long i=rng[0]; i<=rng[1]; i++) {
                 var s = String.valueOf(i);
                 var l = s.length();
-                for (int j=1; j<=l/2; j++) {
-                    if (l%j != 0) continue;
-                    var strs = new String[l/j];
-                    Arrays.fill(strs, s.substring(0, j));
-                    if (s.equals(String.join("", strs))) {
+                for (int j=1; j<=l/2; j++)
+                    if (s.substring(0, j).repeat(l/j).equals(s)) {
                         newSum += i;
                         break;
                     }
-                }
             }
         IO.println(newSum);
     }
