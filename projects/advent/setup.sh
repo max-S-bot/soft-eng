@@ -12,11 +12,8 @@ public class Day$d {
     public static void main(String[] args) throws java.io.IOException {
 
     }
-
 }" > "Day$d.java"
 cd ..
 cd "data"
 touch "day$d.txt"
-cd ..
-cd ..
 cd ..

@@ -3,10 +3,10 @@ import java.nio.file.Path;
 import java.util.Arrays;
 
 public class Day2 {
-    static final String PATH = "projects/advent/data/";
+    static final Path path = Path.of("/workspaces/max-S-bot/projects/advent/data/day2.txt");
     public static void main(String[] args) throws java.io.IOException {
-        long[][] arrData = Arrays.stream(Files.lines(Path.of(PATH+"day2.txt"))
-        .reduce("", (a, c) -> a+c).split(",")).map(rng -> Arrays.stream(rng.split("-"))
+        long[][] arrData = Arrays.stream(Files.readString(path)
+        .split(",")).map(rng -> Arrays.stream(rng.split("-"))
         .mapToLong(s -> Long.valueOf(s)).toArray()).toArray(long[][]::new);
         long sum = 0;
         for (var rng : arrData) 
