@@ -3,7 +3,7 @@ import java.nio.file.Path;
 import java.util.Arrays;
 
 public class Day2 {
-    static final String PATH = "projects/advent-of-code/data/";
+    static final String PATH = "projects/advent/data/";
     public static void main(String[] args) throws java.io.IOException {
         long[][] arrData = Arrays.stream(Files.lines(Path.of(PATH+"day2.txt"))
         .reduce("", (a, c) -> a+c).split(",")).map(rng -> Arrays.stream(rng.split("-"))

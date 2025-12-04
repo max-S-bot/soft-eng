@@ -8,7 +8,7 @@ echo "import java.nio.file.Files;
 import java.nio.file.Path;
 
 public class Day$d {
-    static final Path path = Path.of(\"/workspaces/max-S-bot/projects/advent-of-code/data/day$d.txt\");
+    static final Path path = Path.of(\"/workspaces/max-S-bot/projects/advent/data/day$d.txt\");
     public static void main(String[] args) throws java.io.IOException {
 
     }
