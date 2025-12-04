@@ -2,9 +2,9 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 public class Day1 {
-    static final String PATH = "projects/advent/data/";
+    static final Path path = Path.of("/workspaces/max-S-bot/projects/advent/data/day1.txt");
     public static void main(String[] args) throws java.io.IOException {
-        int[] arrData = Files.lines(Path.of(PATH+"day1.txt")).mapToInt(t -> 
+        int[] arrData = Files.lines(path).mapToInt(t -> 
         (t.charAt(0)=='L'?-1:1) * Integer.parseInt(t.substring(1))).toArray();
         int d = 50;
         long c = 0;
