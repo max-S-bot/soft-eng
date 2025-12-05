@@ -8,15 +8,7 @@ public class Day2 {
         long[][] arrData = Arrays.stream(Files.readString(path)
         .split(",")).map(rng -> Arrays.stream(rng.split("-"))
         .mapToLong(s -> Long.valueOf(s)).toArray()).toArray(long[][]::new);
-        long sum = 0;
-        for (var rng : arrData) 
-            for (long i=rng[0]; i<=rng[1]; i++) {
-                var s = String.valueOf(i);
-                if (s.substring(0, s.length()/2).equals(s.substring(s.length()/2)))
-                    sum += i;
-            }
-        IO.println(sum);
-        long newSum = 0;
+        long sum = 0, newSum = 0;
         for (var rng : arrData) 
             for (long i=rng[0]; i<=rng[1]; i++) {
                 var s = String.valueOf(i);
@@ -26,7 +18,10 @@ public class Day2 {
                         newSum += i;
                         break;
                     }
+                if (s.substring(0, l/2).equals(s.substring(l/2)))
+                    sum += i;
             }
+        IO.println(sum);
         IO.println(newSum);
     }
 }

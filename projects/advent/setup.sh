@@ -1,9 +1,9 @@
 #!/bin/bash
-# must be run from projects/advent-of-code 
+path_start="/workspaces/max-S-bot/projects/advent/"
 
 echo "Day?"
 read d
-cd "code"
+cd "${path_start}code"
 echo "import java.nio.file.Files; 
 import java.nio.file.Path;
 
@@ -13,7 +13,6 @@ public class Day$d {
 
     }
 }" > "Day$d.java"
-cd ..
-cd "data"
+cd "${path_start}data"
 touch "day$d.txt"
 cd ..
