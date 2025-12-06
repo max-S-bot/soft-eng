@@ -24,25 +24,29 @@ public class Day6 {
         IO.println(sum);
         sum = 0;
         var data2 =  Files.lines(path2).map(String::toCharArray).toArray(char[][]::new);
-        String ops = Files.readAllLines(path2).getLast();
+        String ops = new String(data2[m-1]);
         for (int j=0; j<k-1; j++) {
             int opIdx = nthIndexOfOp(ops, j+1);
             int l = nthIndexOfOp(ops, j+2) - opIdx - 1;
-            long[] nums = new long[l];
-            for (int i=0; i<m-1; i++) {
-                for (int n=0; n<l; n++) {
-                    if (data2[i][opIdx+n] == ' ')
-                        continue;
-                    nums[n] *= 10;
-                    nums[n] += data2[i][opIdx+n] - '0';
-                }
-            }
-            char op = ops.charAt(opIdx);
-            sum += Arrays.stream(nums).reduce(op=='+'?0:1, (a, c) -> op=='+'?a+c:a*c);
+            sum += sumCol(data2, opIdx, m, l);
         }
-        //last column done manually
-        IO.println(sum+17584);
+        int opIdx = nthIndexOfOp(ops, k);
+        sum += sumCol(data2, opIdx, m, ops.length()-opIdx);
+        IO.println(sum);
         
+    }
+
+    private static long sumCol (char[][] data2, int opIdx, int m, int l) {
+        long[] nums = new long[l];
+        for (int i=0; i<m-1; i++)
+            for (int n=0; n<l; n++) {
+                if (data2[i][opIdx+n] == ' ')
+                    continue;
+                nums[n] *= 10;
+                nums[n] += data2[i][opIdx+n] - '0';
+            }
+        char op = data2[m-1][opIdx];
+        return Arrays.stream(nums).reduce(op=='+'?0:1, (a, c) -> op=='+'?a+c:a*c);
     }
 
     private static int nthIndexOfOp(String str, int n) {
