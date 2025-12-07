@@ -27,13 +27,11 @@ public class Day6 {
         String ops = new String(data2[m-1]);
         for (int j=0; j<k-1; j++) {
             int opIdx = nthIndexOfOp(ops, j+1);
-            int l = nthIndexOfOp(ops, j+2) - opIdx - 1;
-            sum += sumCol(data2, opIdx, m, l);
+            sum += sumCol(data2, opIdx, m, nthIndexOfOp(ops, j+2)-opIdx-1);
         }
         int opIdx = nthIndexOfOp(ops, k);
         sum += sumCol(data2, opIdx, m, ops.length()-opIdx);
-        IO.println(sum);
-        
+        IO.println(sum); 
     }
 
     private static long sumCol (char[][] data2, int opIdx, int m, int l) {
@@ -54,11 +52,10 @@ public class Day6 {
         for (int i=1; i<n; i++) {
             int iP = str.indexOf('+', idx+1);
             int iM = str.indexOf('*', idx+1);
-            if (iP == -1 && iM == -1) return -1;
-            else if (iP == -1) idx = iM;
-            else if (iM == -1) idx = iP;
+            if (iP == -1 && iM == -1) return -1; 
+            else if ((iP == -1) != (iM == -1)) 
+                idx = Math.max(iM, iP);
             else idx = Math.min(iP, iM);
-            
         }
         return idx;
     }

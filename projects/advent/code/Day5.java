@@ -20,13 +20,13 @@ public class Day5 {
             for (int i=0; i<ranges.length; i++)
                 for (int j=i+1; j<ranges.length && ranges[i] != null; j++)
                     if (ranges[j] != null && 
-                    ((ranges[j][0]<=ranges[i][0] && 
+                    ((ranges[j][0] <= ranges[i][0] && 
                     ranges[i][0] <= ranges[j][1]) || 
-                    (ranges[j][1]>=ranges[i][1] && 
+                    (ranges[j][1] >= ranges[i][1] && 
                     ranges[i][1] >= ranges[j][0]) ||
-                    (ranges[i][0]<=ranges[j][0] && 
+                    (ranges[i][0] <= ranges[j][0] && 
                     ranges[j][0] <= ranges[i][1]) ||
-                    (ranges[i][1]>=ranges[j][1] && 
+                    (ranges[i][1] >= ranges[j][1] && 
                     ranges[j][1] >= ranges[i][0]))) {
                         ranges[i] = new long[] {
                             Math.min(ranges[i][0], ranges[j][0]),
