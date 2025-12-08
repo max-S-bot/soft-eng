@@ -1,6 +1,6 @@
-import java.nio.file.Files; 
+import static java.lang.Math.*; 
+import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.Arrays;
 import java.util.*;
 
 public class Day8 {
@@ -14,15 +14,10 @@ public class Day8 {
                     add(List.of(data.get(i), data.get(j)));
         }};
         Collections.sort(allCombos, (c1, c2) -> {
-            List<Long> p1 = c1.get(0), q1 = c1.get(1);
-            List<Long> p2 = c2.get(0), q2 = c2.get(1);
-            long d1 = 0, d2 = 0;
-                for (int k=0; k<3; k++) {
-                    d1 += (p1.get(k)-q1.get(k)) * (p1.get(k)-q1.get(k)); 
-                    d2 += (p2.get(k)-q2.get(k)) * (p2.get(k)-q2.get(k)); 
-                }
-            return (int) (Math.sqrt(d1) - Math.sqrt(d2));
-
+            var ds = java.util.stream.Stream.of(c1, c2).map(c ->
+                sqrt(java.util.stream.IntStream.range(0, 3).mapToDouble(
+                k -> pow(c.get(0).get(k)-c.get(1).get(k), 2)).sum())).toList();
+            return (int) (ds.get(0) - ds.get(1));
         });
         var circuits = new HashSet<Set<List<Long>>>();
         var usedBoxes = new HashSet<List<Long>>();
