@@ -27,14 +27,14 @@ public class Day6 {
         String ops = new String(data2[m-1]);
         for (int j=0; j<k-1; j++) {
             int opIdx = nthIndexOfOp(ops, j+1);
-            sum += sumCol(data2, opIdx, m, nthIndexOfOp(ops, j+2)-opIdx-1);
+            sum += calcCol(data2, opIdx, m, nthIndexOfOp(ops, j+2)-opIdx-1);
         }
         int opIdx = nthIndexOfOp(ops, k);
-        sum += sumCol(data2, opIdx, m, ops.length()-opIdx);
+        sum += calcCol(data2, opIdx, m, ops.length()-opIdx);
         IO.println(sum); 
     }
 
-    private static long sumCol (char[][] data2, int opIdx, int m, int l) {
+    private static long calcCol (char[][] data2, int opIdx, int m, int l) {
         long[] nums = new long[l];
         for (int i=0; i<m-1; i++)
             for (int n=0; n<l; n++) {

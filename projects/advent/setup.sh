@@ -15,5 +15,6 @@ public class Day$d {
     }
 }" > "Day$d.java"
 cd "${path_start}data"
+touch "day$d.txt"
 code "day$d.txt"
 code "${path_start}code/Day$d.java"
