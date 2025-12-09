@@ -14,10 +14,10 @@ public class Day8 {
                     add(List.of(data.get(i), data.get(j)));
         }};
         Collections.sort(allCombos, (c1, c2) -> {
-            var ds = java.util.stream.Stream.of(c1, c2).map(c ->
-                sqrt(java.util.stream.IntStream.range(0, 3).mapToDouble(
-                k -> pow(c.get(0).get(k)-c.get(1).get(k), 2)).sum())).toList();
-            return (int) (ds.get(0) - ds.get(1));
+            return (int) java.util.stream.Stream.of(c1, c2).mapToDouble(c ->
+            sqrt(java.util.stream.IntStream.range(0, 3).mapToDouble(
+            k -> pow(c.get(0).get(k)-c.get(1).get(k), 2)).sum()))
+            .reduce((x, y) -> x - y).getAsDouble();
         });
         var circuits = new HashSet<Set<List<Long>>>();
         var usedBoxes = new HashSet<List<Long>>();
@@ -35,6 +35,7 @@ public class Day8 {
                     if (c.contains(minCombo.get(1))) 
                         c1 = c;
                 }
+                assert c1 != null && c0 != null;
                 if (c1 != c0) {
                     c1.addAll(c0);
                     c0.clear();
@@ -73,6 +74,7 @@ public class Day8 {
                 IO.println(max1*max2*max3);
             } 
         }
+        assert last != null;
         IO.println(last.get(0).get(0)*last.get(1).get(0));
     }
 }
