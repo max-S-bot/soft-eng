@@ -16,7 +16,7 @@ public class Day8 {
         Collections.sort(allCombos, (c1, c2) -> {
             return (int) java.util.stream.Stream.of(c1, c2).mapToDouble(c ->
             sqrt(java.util.stream.IntStream.range(0, 3).mapToDouble(
-            k -> pow(c.get(0).get(k)-c.get(1).get(k), 2)).sum()))
+            k -> pow(c.get(0).get(k) - c.get(1).get(k), 2)).sum()))
             .reduce((x, y) -> x - y).getAsDouble();
         });
         var circuits = new HashSet<Set<List<Long>>>();
@@ -57,21 +57,15 @@ public class Day8 {
                 circuits.add(new HashSet<>(minCombo));
             usedBoxes.addAll(minCombo); 
             if (n == 999) {
-                long max1 = 0;
-                long max2 = 0;
-                long max3 = 0;
+                long[] max = new long[3];
                 for (var c : circuits)
-                    if (c.size() > max1) {
-                        max3 = max2;
-                        max2 = max1;
-                        max1 = c.size();
-                    } else if (c.size() > max2) {
-                        max3 = max2;
-                        max2 = c.size();
-                    } else if (c.size() > max3) {
-                        max3 = c.size();
-                    }
-                IO.println(max1*max2*max3);
+                    if (c.size() > max[0])
+                        max = new long[] {c.size(), max[0], max[1]};
+                    else if (c.size() > max[1])
+                        max = new long[] {max[0], c.size(), max[1]};
+                    else if (c.size() > max[2])
+                        max[2] = c.size();
+                IO.println(max[0]*max[1]*max[2]);
             } 
         }
         assert last != null;
