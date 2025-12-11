@@ -45,6 +45,7 @@ public class Day9 {
         IO.println(maxGreen);
     }
 
+    // this method is wrong
     private static boolean inRange(int[][] corners, int[][] rg) {
         boolean bool = true;
         for (int[] c : corners) {

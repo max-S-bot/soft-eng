@@ -34,7 +34,7 @@ public class Day10 {
         IO.println(total2);
     }
 
-    static boolean equalLights(char[] target, int[] lights) {
+    private static boolean equalLights(char[] target, int[] lights) {
         assert lights.length == target.length: "length mismatch";
         for (int i=0; i<lights.length; i++)
             if (lights[i]%2 != target[i]%2) 
@@ -42,9 +42,9 @@ public class Day10 {
         return true;
     }
 
-    static Map<int[], int[][]> cache = new HashMap<>(); 
-    @SafeVarargs
-    static int[][] permute(int... args) {
+    private static final Map<int[], int[][]> cache = new HashMap<>(); 
+    
+    private static int[][] permute(int... args) {
         int n = args[0], c = args[1];
         if (cache.containsKey(args)) 
             return cache.get(args);
@@ -65,17 +65,17 @@ public class Day10 {
         return perms;
     }
 
-    static int choose(int c, int n) {
+    private static int choose(int c, int n) {
         assert c >= n: "choose error";
         return fact(BigInteger.valueOf(c)).divide(fact(BigInteger.valueOf(c-n)).multiply(fact(BigInteger.valueOf(n)))).intValueExact();
     }
 
-    static BigInteger fact(BigInteger n) {
+    private static BigInteger fact(BigInteger n) {
         return n.equals(BigInteger.ZERO) ? BigInteger.ONE :
         fact(n.subtract(BigInteger.ONE)).multiply(n); 
     }
 
-    static void click(int[] lights, int[] button) {
+    private static void click(int[] lights, int[] button) {
         for (int n : button)
             lights[n]++;
     }
