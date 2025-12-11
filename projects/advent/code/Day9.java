@@ -14,7 +14,7 @@ import java.util.stream.*;
 */
 
 public class Day9 {
-    static final Path path = Path.of("/workspaces/max-S-bot/projects/advent/data/day8.txt");
+    static final Path path = Path.of("/workspaces/max-S-bot/projects/advent/data/day9.txt");
     public static void main(String[] args) throws java.io.IOException {
         var data = Files.lines(path)
             .map(p -> stream(p.split(","))
@@ -35,7 +35,7 @@ public class Day9 {
         for (int i=0; i<data.length; i++) {
             for (int j=i+1; j<data.length; j++) {
                 int[][] otherCorners = {{data[i][0], data[j][1]}, {data[j][0], data[i][1]}};
-                long area = abs((long) (data[i][0]-data[j][0]+1)*(data[i][1]-data[j][1]+1));
+                long area = (long) (abs(data[i][0]-data[j][0])+1)*(abs(data[i][1]-data[j][1])+1);
                 if (inRange(otherCorners, rg))
                     maxGreen = max(area, maxGreen);
                 max = max(area, max);
