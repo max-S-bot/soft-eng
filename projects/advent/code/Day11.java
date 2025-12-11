@@ -7,20 +7,19 @@ public class Day11 {
     public static void main(String[] args) throws java.io.IOException {
         String[][] lines = Files.lines(path).map(l -> l.split(" |: ")).toArray(String[][]::new);
         IO.println(doLineCount(lines, "you"));
-        //long c = fancyDoLine(lines, "svr", false, false);
-        //IO.println(c);
+        IO.println(fancyDoLine(lines, new Params("svr", false, false)));
     }
-
-    private static long fancyDoLine(String[][] lines, String cur, boolean dac, boolean fft) {
-        if (cur.equals("out")) return dac && fft ? 1 : 0;
-        int idx = findName(lines, cur);
-        if (idx == -1) return 0;
-        return Arrays.asList(lines[idx]).subList(1, lines[idx].length).stream().parallel()
-        .mapToLong(l -> fancyDoLine(lines, l, dac || cur.equals("dac"), fft || cur.equals("fft"))).sum();
-        /*long c = 0;
-        for (int i=1; i<lines[idx].length; i++) 
-            c += fancyDoLine(lines, lines[idx][i], dac || cur.equals("dac"), fft || cur.equals("fft"));
-        return c;*/
+    
+    static Map<Params, Long> cache = new HashMap<>();
+    private static long fancyDoLine(String[][] lines, Params args) {
+        if (args.name().equals("out")) return args.dac() && args.fft() ? 1 : 0;
+        if (cache.containsKey(args)) return cache.get(args);
+        int idx = findName(lines, args.name());
+        long c = 0;
+        for (int i=1; i<lines[idx].length; i++)
+            c += fancyDoLine(lines, new Params(lines[idx][i], args.dac() || args.name().equals("dac"), args.fft() || args.name().equals("fft")));
+        cache.put(args, c);
+        return c;
     }
 
     private static long doLineCount(String[][] lines, String cur) {
@@ -39,3 +38,5 @@ public class Day11 {
         return -1;
     }
 }
+
+record Params(String name, boolean dac, boolean fft) {}
