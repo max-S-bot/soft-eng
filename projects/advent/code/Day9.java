@@ -2,16 +2,6 @@ import static java.lang.Math.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import  static java.util.Arrays.*;
-import java.util.stream.*;
-
-/* three things that could be wrong:
- *  1. the creation of rg // this is the weirdest part
- *  2. creation of corners // this is pretty straightforward, so probably not
- *  3. algorithm for inRange // this also seems simple, though not as much as corners
- * functionality of everthing else 
- * is guaranteed by the fact that the 
- * solution for part one works. 
-*/
 
 public class Day9 {
     static final Path path = Path.of("/workspaces/max-S-bot/projects/advent/data/day9.txt");
@@ -21,22 +11,26 @@ public class Day9 {
                 .mapToInt(Integer::parseInt)
                 .toArray())
             .toArray(int[][]::new);
-        var rg = stream(data).gather(Gatherers.windowSliding(2))
-            .map(ps -> {
-                int[] p = ps.get(0), q = ps.get(1);
-                return p[0] == q[0] ? 
-                IntStream.rangeClosed(min(p[1], q[1]), max(p[1], q[1]))
-                    .mapToObj(i -> new int[] {p[0], i}) :
-                IntStream.rangeClosed(min(p[0], q[0]), max(p[0], q[0]))
-                    .mapToObj(i -> new int[] {i, p[1]});
-            }).flatMap(s -> s).toArray(int[][]::new);
+        java.util.Set<Boundary> rg = new java.util.HashSet<Boundary>() {{
+            for (int n=0; n<data.length; n++) {
+                int[] p = data[n], q = data[(n+1)%data.length];
+                int[] ranges = p[0] == q[0] ? 
+                new int[] {p[0], q[0], min(p[1], q[1]), max(p[1], q[1])} :
+                new int[] {min(p[0], q[0]), max(p[0], q[0]), p[1], q[1]};
+                for (int x=ranges[0]; x<=ranges[1]; x++)
+                    for (int y=ranges[2]; y<=ranges[3]; y++) {
+                        // needs to be fixed
+                        add(new Boundary(x, y, Side.cur));
+                    }
+            }
+        }};
+        System.exit(0);
         long max = 0;
         long maxGreen = 0;
         for (int i=0; i<data.length; i++) {
             for (int j=i+1; j<data.length; j++) {
-                int[][] otherCorners = {{data[i][0], data[j][1]}, {data[j][0], data[i][1]}};
                 long area = (long) (abs(data[i][0]-data[j][0])+1)*(abs(data[i][1]-data[j][1])+1);
-                if (inRange(otherCorners, rg))
+                if (inRange(rg, data[i][0], data[j][1]) && inRange(rg, data[j][0], data[i][1]))
                     maxGreen = max(area, maxGreen);
                 max = max(area, max);
             }
@@ -45,24 +39,30 @@ public class Day9 {
         IO.println(maxGreen);
     }
 
-    // this method is wrong
-    private static boolean inRange(int[][] corners, int[][] rg) {
-        boolean bool = true;
-        for (int[] c : corners) {
-            Boolean[] udlr = new Boolean[4]; 
-            fill(udlr, false);
-            for (int[] t : rg) {
-                if (t[0] == c[0] && t[1] >= c[1]) 
-                    udlr[0] = true;
-                if (t[0] == c[0] && t[1] <= c[1])
-                    udlr[1] = true;
-                if (t[0] <= c[0] && t[1] == c[1]) 
-                    udlr[2] = true;
-                if (t[0] >= c[0] && t[1] == c[1])
-                    udlr[3] = true;
-            }
-            bool = bool && stream(udlr).reduce(Boolean::logicalAnd).get();
+    private static boolean inRange(java.util.Set<Boundary> rg, int... c) {
+        Boolean[] udlr = new Boolean[4]; 
+        fill(udlr, false);
+        for (Boundary t : rg) {
+            if (t.s() == Side.Top && t.x() == c[0] && t.y() >= c[1]) 
+                udlr[0] = true;
+            if (t.s() == Side.Bottom && t.x() == c[0] && t.y() <= c[1])
+                udlr[1] = true;
+            if (t.s() == Side.Left && t.x() <= c[0] && t.y() == c[1]) 
+                udlr[2] = true;
+            if (t.s() == Side.Right && t.x() >= c[0] && t.y() == c[1])
+                udlr[3] = true;
         }
-        return bool;
+        return stream(udlr).reduce(Boolean::logicalAnd).get();
     }
+}
+
+record Boundary(int x, int y, Side s) {}
+
+enum Side {
+    Top,
+    Bottom,
+    Left, 
+    Right;
+
+    static Side cur;
 }
