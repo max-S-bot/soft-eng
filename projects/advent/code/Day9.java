@@ -19,7 +19,10 @@ public class Day9 {
                 new int[] {min(p[0], q[0]), max(p[0], q[0]), p[1], q[1]};
                 for (int x=ranges[0]; x<=ranges[1]; x++)
                     for (int y=ranges[2]; y<=ranges[3]; y++) {
-                        // needs to be fixed
+                        // needs to be fixed to actually keep track of 
+                        // sides
+                        /*
+                         */
                         add(new Boundary(x, y, Side.cur));
                     }
             }

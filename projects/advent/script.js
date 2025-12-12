@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 
 const print = console.log;
+const JSONurl = 'https://adventofcode.com/2025/leaderboard/private/view/296723.json';
+const sessionCookie = '53616c7465645f5f5181cdea545d32b99ac7e074ffe058cfa1be6df638656fdbf55d49b358309c861f25e54e46b3abef3820f229a767cba6134e107a2c73ffe2'
 const optionStr = 'Choose an option: \n'
 const options = [overallScore, problemScore, nothing];
 const leaderboard = Object.values(require('./leaderboard.json').members)
@@ -10,9 +12,11 @@ const IO = require('readline')
     input: process.stdin,
     output: process.stdout
 })
+main();
 
 function main() {
-    IO.question(optionStr+options.reduce((a, o, i) => a+`${i+1}: ${o.name}\n`, ''), i => options[i-1]());
+    const str = optionStr+options.reduce((a, o, i) => a+`${i+1}: ${o.name}\n`, '');
+    IO.question(str, i => options[i-1]());
 }
 
 function overallScore() {
@@ -42,5 +46,3 @@ function doProblemScore(day, part) {
 }
 
 function nothing() {IO.close();}
-
-main();
