@@ -37,7 +37,16 @@ public class DinoGame extends javax.swing.JPanel {
         h = d.height;
         score = new Score(w);
         dino = new Dino(w, (int) (h*GRND_Y_MUL), h); 
-        addKeyListener(new KeyListener(dino, this));
+        var game = this;
+        addKeyListener(new java.awt.event.KeyAdapter(){
+            @Override
+            public void keyPressed(java.awt.event.KeyEvent e) {
+                final char ch = e.getKeyChar();
+                if (ch == ' ' && game.inProgress())
+                    dino.startJumping();
+                if (ch == 'n') game.newGame();
+            }
+        });
         setFocusable(true);
     }
 

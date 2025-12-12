@@ -27,9 +27,8 @@ public abstract class ImagePart {
 
     public int y() {return y0;}
 
-    public ImagePart draw (Graphics g, DinoGame game) {
+    public void draw (Graphics g, DinoGame game) {
         g.drawImage(img, x(), y(), w, h, game);
-        return this;
     }
 
     public static void manage(Collection<ImagePart> parts) {
