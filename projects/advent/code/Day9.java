@@ -1,7 +1,8 @@
 import static java.lang.Math.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import  static java.util.Arrays.*;
+import  java.util.*;
+import static java.util.Arrays.*;
 
 public class Day9 {
     static final Path path = Path.of("/workspaces/max-S-bot/projects/advent/data/day9.txt");
@@ -11,61 +12,69 @@ public class Day9 {
                 .mapToInt(Integer::parseInt)
                 .toArray())
             .toArray(int[][]::new);
-        java.util.Set<Boundary> rg = new java.util.HashSet<Boundary>() {{
+        Set<Integer> xSet = new HashSet<>();
+        Set<Integer> ySet = new HashSet<>();
+        for (int[] p : data) {
+            xSet.add(p[0]);
+            ySet.add(p[1]);
+        }
+        List<Integer> xs = new ArrayList<>(xSet);
+        List<Integer> ys = new ArrayList<>(ySet);
+        Collections.sort(xs);
+        Collections.sort(ys);
+        for (int[] p : data) {
+            p[0] = xs.indexOf(p[0]);
+            p[1] = ys.indexOf(p[1]);
+        }
+        var rg = new java.util.ArrayList<int[]>() {{
             for (int n=0; n<data.length; n++) {
                 int[] p = data[n], q = data[(n+1)%data.length];
                 int[] ranges = p[0] == q[0] ? 
                 new int[] {p[0], q[0], min(p[1], q[1]), max(p[1], q[1])} :
                 new int[] {min(p[0], q[0]), max(p[0], q[0]), p[1], q[1]};
                 for (int x=ranges[0]; x<=ranges[1]; x++)
-                    for (int y=ranges[2]; y<=ranges[3]; y++) {
-                        // needs to be fixed to actually keep track of 
-                        // sides
-                        /*
-                         */
-                        add(new Boundary(x, y, Side.cur));
-                    }
+                    for (int y=ranges[2]; y<=ranges[3]; y++)
+                        add(new int[] {x, y});
             }
         }};
-        System.exit(0);
-        long max = 0;
-        long maxGreen = 0;
+        long max = 0, maxGreen = 0;
         for (int i=0; i<data.length; i++) {
             for (int j=i+1; j<data.length; j++) {
-                long area = (long) (abs(data[i][0]-data[j][0])+1)*(abs(data[i][1]-data[j][1])+1);
-                if (inRange(rg, data[i][0], data[j][1]) && inRange(rg, data[j][0], data[i][1]))
-                    maxGreen = max(area, maxGreen);
+                long area = (long) (abs(xs.get(data[i][0])-xs.get(data[j][0]))+1)*(abs(ys.get(data[i][1])-ys.get(data[j][1]))+1);
+                if (area <= maxGreen) continue;
                 max = max(area, max);
+                if (allInRange(rg, data[i], data[i][0], data[j][1]) 
+                && allInRange(rg, data[i], data[j][0], data[i][1]) 
+                && allInRange(rg, data[j], data[i][0], data[j][1]) 
+                && allInRange(rg, data[j], data[j][0], data[i][1]))
+                    maxGreen = area;
             }
         }
         IO.println(max);
         IO.println(maxGreen);
     }
 
-    private static boolean inRange(java.util.Set<Boundary> rg, int... c) {
+    private static boolean allInRange(List<int[]> rg, int[] p1, int... p2) {
+        for (int x=Math.min(p1[0], p2[0]); x<=Math.max(p1[0], p2[0]); x++)
+            for (int y=Math.min(p1[1], p2[1]); y<=Math.max(p1[1], p2[1]); y++)
+                if (!inRange(rg, x, y))
+                    return false;
+        return true;
+    }
+
+    private static boolean inRange(List<int[]> rg, int... c) {
         Boolean[] udlr = new Boolean[4]; 
         fill(udlr, false);
-        for (Boundary t : rg) {
-            if (t.s() == Side.Top && t.x() == c[0] && t.y() >= c[1]) 
+        for (int[] t : rg) {
+            if (t[0] == c[0] && t[1] >= c[1]) 
                 udlr[0] = true;
-            if (t.s() == Side.Bottom && t.x() == c[0] && t.y() <= c[1])
+            if (t[0] == c[0] && t[1] <= c[1])
                 udlr[1] = true;
-            if (t.s() == Side.Left && t.x() <= c[0] && t.y() == c[1]) 
+            if (t[0] <= c[0] && t[1] == c[1]) 
                 udlr[2] = true;
-            if (t.s() == Side.Right && t.x() >= c[0] && t.y() == c[1])
+            if (t[0] >= c[0] && t[1] == c[1])
                 udlr[3] = true;
         }
         return stream(udlr).reduce(Boolean::logicalAnd).get();
     }
-}
-
-record Boundary(int x, int y, Side s) {}
-
-enum Side {
-    Top,
-    Bottom,
-    Left, 
-    Right;
-
-    static Side cur;
 }
