@@ -22,15 +22,16 @@ public class Day10 {
         */
         long total = 0;
         for (Machine m : data) {
-            int[][] patterns = new int[1<<m.buttons().length][];
-            for (int j=0; j<m.buttons().length; j++) {
-                for (int k=j+1; k<m.buttons().length; k++) {
-                    var stuff = new int[m.joltage().length];
-                    click(stuff, m.buttons()[j]);
-                    click(stuff, m.buttons()[k]);
-                    patterns[j*m.buttons().length+k] = stuff;
+            int[][] patterns = java.util.stream.IntStream
+            .range(0, 1<<m.buttons().length).mapToObj(i -> {
+                var stuff = new int[m.joltage().length];
+                for (int j=0; j<m.buttons().length; j++) {
+                    if(((i>>j) & 1) == 1)
+                        click(stuff, m.buttons()[j]);
                 }
-            }
+                return stuff;
+            }).toArray(int[][]::new);
+            IO.println(deepToString(patterns));
             total += reddit(m, patterns);
         }
         IO.println(total);
@@ -57,7 +58,7 @@ public class Day10 {
         var temp = stream(patterns).filter(p -> equalLights(m.joltage(), p)).toArray(int[][]::new);
         int[] temptemp = null;
         IO.println(deepToString(temp));
-        int min = 999999999;
+        int min = 9999999;
         for (int[] l : temp) {
             int s = stream(l).sum();
             if (s < min) {
@@ -98,15 +99,6 @@ public class Day10 {
         //return Collections.min(pos);*/
     }
 
-    private static int pattern(int[] joltage) {
-        int p = 0;
-        for (int j : joltage) {
-            p <<= 1; 
-            p |= (j&1);
-        }
-        return p;
-    }
-
     private static void doMachine(Machine m, int mc, Map<Integer, Integer> answers) {
         IO.println("starting machine "+mc);
         int[] lens = stream(m.buttons()).mapToInt(b -> b.length).toArray();
@@ -141,7 +133,7 @@ public class Day10 {
             }
         }
         IO.println("machine "+mc+" complete: "+answers.get(mc));
-    }
+}
 
 
     // returns true if any element of lights
