@@ -4,6 +4,7 @@
   "Yes",
   null,
   [
+    "The ability to move one cell in either direction on the tape.",
     "An infinitely long tape."
   ]
 ]
