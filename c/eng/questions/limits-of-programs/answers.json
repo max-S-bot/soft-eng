@@ -6,6 +6,7 @@
   [
     "The ability to move one cell in either direction on the tape.",
     "An infinitely long tape.",
+    "Finitely many states that determine what it does next.",
     "A finite set of symbols."
   ]
 ]
