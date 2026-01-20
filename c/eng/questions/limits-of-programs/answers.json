@@ -9,5 +9,8 @@
     "A tape long enough to hold all the symbols the machine can write.",
     "Finitely many states that determine what it does next.",
     "A finite set of symbols."
+  ],
+  [
+    "What state it should move to given the symbol on the tape."
   ]
 ]
