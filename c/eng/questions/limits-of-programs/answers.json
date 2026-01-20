@@ -2,7 +2,7 @@
   "The halting problem",
   "Writing a computer program that can determine whether another program will go into an infinite loop.",
   "Yes",
-  null,
+  "No",
   [
     "The ability to move one cell in either direction on the tape.",
     "An infinitely long tape.",
