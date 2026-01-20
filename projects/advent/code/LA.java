@@ -5,7 +5,7 @@ public class LA {
     // an equation of the form 
     // sigma(coefficients[i]*x[i]) = sum
     // and return them as an array of every 
-    // possible x
+    // possible x 
     public static List<Integer> solveEq(int[] coefficients, int sum, Machine m) {
         assert Arrays.stream(coefficients).min().getAsInt() > 0;
         return legwork(coefficients, sum, m, new int[m.joltage().length], 0, 0);

@@ -31,11 +31,10 @@ public class Day10 {
                 }
                 return stuff;
             }).toArray(int[][]::new);
-            IO.println(deepToString(patterns));
+            //IO.println(deepToString(patterns));
             total += reddit(m, patterns);
         }
         IO.println(total);
-        System.exit(0);
         IO.println(part1(data));
     }
 
@@ -51,6 +50,7 @@ public class Day10 {
         }
         if (stream(m.joltage()).filter(j -> j < 0).count() != 0) {
             IO.println(Arrays.toString(m.joltage()));
+            IO.println(m);
             IO.println("something's wrong");
             System.exit(-1);
         }
@@ -69,6 +69,8 @@ public class Day10 {
         var lights = temptemp;
         if (lights == null) {
             IO.println("somethings wrong");
+            IO.println(deepToString(patterns));
+            IO.println(m);
             System.exit(-1);
         }
         setAll(m.joltage(), j -> (m.joltage()[j]-lights[j])/2);
@@ -209,7 +211,11 @@ public class Day10 {
     }
 }
 
-record Machine(char[] target, int[][] buttons, int[] joltage) {}
+record Machine(char[] target, int[][] buttons, int[] joltage) {
+    public String toString() {
+        return deepToString(buttons) + ", " + Arrays.toString(joltage);
+    }
+}
 record Reddit(int[] lights, int n) {
     public String toString() {
         return Arrays.toString(lights)+" "+n;
