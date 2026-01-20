@@ -11,6 +11,7 @@
     "A finite set of symbols."
   ],
   [
+    "What symbol it should leave on the tape given what’s there.",
     "What state it should move to given the symbol on the tape."
   ]
 ]
