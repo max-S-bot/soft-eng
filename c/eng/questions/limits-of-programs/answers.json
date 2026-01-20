@@ -15,5 +15,6 @@
     "What state it should move to given the symbol on the tape.",
     "What direction to move given the symbol on the tape."
   ],
+  "False",
   "False"
 ]
