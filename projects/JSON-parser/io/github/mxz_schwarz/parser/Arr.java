@@ -7,17 +7,17 @@ import java.util.ArrayList;
  * Wrapper class for JSON arrays.
  * @author max-S-bot
  */
-public class Arr<T extends Obj> extends Obj {
+public final class Arr<T extends Obj> extends Obj {
 
     private final List<T> val;
 
-    Arr(List<T> val) {
+    public Arr(List<T> val) {
         this.val = List.copyOf(val);
     }
 
     @Override
     public <E> List<E> toList(Class<E> clazz) throws JSONException {
-        List<E> list = new ArrayList<E>(val.size());
+        List<E> list = new ArrayList<>(val.size());
         for (Obj e : val) 
             try {
                 list.add(clazz.cast(e.val()));

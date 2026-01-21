@@ -4,9 +4,9 @@ package io.github.mxz_schwarz.parser;
  * Wrapper class for JSON booleans.
  * @author max-S-bot
  */
-public class Bool extends Obj {
-    static final Bool TRUE = new Bool();
-    static final Bool FALSE = new Bool();
+public final class Bool extends Obj {
+    public static final Bool TRUE = new Bool();
+    public static final Bool FALSE = new Bool();
 
     private Bool () {}
 

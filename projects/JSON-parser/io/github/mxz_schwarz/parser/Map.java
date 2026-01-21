@@ -7,11 +7,11 @@ import java.util.Map.Entry;
  * A wrapper class for JSON objects.
  * @author max-S-bot
  */
-public class Map<T extends Obj> extends Obj {
+public final class Map<T extends Obj> extends Obj {
 
     private final java.util.Map<String, T> val;
 
-    Map(java.util.Map<String, T> val) {
+    public Map(java.util.Map<String, T> val) {
         this.val = java.util.Map.copyOf(val);
     }
 

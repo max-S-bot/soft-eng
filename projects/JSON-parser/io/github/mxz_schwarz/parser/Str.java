@@ -4,11 +4,11 @@ package io.github.mxz_schwarz.parser;
  * A wrapper class for JSON strings.
  * @author max-S-bot
  */
-public class Str extends Obj {
+public final class Str extends Obj {
 
     private final String val;
     
-    Str(String val) {
+    public Str(String val) {
         this.val = val;
     }
 
