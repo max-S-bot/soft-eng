@@ -6,9 +6,8 @@
   [
     "The ability to move one cell in either direction on the tape.",
     "An infinitely long tape.",
-    "A tape long enough to hold all the symbols the machine can write.",
-    "Finitely many states that determine what it does next.",
-    "A finite set of symbols."
+    "A finite set of symbols.",
+    "Finitely many states that determine what it does next."
   ],
   [
     "What symbol it should leave on the tape given what’s there.",
