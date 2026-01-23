@@ -1,13 +1,13 @@
 package io.github.mxz_schwarz.parser;
 
-import java.util.List;
-import java.util.Set;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.LinkedList;
+import java.util.List;
+import java.util.Set;
 import java.util.function.Function;
-import java.io.IOException;
-import java.nio.file.Path;
-import java.nio.file.Files;
 
 /**
  * {@code class} that does most of the parsing legwork via the {@code public} 
@@ -111,6 +111,7 @@ public class JSON<N extends Number> {
         this.jsonStr = jsonStr;
         this.len = jsonStr.length(); 
         this.numParser = numParser;
+        throwIfEnd();
         skipWS();
         this.obj = parseVal();
         skipWS();

@@ -1,7 +1,7 @@
 package io.github.mxz_schwarz.parser;
 
-import java.util.Objects;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * A wrapper {@code abstract class} that acts as the 
@@ -24,10 +24,10 @@ public sealed abstract class Obj permits Map, Arr, Str, Num, Bool, Null {
     }
     
     /**
-     * 
-     * @param <N>
-     * @return A {@link Num<N>} desc
-     * @throws JSONException
+     * Pretty much casts {@code this} to a {@link Num<N>}
+     * @param <N> The generic Type of this instance.
+     * @return A {@link Num<N>} when {@code this} is a {@link Num<N>}.
+     * @throws JSONException When this is not a {@link Num<N>}
      */
     public <N extends Number> Num<N> asNum() throws JSONException {
         throw new JSONException("not a Num");
