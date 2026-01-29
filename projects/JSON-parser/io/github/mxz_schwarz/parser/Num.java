@@ -23,6 +23,11 @@ public final class Num<N extends Number> extends Obj {
     public N toNum() {
         return val;
     }
+
+    @Override
+    public N toStdLibObj() {
+        return val;
+    }
     
     @Override 
     Object val() {

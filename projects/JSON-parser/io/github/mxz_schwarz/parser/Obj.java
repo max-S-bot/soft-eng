@@ -125,6 +125,10 @@ public sealed abstract class Obj permits Map, Arr, Str, Num, Bool, Null {
         throw new JSONException("not a Map");
     }
 
+    public Object toStdLibObj() {
+        return val();
+    }
+
     /** 
      * @return The value wrapped in {@code this}.
      */

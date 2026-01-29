@@ -41,6 +41,15 @@ public final class Map<T extends Obj> extends Obj {
         }
         return new Map<>(map);
     }
+
+    @Override
+    public java.util.Map<String, Object> toStdLibObj() {
+        java.util.Map<String, Object> map = new HashMap<>();
+        for (Entry<String, T> e : val.entrySet()) {
+            map.put(e.getKey(), e.getValue().toStdLibObj());
+        }
+        return map;
+    }
     
     @Override 
     Object val() {

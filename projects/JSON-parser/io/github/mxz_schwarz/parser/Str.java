@@ -13,6 +13,11 @@ public final class Str extends Obj {
     }
 
     @Override
+    public String toStdLibObj() {
+        return val;
+    }
+
+    @Override
     public String toStr() {
         return val;
     }

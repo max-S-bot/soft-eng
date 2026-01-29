@@ -15,6 +15,11 @@ public final class Bool extends Obj {
         return this == TRUE;
     }
 
+    @Override 
+    public Boolean toStdLibObj() {
+        return this == TRUE;
+    }
+
     @Override
     Object val() {
         return this == TRUE;
