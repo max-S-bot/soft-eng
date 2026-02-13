@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-todo=projects/shell-script/todo.txt
+todo=todo.txt
 
 echo "Todo list" > "$todo"
 
@@ -20,8 +20,7 @@ function remove {
     echo "What number thing should be removed?"
     read num
     cur=$(($cur - 1))
-    sed -i -e "s/$num\. .*
-//" "$todo"
+    sed -i -E "s/$num\\. .*\\n/quux/" "$todo"
 }
 
 while true; do 
