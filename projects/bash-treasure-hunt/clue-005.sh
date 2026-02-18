@@ -2,7 +2,11 @@
 
 set -euo pipefail
 
-# this is totally not cheating
-str="$(echo "new StringBuilder(Files.readString(Path.of(\"puzzle/backwards.txt\"))).reverse().toString()" | jshell | tail -n 1)"
-str="${str#"\$1 ==> \"\\n"}"
-echo "${str%\"}"
+str=$(cat puzzle/backwards.txt)
+r=""
+
+for i in $(seq 0 $((${#str} - 1))); do 
+    r="${str:$i:1}$r"
+done
+
+echo $r
