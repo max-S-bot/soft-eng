@@ -9,4 +9,6 @@ for i in $(seq 1 $(cat 11 | wc -l)); do
     str="$str$(sed -n "$i"p 11)"
 done
 
+rm 11
+
 echo "$str"
