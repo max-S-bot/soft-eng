@@ -2,5 +2,5 @@
 
 set -euo pipefail
 
-sed -n 1p  puzzle/lines.txt
+head -n 1  puzzle/lines.txt
 

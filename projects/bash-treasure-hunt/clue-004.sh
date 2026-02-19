@@ -2,8 +2,6 @@
 
 set -euo pipefail
 
-
-
 sha="$(cat puzzle/lines-sha.txt)"
 
 for i in $(seq 1 $(cat puzzle/lines.txt | wc -l)); do

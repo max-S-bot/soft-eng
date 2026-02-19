@@ -16,7 +16,7 @@ check_dir() {
                 max="$s"
                 file="$f"
             fi
-        else 
+        elif [ -d "$f" ]; then
             check_dir "$f"
         fi
     done

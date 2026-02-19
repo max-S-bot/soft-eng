@@ -2,4 +2,4 @@
 
 set -euo pipefail
 
-sed -n "$(cat puzzle/lines.txt | wc -l)p" puzzle/lines.txt
+tail -n 1 puzzle/lines.txt
