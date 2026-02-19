@@ -19,8 +19,21 @@ function add {
 function remove {
     echo "What number thing should be removed?"
     read num
+    # verify that num is a number here
+    if [[ ! "$num" =~ ^[0-9]+$ ]]; then 
+        echo "$num is not a number"
+        return
+    fi
+    if [ "$num" -ge "$cur" ]; then 
+        echo "$num is too high"
+        return
+    fi 
+    for i in $(seq $(($num + 2)) $(($cur + 1))); do 
+        line=$(sed -n "$i"p "$todo")
+        sed -i "${i}c\\${line/"$(($i - 1))"/$(($i - 2))}" "$todo"
+    done
+    sed -i "$(($num + 1))"'c\' "$todo"
     cur=$(($cur - 1))
-    sed -i -E "s/$num\\. .*\\n/quux/" "$todo"
 }
 
 while true; do 
@@ -36,6 +49,6 @@ while true; do
         2) remove ;;
         3) echo; cat $todo; ;;
         4) exit 0 ;;
-    esac
+    esac    
     echo
 done
