@@ -4,5 +4,6 @@
   ],
   "limit",
   "The columns and computed values we want in the results",
-  "*"
+  "*",
+  "The tables where the data we want comes from."
 ]
