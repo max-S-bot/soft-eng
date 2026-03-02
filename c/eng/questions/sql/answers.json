@@ -2,5 +2,6 @@
   [
     "Structured Query Language"
   ],
-  "limit"
+  "limit",
+  "The columns and computed values we want in the results"
 ]
