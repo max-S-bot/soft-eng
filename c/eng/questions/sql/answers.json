@@ -7,5 +7,6 @@
   "*",
   "The tables where the data we want comes from.",
   "The condition that decides whether a row is included in the results",
-  "Distill multiple values into a single value."
+  "Distill multiple values into a single value.",
+  "join"
 ]
