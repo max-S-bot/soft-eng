@@ -4,5 +4,6 @@
   "it returns the number of times that the letter \"x\" appears in s",
   "it returns the number of times that the string x appears in the string s",
   "it returns the number of times that x appears in s without overlapping without overlap. so mystery(\"xxx\", \"xx\") would return 1 because the second occurrence of \"xx\" overlaps with the first.",
-  "the length of s"
+  "the length of s",
+  "whether or not x is a substring of s"
 ]
