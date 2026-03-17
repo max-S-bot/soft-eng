@@ -1,5 +1,6 @@
 [
   "it returns the sum of the first n integers or overflows if n is negative.",
   "it returns the sum of the elements of nums starting at i up to the end of the array",
-  "it returns the number of times that the letter \"x\" appears in s"
+  "it returns the number of times that the letter \"x\" appears in s",
+  "it returns the number of times that the string x appears in the string s"
 ]
