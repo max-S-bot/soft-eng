@@ -4,5 +4,7 @@
   "removes all the vowels from s and returns the resulting string",
   "returns true if s is a palindrome",
   "it binary searches s for the character c if the characters  of s are sorted lexicographically",
-  "returns the number of descendants that p has. "
+  "returns the number of descendants that p has. ",
+  null,
+  "it returns whether or not the parentheses in s are well formed (and ignores other characters)."
 ]
