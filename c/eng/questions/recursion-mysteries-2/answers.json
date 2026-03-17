@@ -1,4 +1,4 @@
 [
   "returns the sum of the squares of the first n numbers (from 0 to n inclusive)",
-  "returns the product"
+  "returns the product of m numbers starting at n then n-1, n-2, etc. "
 ]
