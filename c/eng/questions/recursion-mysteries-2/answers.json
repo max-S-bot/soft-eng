@@ -7,5 +7,6 @@
   "returns the number of descendants that p has. ",
   null,
   "it returns whether or not the parentheses in s are well formed (and ignores other characters).",
-  "returns the number of descendants that  p has."
+  "returns the number of descendants that  p has.",
+  "returns the 'aab' 'aba'"
 ]
