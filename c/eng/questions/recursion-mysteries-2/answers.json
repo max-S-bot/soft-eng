@@ -1,5 +1,6 @@
 [
   "returns the sum of the squares of the first n numbers (from 0 to n inclusive)",
   "returns the product of m numbers starting at n then n-1, n-2, etc. ",
-  "removes all the vowels from s and returns the resulting string"
+  "removes all the vowels from s and returns the resulting string",
+  "returns true if s is a palindrome"
 ]
