@@ -8,5 +8,5 @@
   "returns the number of odd numbers in the sequence n, n / 2, n / 4, ... 0 (where '/ 2' denotes floor division by two)",
   "it returns whether or not the parentheses in s are well formed (and ignores other characters).",
   "returns the number of descendants that  p has.",
-  "returns the 'aab' 'aba'"
+  "returns the longest common subsequence of each string"
 ]
