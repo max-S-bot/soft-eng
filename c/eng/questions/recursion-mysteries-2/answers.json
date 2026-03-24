@@ -1,0 +1,12 @@
+[
+  "returns the sum of the squares of the first n numbers (from 0 to n inclusive)",
+  "returns the product of m numbers starting at n then n-1, n-2, etc. ",
+  "removes all the vowels from s and returns the resulting string",
+  "returns true if s is a palindrome",
+  "it binary searches s for the character c if the characters  of s are sorted lexicographically",
+  "returns the number of descendants that p has. ",
+  "returns the number of odd numbers in the sequence n, n / 2, n / 4, ... 0 (where '/ 2' denotes floor division by two)",
+  "it returns whether or not the parentheses in s are well formed (and ignores other characters).",
+  "returns the number of descendants that  p has.",
+  "returns the longest common subsequence of each string"
+]
