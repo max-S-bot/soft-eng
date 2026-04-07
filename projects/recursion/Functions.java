@@ -34,7 +34,10 @@ class Functions {
     static record Foo(int amount, List<Integer> coins) {}
 
     static long memChange(int amount, List<Integer> coins) {
-        return memChange(amount, coins, new java.util.HashMap<>());
+        var map = new java.util.HashMap<Foo, Long>();
+        var baz = memChange(amount, coins, map);
+        IO.println(map);
+        return baz;
     }
 
     static long memChange(int amount, List<Integer> coins, java.util.Map<Foo, Long> cache) {
@@ -81,7 +84,8 @@ class Functions {
             for (int a = amount; a >= 0; a -= coins.get(i)) {
                 amounts.add(a);
             }
-            for (var foo : amounts
+            for (var foo : amounts)
+                ;
         }
         return 0;
     }
@@ -98,7 +102,7 @@ class Functions {
     }
 
     static void main() {
-        treeToList(new Node() {{
+       /* treeToList(new Node() {{
             left = new Node() {{
                 left = new Node() {{
                     val = 1;
@@ -112,7 +116,8 @@ class Functions {
                 val = 5;
             }};
             val = 4;
-        }});
+        }}); */
+        IO.println(memChange(100, List.of(1,5, 10, 25, 50)));
     }
 
     static void treeToList(Node n) {
