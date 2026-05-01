@@ -1,3 +1,9 @@
 package projects.repl;
 
-class Foo {}
+class Foo {
+
+    static void stuff() {
+        IO.println("Foo.stuff called");
+    }
+
+}

@@ -1,3 +1,9 @@
 package projects.repl;
 
-class Bar {}
+class Bar {
+
+    static void stuff(String baz) {
+        IO.println(baz);
+    }
+
+}
