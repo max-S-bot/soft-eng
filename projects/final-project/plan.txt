@@ -5,7 +5,4 @@ make a plan
 make a Server class that uses the built in HttpServer class 
 in java (still need to figure out how exactly this works)
 
-make an HTML class that more or less implements the DOM API
-(or a subset of it)
-
-come up with what the website will actually do 
+come up with what the website will actually do something
