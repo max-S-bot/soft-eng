@@ -1,3 +1,7 @@
 https://docs.oracle.com/en/java/javase/25/docs/api/jdk.httpserver/com/sun/net/httpserver/HttpServer.html
 
 https://stackoverflow.com/questions/16036041/can-a-html-button-perform-a-post-request
+
+https://stackoverflow.com/questions/3732109/simple-http-server-in-java-using-only-java-se-api
+
+https://developer.mozilla.org/en-US/docs/Glossary/Response_header
