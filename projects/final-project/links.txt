@@ -5,3 +5,5 @@ https://stackoverflow.com/questions/16036041/can-a-html-button-perform-a-post-re
 https://stackoverflow.com/questions/3732109/simple-http-server-in-java-using-only-java-se-api
 
 https://developer.mozilla.org/en-US/docs/Glossary/Response_header
+
+https://en.wikipedia.org/wiki/Percent-encoding#Reserved_characters
