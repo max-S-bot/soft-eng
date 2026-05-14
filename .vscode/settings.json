@@ -1,3 +1,7 @@
 {
-  "chat.disableAIFeatures": true
+  "chat.disableAIFeatures": true,
+  "java.project.referencedLibraries": [
+    "lib/**/*.jar",
+    "projects/final-project/parser.jar"
+  ]
 }
