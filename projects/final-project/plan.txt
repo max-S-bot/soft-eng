@@ -8,3 +8,10 @@ in java (still need to figure out how exactly this works)
 come up with what the website will actually do 
 
 will probably store some stuff submitted to the backend as json
+
+I think I'll just do a message board 
+
+I'll store everything as a string[][] json file
+
+I need to figure out how to reload the html for all users 
+whenever any one user submits a message

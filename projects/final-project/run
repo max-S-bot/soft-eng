@@ -1,0 +1,3 @@
+#!/bin/bash
+
+java -cp ./parser.jar/ ./io/github/mxz_schwarz/web_server/Server.java/

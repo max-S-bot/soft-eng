@@ -1,88 +1,66 @@
 package io.github.mxz_schwarz.web_server;
 
-import com.sun.net.httpserver.*;
+import com.sun.net.httpserver.HttpExchange;
+import com.sun.net.httpserver.HttpServer;
 import java.net.InetSocketAddress;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.io.IOException;
 import java.util.HashMap;
+import java.util.Map;
+import java.util.List;
+import java.util.ArrayList;
 import io.github.mxz_schwarz.parser.*;
+import static io.github.mxz_schwarz.web_server.Util.*;
 
+@SuppressWarnings({ "rawtypes", "unchecked" })
 class Server {
 
-    private static final java.util.Map<Long, java.util.List<String>> stuff;
+    private Server() {}
 
-    static {
-        try {
-            stuff = new HashMap<>((java.util.Map<Long, java.util.List<String>>) JSON.parse(Path.of("./stuff.json/")).toStdLibObj());
-        } catch (JSONException | ClassCastException e) {
+    static final List<Arr<Str>> stuff;
+    private static final byte[] startHTML;
+    static final String mainHTML;
+    private static final Map<Str, String> users = new HashMap<>();
+
+    
+    static { 
+        try { 
+            stuff = new ArrayList<>((List<Arr<Str>>) (List) JSON.parse(Path.of("./stuff.json/")).toList());
+            startHTML = Files.readAllBytes(Path.of("./html/start.html/"));
+            mainHTML = Files.readString(Path.of("./html/main.html/"));
+        } catch (JSONException | IOException e) {
             throw new RuntimeException(e);
         }
     }
 
-    static void main(String... args) throws java.io.IOException {
+    static void main(String... args) throws IOException {
         var server = HttpServer.create(new InetSocketAddress(6000), 0);
         server.createContext("/", Server::handleExchange);
         server.start();
     }
 
-    private static void handleExchange(HttpExchange e) throws java.io.IOException {
-        var method = e.getRequestMethod();
-        if (method.equals("POST"))
-            handlePost(e); 
-        sendPage(e);
+    private static void handleExchange(HttpExchange e) throws IOException {
+        var isPost = e.getRequestMethod().equals("POST");
+        if (isPost) handlePost(e);
+        else sendPage(e, startHTML);
     }
 
-    private static void sendPage(HttpExchange e) throws java.io.IOException {
-            e.getResponseHeaders().add("content-type", "text/html");
-            var r = Files.readString(Path.of("./index.html/"));
-            e.sendResponseHeaders(200, r.length());
-            e.getResponseBody().write(r.getBytes());
-            e.close();
+    private static void sendPage(HttpExchange e, byte[] html) throws IOException {
+        e.getResponseHeaders().add("content-type", "text/html");
+        e.sendResponseHeaders(200, html.length);
+        e.getResponseBody().write(html);
+        e.close();
     }
 
-    private static void handlePost(HttpExchange e) throws java.io.IOException {
-        var obj = objify(e.getRequestBody().readAllBytes());
-        // write to stuff.json here
-        IO.println(obj);
-    }
-
-    private static java.util.Map<String, String> objify(byte[] bytes) {
-        var map = new HashMap<String, String>();
-        var entries = new String(bytes).split("&");
-        for (var e : entries) {
-            var parts = e.split("=");
-            map.put(parts[0], parseURI(parts[1]));
-        }
-        return java.util.Map.copyOf(map);
-    }
-
-    private static String parseURI(String str) {
-        var sb = new StringBuilder();
-        for (var i = 0; i < str.length(); i++)
-            if (str.charAt(i) == '%')
-                sb.append(switch(str.substring(++i, 1 + ++i)) {
-                    case "21" -> "!";
-                    case "23" -> "$";
-                    case "24" -> "$";
-                    case "26" -> "&";
-                    case "27" -> "'";
-                    case "28" -> "(";
-                    case "29" -> ")";
-                    case "2A" -> "*";
-                    case "2B" -> "+";
-                    case "2C" -> ",";
-                    case "2F" -> "/";
-                    case "3A" -> ":";
-                    case "3B" -> ";";
-                    case "3D" -> "=";
-                    case "3F" -> "?";
-                    case "40" -> "@";
-                    case "5B" -> "[";
-                    case "5D" -> "]";
-                    default -> "";
-                });
-            else sb.append(str.charAt(i));
-        return sb.toString();
+    private static void handlePost(HttpExchange e) throws IOException {
+        var form = new String(e.getRequestBody().readAllBytes()).split("=");
+        var tuple = List.of(new Str(parseURI(form[0])), new Str(parseURI(form[1])));
+        stuff.add(new Arr<Str>(tuple));
+        if (!users.containsKey(tuple.get(0)))
+            users.put(tuple.get(0), htmlForName(tuple.get(0).toStr()));
+        Files.writeString(Path.of("messages.json"), JSON.stringify(new Arr<Arr<Str>>(stuff)));
+        sendPage(e, htmlWithContent(users.get(tuple.get(0))));
     }
 
 }
