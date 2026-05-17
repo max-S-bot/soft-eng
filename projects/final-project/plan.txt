@@ -15,3 +15,5 @@ I'll store everything as a string[][] json file
 
 I need to figure out how to reload the html for all users 
 whenever any one user submits a message
+
+also need a better way to display existing messages
