@@ -4,6 +4,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.List;
 import io.github.mxz_schwarz.parser.*;
+import static io.github.mxz_schwarz.web_server.Server.*;
 
 class Util {
 
@@ -77,11 +78,11 @@ class Util {
     }
 
     static String htmlForName(String name) {
-        return Server.mainHTML.replace("insert name here", name);
+        return mainHTML.replace("insert name here", name);
     }
 
     static byte[] htmlWithContent(String html) {
-        return html.replace("messages go here", stringify(Server.stuff)).getBytes();
+        return html.replace("messages go here", stringify(stuff)).getBytes();
     } 
 
     private static String stringify(List<Arr<Str>> stuff) {

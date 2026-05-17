@@ -15,5 +15,8 @@ I'll store everything as a string[][] json file
 
 I need to figure out how to reload the html for all users 
 whenever any one user submits a message
+the only way I can think of to do this is to run a get request
+around once a second or so using a tiny bit of js on the front end
+otherwise, I don't see how all the pages could be simultaneously reloaded
 
 also need a better way to display existing messages
