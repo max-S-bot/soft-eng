@@ -21,12 +21,12 @@ class Server {
     static final List<Arr<Str>> stuff;
     private static final byte[] startHTML;
     static final String mainHTML;
-    private static final Map<Str, String> users = new HashMap<>();
+    private static final Map<String, String> users = new HashMap<>();
 
     
     static { 
         try { 
-            stuff = new ArrayList<>((List<Arr<Str>>) (List) JSON.parse(Path.of("./stuff.json/")).toList());
+            stuff = new ArrayList<>((List<Arr<Str>>) (List) JSON.parse(Path.of("./messages.json/")).toList());
             startHTML = Files.readAllBytes(Path.of("./html/start.html/"));
             mainHTML = Files.readString(Path.of("./html/main.html/"));
         } catch (JSONException | IOException e) {
@@ -54,13 +54,23 @@ class Server {
     }
 
     private static void handlePost(HttpExchange e) throws IOException {
-        var form = new String(e.getRequestBody().readAllBytes()).split("=");
-        var tuple = List.of(new Str(parseURI(form[0])), new Str(parseURI(form[1])));
-        stuff.add(new Arr<Str>(tuple));
-        if (!users.containsKey(tuple.get(0)))
-            users.put(tuple.get(0), htmlForName(tuple.get(0).toStr()));
-        Files.writeString(Path.of("messages.json"), JSON.stringify(new Arr<Arr<Str>>(stuff)));
-        sendPage(e, htmlWithContent(users.get(tuple.get(0))));
+        var form = objify(e.getRequestBody().readAllBytes());
+        IO.println(form);
+        if (form.containsKey("start"))
+            handleStart(e, form);
+        else 
+            handleMain(e, form);
+        sendPage(e, htmlWithContent(users.get(form.get("name"))));
+    }
+
+    private static void handleStart(HttpExchange e, Map<String, String> form) {
+        users.put(form.get("name"), htmlForName(form.get("name")));
+    }
+
+    private static void handleMain(HttpExchange e, Map<String, String> form) throws IOException {
+        var name = form.get("name");
+        stuff.add(new Arr<Str>(List.of(new Str(name), new Str(form.get(name)))));
+        Files.writeString(Path.of("./messages.json/"), JSON.stringify(new Arr<Arr<Str>>(stuff)));
     }
 
 }
