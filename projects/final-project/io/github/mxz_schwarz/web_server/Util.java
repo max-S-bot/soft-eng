@@ -46,6 +46,7 @@ class Util {
                     case "5D" -> "]";
                     default -> "";
                 });
+            else if (str.charAt(i) == '+') sb.append(' ');
             else sb.append(str.charAt(i));
         return sb.toString();
     }
@@ -72,6 +73,7 @@ class Util {
                 case '@' -> "%40";
                 case '[' -> "%5B";
                 case ']' -> "%5D";
+                case ' ' -> "+";
                 default -> str.charAt(i);
             });
         return sb.toString();
