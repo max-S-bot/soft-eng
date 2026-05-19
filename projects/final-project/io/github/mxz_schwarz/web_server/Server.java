@@ -57,17 +57,17 @@ class Server {
         var form = objify(e.getRequestBody().readAllBytes());
         IO.println(form);
         if (form.containsKey("start"))
-            handleStart(e, form);
+            handleStart(form);
         else 
-            handleMain(e, form);
+            handleMain(form);
         sendPage(e, htmlWithContent(users.get(form.get("name"))));
     }
 
-    private static void handleStart(HttpExchange e, Map<String, String> form) {
+    private static void handleStart(Map<String, String> form) {
         users.put(form.get("name"), htmlForName(form.get("name")));
     }
 
-    private static void handleMain(HttpExchange e, Map<String, String> form) throws IOException {
+    private static void handleMain(Map<String, String> form) throws IOException {
         var name = form.get("name");
         stuff.add(new Arr<Str>(List.of(new Str(name), new Str(form.get(name)))));
         Files.writeString(Path.of("./messages.json/"), JSON.stringify(new Arr<Arr<Str>>(stuff)));

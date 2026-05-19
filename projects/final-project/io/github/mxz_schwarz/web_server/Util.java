@@ -2,8 +2,6 @@ package io.github.mxz_schwarz.web_server;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.List;
-import io.github.mxz_schwarz.parser.*;
 import static io.github.mxz_schwarz.web_server.Server.*;
 
 class Util {
@@ -84,11 +82,16 @@ class Util {
     }
 
     static byte[] htmlWithContent(String html) {
-        return html.replace("messages go here", stringify(stuff)).getBytes();
+        return html.replace("messages go here", formatStuff()).getBytes();
     } 
 
-    private static String stringify(List<Arr<Str>> stuff) {
-        return stuff.toString();
+    static String formatStuff() {
+        var sb = new StringBuilder();
+        for (var arr : stuff) {
+            var list = arr.toList();
+            sb.append("<b>"+list.get(0)+"</b>:<br>"+list.get(1)+"<br><br>");
+        }
+        return sb.toString();
     }
 
 }
