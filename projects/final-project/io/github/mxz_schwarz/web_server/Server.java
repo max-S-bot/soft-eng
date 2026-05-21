@@ -63,7 +63,8 @@ class Server {
         sendPage(e, htmlWithContent(users.get(form.get("name"))));
     }
 
-    private static void handleStart(Map<String, String> form) {
+    private static void handleStart(HttpExchange e, Map<String, String> form) {
+        e.getResponseHeaders().add("Set-Cookie", "start=true; " + "Max-Age=" + week);
         users.put(form.get("name"), htmlForName(form.get("name")));
     }
 

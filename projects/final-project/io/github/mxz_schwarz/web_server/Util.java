@@ -7,6 +7,8 @@ import static io.github.mxz_schwarz.web_server.Server.*;
 class Util {
 
     private Util() {}
+
+    static final int week = 7 * 24 * 60 * 60;
     
     static Map<String, String> objify(byte[] bytes) {
         var map = new HashMap<String, String>();
