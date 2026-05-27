@@ -8,4 +8,6 @@ https://developer.mozilla.org/en-US/docs/Glossary/Response_header
 
 https://en.wikipedia.org/wiki/Percent-encoding#Reserved_characters
 
-https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers#:~:text=HTTP%20headers%20let%20the%20client,example%3A%20Allow%3A%20POST%20).
+https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers#:~:text=HTTP%20headers%20let%20the%20client,example%3A%20Allow%3A%20POST%20
+
+https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie
