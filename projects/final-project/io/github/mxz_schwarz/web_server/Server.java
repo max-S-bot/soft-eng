@@ -42,8 +42,10 @@ class Server {
 
     private static void handleExchange(HttpExchange e) throws IOException {
         var isPost = e.getRequestMethod().equals("POST");
+        var cookie = e.getRequestHeaders().getFirst("Cookie");
         if (isPost) handlePost(e);
-        // else if () ; 
+        else if (cookie.contains("name")) 
+            sendPage(e, htmlWithContent(users.get(cookie.substring(cookie.indexOf("=") + 1, cookie.indexOf(";")))));
         else sendPage(e, startHTML);
     }
 
@@ -58,14 +60,13 @@ class Server {
         var form = objify(e.getRequestBody().readAllBytes());
         if (form.containsKey("start"))
             handleStart(e, form);
-        else 
+        else
             handleMain(form);
         sendPage(e, htmlWithContent(users.get(form.get("name"))));
     }
 
     private static void handleStart(HttpExchange e, Map<String, String> form) {
-        IO.println(e.getRequestHeaders().getFirst("Cookie").contains("started"));
-        e.getResponseHeaders().add("Set-Cookie", "started=true;");
+        e.getResponseHeaders().add("Set-Cookie", "name=" + form.get("name") + ";");      
         users.put(form.get("name"), htmlForName(form.get("name")));
     }
 
