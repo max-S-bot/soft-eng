@@ -19,4 +19,8 @@ the only way I can think of to do this is to run a get request
 around once a second or so using a tiny bit of js on the front end
 otherwise, I don't see how all the pages could be simultaneously reloaded
 
+nevermind. found this: <meta http-equiv="refresh" content="2">
+
+also doing cookies so that reloading makes more sense
+
 also need a better way to display existing messages

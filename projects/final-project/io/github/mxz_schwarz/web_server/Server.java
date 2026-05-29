@@ -44,7 +44,7 @@ class Server {
         var isPost = e.getRequestMethod().equals("POST");
         var cookie = e.getRequestHeaders().getFirst("Cookie");
         if (isPost) handlePost(e);
-        else if (cookie.contains("name")) 
+        else if (cookie != null && cookie.contains("name")) // the two operands of the and are currently always equal to each other, but it seems like good practice to keep both
             sendPage(e, htmlWithContent(users.get(cookie.substring(cookie.indexOf("=") + 1, cookie.indexOf(";")))));
         else sendPage(e, startHTML);
     }
@@ -72,7 +72,7 @@ class Server {
 
     private static void handleMain(Map<String, String> form) throws IOException {
         var name = form.get("name");
-        stuff.add(new Arr<Str>(List.of(new Str(name), new Str(form.get(name)))));
+        stuff.add(new Arr<>(List.of(new Str(name), new Str(form.get(name)))));
         Files.writeString(Path.of("./messages.json/"), JSON.stringify(new Arr<Arr<Str>>(stuff)));
     }
 
