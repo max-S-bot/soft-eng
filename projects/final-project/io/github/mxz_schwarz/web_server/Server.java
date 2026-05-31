@@ -26,7 +26,7 @@ class Server {
     
     static { 
         try { 
-            stuff = new ArrayList<>((List<Arr<Str>>) (List) JSON.parse(Path.of("./messages.json/")).toList());
+            stuff = new ArrayList<>((List<Arr<Str>>) (List) JSON.parse(Path.of("./json/messages.json/")).toList());
             startHTML = Files.readAllBytes(Path.of("./html/start.html/"));
             mainHTML = Files.readString(Path.of("./html/main.html/"));
         } catch (JSONException | IOException e) {
@@ -41,11 +41,11 @@ class Server {
     }
 
     private static void handleExchange(HttpExchange e) throws IOException {
-        var isPost = e.getRequestMethod().equals("POST");
         var cookie = e.getRequestHeaders().getFirst("Cookie");
-        if (isPost) handlePost(e);
-        else if (cookie != null && cookie.contains("name")) // the two operands of the and are currently always equal to each other, but it seems like good practice to keep both
-            sendPage(e, htmlWithContent(users.get(cookie.substring(cookie.indexOf("=") + 1, cookie.indexOf(";")))));
+        if (e.getRequestMethod().equals("POST")) 
+            handlePost(e);
+        else if (cookie != null && cookie.contains("name")) // the second operand of the 'and' doesn't currently do anything, but I think it's better practice to have it there 
+            handleRefresh(e, cookie);
         else sendPage(e, startHTML);
     }
 
@@ -54,6 +54,14 @@ class Server {
         e.sendResponseHeaders(200, html.length);
         e.getResponseBody().write(html);
         e.close();
+    }
+
+    private static void handleRefresh(HttpExchange e, String cookie) throws IOException {
+        var idx = cookie.indexOf("name=") + 5;
+        var name = cookie.substring(idx);
+        if (!users.containsKey(name))
+            users.put(name, htmlForName(name));
+        sendPage(e, htmlWithContent(users.get(name)));
     }
 
     private static void handlePost(HttpExchange e) throws IOException {
