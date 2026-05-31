@@ -28,3 +28,7 @@ also need a better way to display existing messages - kind of done
 I just realized that if a page reloads very frequently to display new messages, 
 users have very little time to type new ones. However if it reloads rarely,
 it's more difficult to keep users up to date with messages
+
+also I need to send a redirect to a page that sends a get request as the response to 
+post requests so that when a user reloads the last http request is a get and not a post
+(which would cause the post to be resent) 
