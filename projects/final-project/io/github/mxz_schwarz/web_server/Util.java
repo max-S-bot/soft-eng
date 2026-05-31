@@ -77,12 +77,8 @@ class Util {
         return sb.toString();
     }
 
-    static String htmlForName(String name) {
-        return mainHTML.replace("insert name here", name);
-    }
-
-    static byte[] htmlWithContent(String html) {
-        return html.replace("messages go here", formatStuff()).getBytes();
+    static byte[] html(String name) {
+        return mainHTML.replace("insert name here", name).replace("messages go here", formatStuff()).getBytes();
     } 
 
     static String formatStuff() {

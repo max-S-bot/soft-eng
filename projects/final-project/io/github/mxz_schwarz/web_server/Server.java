@@ -1,4 +1,4 @@
-package io.github.mxz_schwarz.web_server;
+    package io.github.mxz_schwarz.web_server;
 
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
@@ -21,9 +21,7 @@ class Server {
     static final List<Arr<Str>> stuff;
     private static final byte[] startHTML;
     static final String mainHTML;
-    private static final Map<String, String> users = new HashMap<>();
 
-    
     static { 
         try { 
             stuff = new ArrayList<>((List<Arr<Str>>) (List) JSON.parse(Path.of("./json/messages.json/")).toList());
@@ -59,9 +57,7 @@ class Server {
     private static void handleRefresh(HttpExchange e, String cookie) throws IOException {
         var idx = cookie.indexOf("name=") + 5;
         var name = cookie.substring(idx);
-        if (!users.containsKey(name))
-            users.put(name, htmlForName(name));
-        sendPage(e, htmlWithContent(users.get(name)));
+        sendPage(e, html(name));
     }
 
     private static void handlePost(HttpExchange e) throws IOException {
@@ -70,12 +66,11 @@ class Server {
             handleStart(e, form);
         else
             handleMain(form);
-        sendPage(e, htmlWithContent(users.get(form.get("name"))));
+        sendPage(e, html(form.get("name")));
     }
 
     private static void handleStart(HttpExchange e, Map<String, String> form) {
-        e.getResponseHeaders().add("Set-Cookie", "name=" + form.get("name") + ";");      
-        users.put(form.get("name"), htmlForName(form.get("name")));
+        e.getResponseHeaders().add("Set-Cookie", "name=" + form.get("name") + ";");
     }
 
     private static void handleMain(Map<String, String> form) throws IOException {
