@@ -75,7 +75,7 @@ class Server {
     private static void handleMain(Map<String, String> form) throws IOException {
         var name = form.get("name");
         stuff.add(new Arr<>(List.of(new Str(name), new Str(form.get(name)))));
-        Files.writeString(Path.of("./messages.json/"), JSON.stringify(new Arr<Arr<Str>>(stuff)));
+        Files.writeString(Path.of("./json/messages.json/"), JSON.stringify(new Arr<Arr<Str>>(stuff)));
     }
 
 }
