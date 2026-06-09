@@ -11,15 +11,9 @@
 </head>
 
 <body> 
-    <div>
-        messages go here
-    </div>
-    
-    <form action="" method="post">
-        <input name="name" style="display: none;" value="insert name here">
-        Enter message:
-        <input name="insert name here" type="text">
-        <button>send</button>
-    </form>
+    <div hx-get="/" hx-swap="innerHTML" hx-trigger="every 1s"></div>
+    Enter message: 
+    <input type="text" name="message" hx-post="/" hx-swap="outerHTML" hx-trigger="click from:#send"> 
+    <button id="send">send</button>
 </body>
 </html>

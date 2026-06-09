@@ -2,6 +2,9 @@ package io.github.mxz_schwarz.web_server;
 
 import java.util.HashMap;
 import java.util.Map;
+
+import io.github.mxz_schwarz.parser.*;
+
 import static io.github.mxz_schwarz.web_server.Server.*;
 
 class Util {
@@ -83,11 +86,16 @@ class Util {
 
     static String formatStuff() {
         var sb = new StringBuilder();
-        for (var arr : stuff) {
-            var list = arr.toList();
-            sb.append("<b>"+list.get(0)+"</b>:<br>"+list.get(1)+"<br><br>");
-        }
-        return sb.toString();
+        for (var arr : stuff)
+            sb.append(formatMessage(arr));
+        return "<div hx-get=\"/\" hx-swap=\"outerHTML\" hx-target=\"this\" hx-trigger=\"delay:1s\">" + sb.toString() + "</div>";
     }
+
+    static String formatMessage(Arr<Str> arr) {
+        var list = arr.toList();
+        return "<b>"+list.get(0)+"</b>:<br>"+list.get(1)+"<br><br>";
+    }
+
+
 
 }
