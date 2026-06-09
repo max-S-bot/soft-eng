@@ -79,7 +79,7 @@ class Server {
     private static void handleStart(HttpExchange e) throws IOException {
         var form = objify(e.getRequestBody().readAllBytes());
         e.getResponseHeaders().add("Set-Cookie", "name=" + form.get("name") + ";");
-        sendHTML(e, formatStuff().getBytes());
+        sendHTML(e, mainHTML.getBytes());
     }
 
 }
